@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { renderInlineLinks } from "@/lib/inlineLinks";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, MapPin, CheckCircle2, Phone } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -136,7 +137,7 @@ const LocalLanding = () => {
 
           <article className="space-y-6 text-foreground/90 leading-relaxed mb-12">
             {page.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i}>{renderInlineLinks(p)}</p>
             ))}
           </article>
 

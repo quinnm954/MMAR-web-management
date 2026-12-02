@@ -206,6 +206,27 @@ const CityPage = () => {
             </section>
           )}
 
+          {/* Featured local mechanic page */}
+          {localLandingPages.some((p) => p.slug === `mobile-mechanic-${city.slug}`) && (
+            <Link
+              to={`/mobile-mechanic-${city.slug}`}
+              className="glass-card group flex items-center gap-4 rounded-xl p-6 border border-primary/40 hover:border-primary transition-colors mb-12"
+            >
+              <div className="w-11 h-11 rounded-md bg-primary/10 flex items-center justify-center shrink-0">
+                <MapPin className="w-6 h-6 text-primary" />
+              </div>
+              <div className="flex-1">
+                <h2 className="font-display text-xl md:text-2xl text-sky">
+                  Mobile Mechanic Near You in {city.name}
+                </h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  On-site starter, alternator, brake and AC repair at your home or work in {city.name}.
+                </p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-primary shrink-0 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          )}
+
           {/* Neighborhoods */}
           <div className="glass-card rounded-xl p-6 border border-border/50 mb-12">
             <h2 className="font-display text-xl md:text-2xl text-sky mb-3">

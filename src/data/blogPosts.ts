@@ -71,12 +71,14 @@ export const blogPosts: BlogPost[] = [
       <h2>Battery vs alternator — which is it?</h2>
       <p>Both can produce the same symptoms. We always test both before condemning a part. If you're in <a href="/areas/fort-myers">Fort Myers</a>, or anywhere across Lehigh Acres and Fort Myers, our <a href="/alternator-repair-fort-myers">mobile alternator repair</a> service includes a full charging-system test on site so you only pay for what you actually need.</p>
 
+      <p>Charging-system problems are one of the most common reasons drivers call a <a href="/mobile-mechanic-fort-myers">mobile mechanic in Fort Myers</a> or a <a href="/mobile-mechanic-lehigh-acres">mobile mechanic in Lehigh Acres</a>. We test the battery, alternator and wiring in your driveway, then replace the alternator on site when it's the cause.</p>
+
       <p>Stuck right now? Call <a href="tel:8135017572">(813) 501-7572</a> — next-day mobile service is usually available.</p>
     `,
     faqs: [
       { question: "Can a bad alternator drain a brand new battery?", answer: "Yes. A failing alternator can either undercharge (slowly draining the battery while you drive) or overcharge (boiling and ruining a new battery in days). Always test the alternator before replacing the battery." },
       { question: "How long can I drive with a bad alternator?", answer: "Usually 20–60 minutes once the warning light comes on, depending on accessories running. Once the battery is depleted, the engine stalls. Don't risk it — get tested next day." },
-      { question: "How much does mobile alternator replacement cost in Fort Myers?", answer: "Most alternator jobs in Lehigh Acres and Fort Myers run $350–$750 fully installed mobile, depending on vehicle. We provide upfront quotes after a free on-site charging-system test." },
+      { question: "How much does mobile alternator replacement cost in Fort Myers?", answer: "Most alternator jobs in Lehigh Acres and Fort Myers run $350–$750 fully installed mobile, depending on vehicle. We provide an upfront written quote after an on-site charging-system test." },
     ],
   },
   {
@@ -112,7 +114,10 @@ export const blogPosts: BlogPost[] = [
       <p>If the car runs but slowly dies, or starts after a jump and won't restart later, that's an <a href="/blog/signs-of-a-bad-alternator">alternator problem</a>, not a starter or battery one.</p>
 
       <h2>Don't guess — test</h2>
-      <p>A real charging-system test takes 5 minutes and saves you from buying the wrong part. Our mobile mechanics test the battery, alternator, and starter circuit on site before recommending any repair. Get help anywhere in Lehigh Acres and Fort Myers at <a href="tel:8135017572">(813) 501-7572</a> or learn more about <a href="/mobile-battery-replacement">mobile battery replacement</a>.</p>
+      <p>A real charging-system test takes 5 minutes and saves you from buying the wrong part. Our mobile mechanics test the battery, alternator, and starter circuit on site before recommending any repair. Get help anywhere in Lehigh Acres and Fort Myers at <a href="tel:8135017572">(813) 501-7572</a>.</p>
+
+      <h2>Local help in Fort Myers and Lehigh Acres</h2>
+      <p>If the test points to the starter, our <a href="/mobile-starter-repair">mobile starter replacement</a> is done right in your driveway or parking lot, with no tow. Need a hand now? Book a <a href="/mobile-mechanic-fort-myers">mobile mechanic in Fort Myers</a> or a <a href="/mobile-mechanic-lehigh-acres">mobile mechanic in Lehigh Acres</a> for a next-day visit. If it turns out to be the battery, see our <a href="/mobile-battery-replacement">mobile battery replacement</a> service.</p>
     `,
     faqs: [
       { question: "How can I tell if it's the battery or the starter?", answer: "Dim dash lights and slow cranking point to the battery. Bright dash lights with a single loud click and no crank point to the starter. A 5-minute on-site test confirms which one it is." },
@@ -153,12 +158,15 @@ export const blogPosts: BlogPost[] = [
       <h2>Why mobile is the right call for no-starts</h2>
       <p>A no-start is the worst possible time to need a tow. Our <a href="/no-start-diagnostics">mobile no-start diagnostics</a> service rolls to your driveway or parking lot with diagnostic scanners, jump packs, replacement batteries, starters, and the experience to find the real problem fast. Most no-starts in Lehigh Acres and Fort Myers get fixed on the spot.</p>
 
-      <p>Stuck right now in <a href="/areas/lehigh-acres">Lehigh Acres</a>, <a href="/areas/fort-myers">Fort Myers</a>, or anywhere in Lehigh Acres and Fort Myers? Call <a href="tel:8135017572">(813) 501-7572</a>.</p>
+      <h2>On-site no-start diagnosis in Fort Myers and Lehigh Acres</h2>
+      <p>Local drivers can book an on-site diagnostic visit with our <a href="/mobile-mechanic-fort-myers">Fort Myers mobile mechanic</a> or our <a href="/mobile-mechanic-lehigh-acres">Lehigh Acres mobile mechanic</a>. We test the battery, <a href="/mobile-starter-repair">starter</a>, <a href="/alternator-repair-fort-myers">alternator</a>, fuel and ignition systems where the car sits, then give you a written quote before any repair.</p>
+
+      <p>Stuck in <a href="/areas/lehigh-acres">Lehigh Acres</a> or <a href="/areas/fort-myers">Fort Myers</a>? Call or text <a href="tel:8135017572">(813) 501-7572</a> to book a next-day visit.</p>
     `,
     faqs: [
       { question: "Can a mobile mechanic fix a no-start in a parking lot?", answer: "Yes. Most no-starts — dead battery, bad starter, fuel pump, sensor faults — are diagnosed and repaired right where the car sits, including parking lots and driveways." },
-      { question: "How fast can you get to me for a no-start?", answer: "Typical response time across Lehigh Acres and Fort Myers is 60–120 minutes for no-start calls. Call (813) 501-7572 for current ETA." },
-      { question: "Is mobile no-start service cheaper than a tow plus shop?", answer: "Almost always. A tow alone is $100–$250 in Lehigh Acres and Fort Myers, plus shop diagnostic fees and waiting. Mobile diagnosis is typically $89–$129 with no tow needed." },
+      { question: "How fast can you get to me for a no-start?", answer: "We book next-day appointments across Lehigh Acres and Fort Myers. Call or text (813) 501-7572 to get the earliest open time." },
+      { question: "Is mobile no-start service cheaper than a tow plus shop?", answer: "Almost always. A tow alone is $100–$250 in Lehigh Acres and Fort Myers, plus shop diagnostic fees and waiting. Our mobile diagnosis is $100 with no tow needed, and $50 of it is credited toward the repair labor." },
     ],
   },
   {

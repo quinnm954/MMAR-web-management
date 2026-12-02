@@ -37,3 +37,4 @@
 - Unhappy customers (newest feedback No / 1-3 stars) get `profiles.do_not_contact_at` by trigger; every automated sender checks `_shared/contact-block.ts` (service-only `contact_blocked` RPC), allowing only jobs open at block time; manual staff sends pass `manual: true`; why: stop all automated contact silently without blocking the job already underway.
 - Quotes prioritize descriptions and exclude unmentioned parts; vehicle-name triggers fix verified aliases, admin review resolves uncertainty; why: accuracy.
 - Call logs use shared callContact helpers: linked customer name first, then normalized customer-side phone; why: identify incoming/outbound customers without guessing unknown callers.
+- Landing-page paragraphs may contain internal `<a href="/path">` links rendered by `src/lib/inlineLinks.tsx` (same-site paths only, no raw HTML); why: pass search authority between local pages without injecting HTML.
