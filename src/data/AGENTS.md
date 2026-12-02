@@ -1,0 +1,1 @@
+- Landing-page paragraphs may contain internal `<a href="/path">` links rendered by `src/lib/inlineLinks.tsx` (same-site paths only, no raw HTML); why: pass search authority between local pages without injecting HTML.
