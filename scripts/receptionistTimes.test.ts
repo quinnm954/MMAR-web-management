@@ -1,8 +1,31 @@
 import { expect, test } from 'bun:test';
 import { receptionistSlots, receptionistFromDate, defaultStartMinute, requestsMorning } from '../supabase/functions/_shared/receptionist-times';
-import { buildOpener, openSlots } from '../supabase/functions/_shared/booking-bot';
+import { buildOpener, openSlots, isSlotOpen } from '../supabase/functions/_shared/booking-bot';
 
 const times = [{ date: '2026-10-30', slots: [600, 630, 690, 720, 750, 1020, 1050] }];
+test('Sundays never have receptionist offers, even with a morning request', () => {
+  for (const date of ['2026-12-13', '2027-03-14', '2027-11-07', '2028-01-02']) {
+    expect(receptionistSlots([{ date, slots: [600, 720, 1020] }])[0].slots).toEqual([]);
+    expect(receptionistSlots([{ date, slots: [600, 720, 1020] }], true)[0].slots).toEqual([]);
+  }
+  expect(receptionistSlots([{ date: '2026-12-14', slots: [600, 720, 1020] }])[0].slots).toEqual([600, 720, 1020]);
+});
+test('Sunday slot validation rejects before any calendar access', async () => {
+  const sb = { from() { throw new Error('Sunday should not query the calendar'); } };
+  expect(await isSlotOpen(sb, '2026-12-13', '10:00')).toBe(false);
+  expect(await isSlotOpen(sb, '2026-12-13', '17:00')).toBe(false);
+});
+test('an empty calendar still provides no Sunday slots, while Monday stays open', async () => {
+  const sb = { from() {
+    const query: any = { then(resolve: any) { return Promise.resolve({ data: [], error: null }).then(resolve); } };
+    for (const method of ['select', 'gte', 'lte', 'not', 'lt', 'gt']) query[method] = () => query;
+    return query;
+  } };
+  const days = await openSlots(sb, '2099-12-13', 2);
+  expect(days[0]).toEqual({ date: '2099-12-13', slots: [] });
+  expect(days[1].date).toBe('2099-12-14');
+  expect(days[1].slots).toContain(600);
+});
 test('dates before Monday Nov 2 have no receptionist offers', () => {
   expect(receptionistSlots(times)[0].slots).toEqual([]);
 });

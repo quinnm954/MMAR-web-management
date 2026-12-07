@@ -9,6 +9,9 @@ export const RECEPTIONIST_RESUME_DATE = '2026-11-02';
 export const receptionistFromDate = (date: string | null) => date && date > RECEPTIONIST_RESUME_DATE ? date : RECEPTIONIST_RESUME_DATE;
 export const defaultStartMinute = (date: string) => (date >= TEN_AM_START_DATE ? 600 : 720);
 
+// The input is an Eastern calendar date, not a timestamp to shift between zones.
+export const isSunday = (date: string) => new Date(`${date}T12:00:00Z`).getUTCDay() === 0;
+
 export function receptionistSlots<T extends { date: string; slots: number[] }>(days: T[], morningRequested = false): T[] {
-  return days.map(day => ({ ...day, slots: day.date < RECEPTIONIST_RESUME_DATE ? [] : day.slots.filter(minute => minute >= (morningRequested ? 600 : defaultStartMinute(day.date)) && minute <= 1020) }));
+  return days.map(day => ({ ...day, slots: day.date < RECEPTIONIST_RESUME_DATE || isSunday(day.date) ? [] : day.slots.filter(minute => minute >= (morningRequested ? 600 : defaultStartMinute(day.date)) && minute <= 1020) }));
 }

@@ -16,3 +16,4 @@
 - Competitor quotes: inbound MMS images go through `_shared/competitor-quote.ts` into owner/admin-only `competitor_quotes`, filling only blank profile/vehicle fields; the admin match (`src/lib/competitorQuote.ts`) lowers labor only and never sends; why: the owner decides prices and AI cannot know parts cost.
 - Vehicle-name-corrections uses NHTSA names and owner/admin authorization; saved aliases normalize through a trigger, uncertain models require explicit approval; why: no guessed chassis or trim loss.
 - Receptionist transfers use signed completion callbacks and press-1 acceptance on the parent call; unaccepted transfers use standard voicemail and transcript-only handlers, because carrier voicemail is not Mike answering.
+- Recurring closed-day checks run in shared offer filtering, physical slot generation and acceptance validation, plus the voice booking entry point; why: prompts and an empty calendar must never bypass shop closures.

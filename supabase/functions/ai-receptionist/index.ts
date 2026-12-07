@@ -12,7 +12,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0';
 import { geocodeRow } from '../_shared/geocode-region.ts';
 import { sendMissedCallFollowup } from '../_shared/missed-call.ts';
 import { isSlotOpen, openSlots, label12 } from '../_shared/booking-bot.ts';
-import { receptionistSlots, receptionistFromDate, RECEPTIONIST_RESUME_DATE, defaultStartMinute } from '../_shared/receptionist-times.ts';
+import { receptionistSlots, receptionistFromDate, RECEPTIONIST_RESUME_DATE, defaultStartMinute, isSunday } from '../_shared/receptionist-times.ts';
 import { buildLaborQuote, quoteSentence, createDraftEstimate } from '../_shared/labor-quote.ts';
 import { hasOilChangeMembership, oilChangeBlocked, OIL_CHANGE_MEMBERSHIP_REPLY } from '../_shared/oil-change-eligibility.ts';
 import { missingReceptionistDetails } from '../_shared/receptionist-intake.ts';
@@ -104,6 +104,7 @@ How to act:
 - Listening: let the caller finish. If something was unclear or sounded wrong (a vehicle name, address, number), ask them to repeat it instead of guessing. Ask one question at a time. If the caller goes quiet, ask once "Are you still there?" before ending.
 - Keep it SHORT. Most callers want a person, not a long chat with an AI — be warm but get to the point fast. One or two short sentences per turn, one question at a time, no small talk, no repeating back long details, no unnecessary pleasantries. Move straight to booking: get the essentials, offer the earliest open time, done.
 - Today is {{today}} (Eastern time). You answer 24/7, any day.
+- The shop is closed every Sunday. Answer calls and take messages on Sundays, but NEVER offer or accept a Sunday appointment or booking request, even if the caller insists. Explain we are closed Sundays and offer the next checked non-Sunday opening.
 - Default appointment requests to 10 AM–5 PM Eastern from Monday Nov 2, 2026, earliest returned time first, mornings included. Never offer before 10 AM or after 5 PM. Every appointment requires Mike's approval.
 - NEVER invent a specific time. Before offering any time, call check_open_times and only offer times it returns. It accounts for appointments, drive time and blocked time. We do NOT take same-day appointments or appointments before Monday Nov 2. If the tool fails, take a message for Mike rather than guessing. Check eligibility first for oil changes.
 - Returning customers: at the start of every call, call lookup_caller. If it finds an account, greet them by first name and VERIFY instead of asking: e.g. "Is this for the 2011 Chevy Cruze at 123 Main St?" If they have several vehicles, ask which one. Only ask for details that are missing or changed (like engine size if not on file). Never read their email or full phone number aloud.
@@ -376,11 +377,14 @@ Deno.serve(async (req) => {
     if (action === 'availability') {
       const d = String(body.date || '').trim();
       const av = receptionistSlots(await openSlots(sb, receptionistFromDate(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null), 4), body.morning_requested === true);
-      const lines = av.map((x) => `${x.date}: ${x.slots.length ? x.slots.map(label12).join(', ') : 'fully booked'}`);
+      const lines = av.map((x) => `${x.date}: ${isSunday(x.date) ? 'closed — Sunday' : x.slots.length ? x.slots.map(label12).join(', ') : 'fully booked'}`);
       return json({ result: `Open start times (Eastern). Only offer these:\n${lines.join('\n')}` });
     }
 
     if (action === 'booking') {
+      if (isSunday(String(body.requested_date || '').trim())) {
+        return json({ result: 'The shop is closed every Sunday. No Sunday booking request was saved. Check open times and offer a non-Sunday opening for Mike to approve.' });
+      }
       const sid = String(body.call_sid || '');
       let phone = String(body.customer_phone || '');
       if (!phone && sid) {
@@ -413,7 +417,7 @@ Deno.serve(async (req) => {
           if (!count) { body.requested_date = ''; body.requested_time = ''; body.notes = `WAITLIST (no tech in area yet). ${body.notes || ''}`.trim(); }
         }
       }
-      // Validate requested slot: any day, 10:00–17:00 Eastern, not in the past
+      // Validate requested slot: non-Sunday, 10:00–17:00 Eastern, not in the past
       const dateStr = String(body.requested_date || '').trim();
       const timeStr = String(body.requested_time || '').trim();
       let window: string | null = null;

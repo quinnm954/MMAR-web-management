@@ -3,7 +3,7 @@ import { contactBlocked } from './contact-block.ts';
 const TWILIO_GW = 'https://connector-gateway.lovable.dev/twilio';
 import { buildLaborQuote, createDraftEstimate, quoteSentence, quoteNote } from './labor-quote.ts';
 import { oilChangeBlocked, OIL_CHANGE_MEMBERSHIP_REPLY, OIL_CHANGE_MEMBERSHIP_REPLY_ES } from './oil-change-eligibility.ts';
-import { receptionistSlots, receptionistFromDate, requestsMorning } from './receptionist-times.ts';
+import { receptionistSlots, receptionistFromDate, requestsMorning, isSunday } from './receptionist-times.ts';
 import { missingReceptionistDetails } from './receptionist-intake.ts';
 const AI_URL = 'https://ai.gateway.lovable.dev/v1/responses';
 
@@ -126,8 +126,8 @@ export async function openSlots(sb: any, fromDate: string | null, days = 7, excl
   const out: { date: string; slots: number[] }[] = [];
   for (let i = 0; i < days; i++) {
     const date = addDays(start, i);
-    // No same-day bookings: today is always treated as fully booked.
-    if (date <= now.date) { out.push({ date, slots: [] }); continue; }
+    // No same-day bookings or Sunday service, even when the calendar is empty.
+    if (date <= now.date || isSunday(date)) { out.push({ date, slots: [] }); continue; }
     const earliest = OPEN_MIN;
     const slots: number[] = [];
     const blocked = (m: number) => (blocks || []).some((b: any) => {
@@ -144,6 +144,7 @@ export async function openSlots(sb: any, fromDate: string | null, days = 7, excl
 }
 
 export async function isSlotOpen(sb: any, date: string, time: string, excludeApptId?: string | null) {
+  if (isSunday(date)) return false;
   const [h, mi] = time.split(':').map(Number);
   const m = h * 60 + mi;
   const [day] = await openSlots(sb, date, 1, excludeApptId);
@@ -299,6 +300,7 @@ export async function handleBotReply(sb: any, from: string, body: string) {
 Now: ${nowEastern()} (Eastern).
 Request: service "${req.service_type || ''}", vehicle "${req.vehicle_info || ''}", issue "${req.description || ''}", address "${req.service_address || ''}".
 Customer's requested date/window: ${req.requested_date || 'none'} ${req.requested_time_window || ''}.
+The shop is closed every Sunday. Never offer or accept a Sunday appointment, even if requested; explain the closure and offer the next checked non-Sunday opening.
 OPEN start times (already account for existing appointments, drive time, and at least ${LEAD_MIN} minutes notice):
 ${availText}
 Never offer a date before Monday Nov 2, 2026. Always lead with the earliest listed open time on or after that date and tomorrow, whichever is later. Offer 10 AM–5 PM Eastern, earliest opening first. Every time is a REQUEST for Mike's approval, never a confirmed booking. Don't ask open-ended 'what time works?' — propose a specific listed time.

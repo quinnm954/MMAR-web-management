@@ -1,5 +1,8 @@
 # Roadmap
 
+## Receptionist recurring closure
+- [x] Exclude Sunday from phone/text offers and reject Sunday booking submissions; 32 tests passed, three scheduling handlers deployed and live voice agent sync succeeded. No real caller or customer text was initiated.
+
 ## Database performance and running credits
 - [x] Measured Oct 30–Nov 12 requested running usage (16.1045 credits, including 278 pico hours / 10.7613 credits), health, indexes, query plans and bounded Outlook worker logs. Query statistics reset Nov 12 12:03 UTC; safe schedule inventory/history interface unavailable.
 - [x] Added and verified approved-prospect queue index (111 → 1 buffer hits; empty eligible queue, 0.345 → 0.102ms execution). Phone refreshes now coalesce overlapping work and skip retired chat receipts; identical signed-in 17-second check removed 2 receipt requests, 12 regression tests passed, preview build clean.
