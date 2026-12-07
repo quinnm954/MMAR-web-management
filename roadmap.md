@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Receptionist recurring closure
+- [x] Clarified Sunday phone/text intake stays open for Monday–Saturday service; 31 regression tests passed, including Sunday contact offering Monday at 10 AM and Sunday service rejection. Deployed phone/text handlers and synchronized the live voice agent successfully; no real customer call/text was initiated.
 - [x] Exclude Sunday from phone/text offers and reject Sunday booking submissions; 32 tests passed, three scheduling handlers deployed and live voice agent sync succeeded. No real caller or customer text was initiated.
 
 ## Database performance and running credits

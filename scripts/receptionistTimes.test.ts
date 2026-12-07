@@ -1,8 +1,25 @@
-import { expect, test } from 'bun:test';
+import { expect, test, setSystemTime } from 'bun:test';
 import { receptionistSlots, receptionistFromDate, defaultStartMinute, requestsMorning } from '../supabase/functions/_shared/receptionist-times';
 import { buildOpener, openSlots, isSlotOpen } from '../supabase/functions/_shared/booking-bot';
 
 const times = [{ date: '2026-10-30', slots: [600, 630, 690, 720, 750, 1020, 1050] }];
+test('a request received on Sunday can offer Monday service', async () => {
+  setSystemTime(new Date('2026-12-06T15:00:00Z'));
+  try {
+    const sb = { from() {
+      const query: any = { then(resolve: any) { return Promise.resolve({ data: [], error: null }).then(resolve); } };
+      for (const method of ['select', 'gte', 'lte', 'not', 'lt', 'gt']) query[method] = () => query;
+      return query;
+    } };
+    const days = receptionistSlots(await openSlots(sb, '2026-12-06', 2));
+    expect(days[0]).toEqual({ date: '2026-12-06', slots: [] });
+    expect(days[1].date).toBe('2026-12-07');
+    expect(days[1].slots).toContain(600);
+    expect(await isSlotOpen(sb, '2026-12-07', '10:00')).toBe(true);
+  } finally {
+    setSystemTime();
+  }
+});
 test('Sundays never have receptionist offers, even with a morning request', () => {
   for (const date of ['2026-12-13', '2027-03-14', '2027-11-07', '2028-01-02']) {
     expect(receptionistSlots([{ date, slots: [600, 720, 1020] }])[0].slots).toEqual([]);

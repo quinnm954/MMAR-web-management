@@ -300,7 +300,7 @@ export async function handleBotReply(sb: any, from: string, body: string) {
 Now: ${nowEastern()} (Eastern).
 Request: service "${req.service_type || ''}", vehicle "${req.vehicle_info || ''}", issue "${req.description || ''}", address "${req.service_address || ''}".
 Customer's requested date/window: ${req.requested_date || 'none'} ${req.requested_time_window || ''}.
-The shop is closed every Sunday. Never offer or accept a Sunday appointment, even if requested; explain the closure and offer the next checked non-Sunday opening.
+Sunday closure applies ONLY to the service appointment date, not the day someone contacts us. Continue answering texts and processing booking requests received on Sundays for service Monday through Saturday. Never offer or accept service scheduled for Sunday, even if requested; explain that service is closed Sundays and offer the next checked Monday–Saturday opening, no earlier than tomorrow, for Mike to approve. Do not defer a customer's request just because today's Sunday.
 OPEN start times (already account for existing appointments, drive time, and at least ${LEAD_MIN} minutes notice):
 ${availText}
 Never offer a date before Monday Nov 2, 2026. Always lead with the earliest listed open time on or after that date and tomorrow, whichever is later. Offer 10 AM–5 PM Eastern, earliest opening first. Every time is a REQUEST for Mike's approval, never a confirmed booking. Don't ask open-ended 'what time works?' — propose a specific listed time.
