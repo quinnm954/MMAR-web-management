@@ -11,7 +11,6 @@ mock.module('../supabase/functions/_shared/booking-bot.ts', () => ({
   friendlyDate: () => 'Monday, Jan 5th',
 }));
 mock.module('../supabase/functions/_shared/missed-call.ts', () => ({ smsAllowed: async () => true }));
-mock.module('../supabase/functions/_shared/oil-change-eligibility.ts', () => ({ oilChangeBlocked: async () => false, OIL_CHANGE_MEMBERSHIP_REPLY: '', OIL_CHANGE_MEMBERSHIP_REPLY_ES: '' }));
 
 test('David saying He knows it saves known name and hands off without repeating intake', async () => {
   const { handleReceptionistText } = await import('../supabase/functions/_shared/sms-receptionist');
@@ -33,7 +32,7 @@ test('David saying He knows it saves known name and hands off without repeating 
   const sb = {
     from(table: string) {
       const query: any = { then(resolve: any) { return Promise.resolve({ data: records[table], error: null }).then(resolve); } };
-      for (const method of ['select', 'eq', 'not', 'order', 'limit', 'maybeSingle', 'gte', 'in']) query[method] = () => query;
+      for (const method of ['select', 'eq', 'not', 'order', 'limit', 'maybeSingle', 'gte', 'in', 'ilike']) query[method] = () => query;
       query.update = (payload: any) => { writes.push({ table, payload }); return query; };
       return query;
     },
@@ -63,7 +62,7 @@ test('new texter accepting a time still supplies name street address and vehicle
   };
   const sb = { from(table: string) {
     const query: any = { then(resolve: any) { return Promise.resolve({ data: records[table], error: null }).then(resolve); } };
-    for (const method of ['select', 'eq', 'not', 'order', 'limit', 'maybeSingle', 'gte', 'in']) query[method] = () => query;
+    for (const method of ['select', 'eq', 'not', 'order', 'limit', 'maybeSingle', 'gte', 'in', 'ilike']) query[method] = () => query;
     query.insert = (payload: any) => { writes.push({ table, payload }); return query; };
     return query;
   }, async rpc() { return { error: null }; } };
@@ -93,7 +92,7 @@ test('incomplete intake preserves diagnosis answers and checked offers on non-ac
   };
   const sb = { from(table: string) {
     const query: any = { then(resolve: any) { return Promise.resolve({ data: records[table], error: null }).then(resolve); } };
-    for (const method of ['select', 'eq', 'not', 'order', 'limit', 'maybeSingle', 'gte', 'in']) query[method] = () => query;
+    for (const method of ['select', 'eq', 'not', 'order', 'limit', 'maybeSingle', 'gte', 'in', 'ilike']) query[method] = () => query;
     query.insert = (payload: any) => { writes.push({ table, payload }); return query; };
     return query;
   }, async rpc() { return { error: null }; } };

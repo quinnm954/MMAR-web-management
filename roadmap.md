@@ -152,3 +152,7 @@
 
 ## Competitor quote matching
 - [x] Read itemized quote photos (lines, name, address, vehicle), show side-by-side in estimate editor with owner-only Match/Ignore; receptionists ask for itemized photos. 3 tests pass; deployed. No real customer photo tested yet.
+
+## Texter oil-change misreads
+- [x] Diagnostic requests never get the subscriber-only oil-change reply; declined mentions ("no oil change needed") are ignored.
+- [x] Staff are alerted on every oil-change block, repeat, or suspected misread.

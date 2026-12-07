@@ -2,7 +2,7 @@
 import { sendSms, digits, openSlots, label12, isSlotOpen, friendlyDate } from './booking-bot.ts';
 import { receptionistSlots, receptionistFromDate, requestsMorning } from './receptionist-times.ts';
 import { smsAllowed } from './missed-call.ts';
-import { oilChangeBlocked, OIL_CHANGE_MEMBERSHIP_REPLY, OIL_CHANGE_MEMBERSHIP_REPLY_ES } from './oil-change-eligibility.ts';
+import { oilChangeBlocked, isOilChange, isOilChangeReply, mentionsOil, withoutNegatedOil, OIL_CHANGE_MEMBERSHIP_REPLY, OIL_CHANGE_MEMBERSHIP_REPLY_ES } from './oil-change-eligibility.ts';
 import { checkedTextSlot, saveTextBookingRequest, resolvedTextBooking, missingTextIntake, deferKnownCustomerDetails, type TextBooking, type OpenDay } from './sms-booking-request.ts';
 
 const AI_URL = 'https://ai.gateway.lovable.dev/v1/responses';
@@ -24,6 +24,9 @@ async function askAi(system: string, input: { role: string; content: string }[])
     slot?: { date: string; time: string; accepted: boolean } | null;
   };
 }
+
+const OIL_CHANGE_FOLLOW_UP = 'Thanks — Mike will follow up with you directly.';
+const OIL_CHANGE_FOLLOW_UP_ES = 'Gracias, Mike se comunicará con usted directamente.';
 
 const nowEt = () => new Date().toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 
@@ -63,18 +66,34 @@ export async function handleReceptionistText(sb: any, from: string, body: string
   const regionText = (regions || []).filter((r: any) => r.active).map((r: any) =>
     `${r.name}${staffed.has(r.slug) ? '' : ' (WAITLIST ONLY: no tech yet — take details, no prices or times)'}: ${(r.cities || []).join(', ')}`).join('\n') || 'Fort Myers, Lehigh Acres';
 
-  const history = [...(recent || [])].reverse().slice(-14).map((m: any) => ({
+  const rawHistory = [...(recent || [])].reverse().slice(-14).map((m: any) => ({
     role: m.direction === 'inbound' ? 'user' : 'assistant', content: String(m.body || '').slice(0, 800),
   })).filter((m) => m.content);
-  if (!history.length || history[history.length - 1].role !== 'user') history.push({ role: 'user', content: text });
+  if (!rawHistory.length || rawHistory[rawHistory.length - 1].role !== 'user') rawHistory.push({ role: 'user', content: text });
+  // Oil-change decisions rest on the customer's own words, never on our earlier replies or an AI summary.
+  const customerWords = rawHistory.filter(m => m.role === 'user').map(m => m.content);
+  const askedOil = customerWords.some(m => mentionsOil(m));
+  const priorOilReplies = rawHistory.filter(m => m.role === 'assistant' && isOilChangeReply(m.content)).length;
+  // Earlier oil-change replies the customer never asked for were misreads; keep them out of the AI's context.
+  const history = askedOil ? rawHistory : rawHistory.filter(m => !(m.role === 'assistant' && isOilChangeReply(m.content)));
   const deferDetails = history.some(m => m.role === 'user' && deferKnownCustomerDetails(m.content, Boolean(prof)));
 
+  const flagStaff = (title: string) => sb.rpc('_notify_staff_customer_action', { _title: title, _body: `${prof?.full_name || from}: ${text.slice(0, 120)}`, _link: '/admin/phone' }).then(() => {}, () => {});
   const blockOilChange = async (description: string) => {
     if (!(await oilChangeBlocked(sb, { customer_phone: from, customer_id: prof?.id, description }))) return false;
-    const reply = /aceite|cambio/i.test(text) ? OIL_CHANGE_MEMBERSHIP_REPLY_ES : OIL_CHANGE_MEMBERSHIP_REPLY;
-    if (await smsAllowed()) {
-      await sendSms(sb, from, reply, 'ai');
+    const es = /aceite|cambio/i.test(text);
+    if (priorOilReplies) {
+      // Never loop the same canned reply: a repeat means this customer needs a person.
+      await flagStaff('Check texter: oil-change reply repeating');
+      const followUp = es ? OIL_CHANGE_FOLLOW_UP_ES : OIL_CHANGE_FOLLOW_UP;
+      const lastReply = [...rawHistory].reverse().find(m => m.role === 'assistant')?.content;
+      if (lastReply !== OIL_CHANGE_FOLLOW_UP && lastReply !== OIL_CHANGE_FOLLOW_UP_ES && await smsAllowed()) await sendSms(sb, from, followUp, 'ai');
+      return true;
     }
+    if (await smsAllowed()) {
+      await sendSms(sb, from, es ? OIL_CHANGE_MEMBERSHIP_REPLY_ES : OIL_CHANGE_MEMBERSHIP_REPLY, 'ai');
+    }
+    await flagStaff('Oil change — subscription required');
     return true;
   };
   if (await blockOilChange(text)) return;
@@ -116,7 +135,15 @@ Respond ONLY with JSON: {"reply": string, "handoff": boolean, "slot": null or {"
   try { ai = await askAi(system, history); }
   catch (e) { console.error('sms receptionist ai', e); return; }
 
-  if (ai.booking?.description && await blockOilChange(ai.booking.description)) return;
+  if (ai.booking?.description && isOilChange(ai.booking.description)) {
+    if (askedOil) {
+      if (await blockOilChange(ai.booking.description)) return;
+    } else {
+      // The AI summary claims an oil change the customer never asked for: keep their request moving on their own words and flag it.
+      await flagStaff('Check texter: possible oil-change misread');
+      ai.booking.description = withoutNegatedOil(customerWords.slice(-3).join(' ')).replace(/\s+/g, ' ').trim().slice(0, 500) || 'Service request (see texts)';
+    }
+  }
 
   const slot = checkedTextSlot(ai.slot, days);
   let reply = String(ai.reply || '').trim();
