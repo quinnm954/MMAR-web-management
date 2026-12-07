@@ -503,6 +503,7 @@ export type Database = {
           customer_phone: string
           description: string | null
           draft_estimate_id: string | null
+          fault_codes: string[]
           gbraid: string | null
           gclid: string | null
           geo_city: string | null
@@ -544,6 +545,7 @@ export type Database = {
           customer_phone: string
           description?: string | null
           draft_estimate_id?: string | null
+          fault_codes?: string[]
           gbraid?: string | null
           gclid?: string | null
           geo_city?: string | null
@@ -584,6 +586,7 @@ export type Database = {
           customer_phone?: string
           description?: string | null
           draft_estimate_id?: string | null
+          fault_codes?: string[]
           gbraid?: string | null
           gclid?: string | null
           geo_city?: string | null
@@ -4701,6 +4704,7 @@ export type Database = {
         Returns: boolean
       }
       estimate_repair_name: { Args: { _line_items: Json }; Returns: string }
+      extract_fault_codes: { Args: { _text: string }; Returns: string[] }
       get_appointment_confirmation: { Args: { _token: string }; Returns: Json }
       get_calendar_feed_token: { Args: { _rotate?: boolean }; Returns: string }
       get_estimate_by_token: { Args: { _token: string }; Returns: Json }

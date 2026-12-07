@@ -3,6 +3,7 @@ import { sendSms, digits, openSlots, label12, isSlotOpen, friendlyDate } from '.
 import { receptionistSlots, receptionistFromDate, requestsMorning } from './receptionist-times.ts';
 import { smsAllowed } from './missed-call.ts';
 import { oilChangeBlocked, isOilChange, isOilChangeReply, mentionsOil, withoutNegatedOil, OIL_CHANGE_MEMBERSHIP_REPLY, OIL_CHANGE_MEMBERSHIP_REPLY_ES } from './oil-change-eligibility.ts';
+import { withCustomerCodes, FAULT_CODE_RULE } from './fault-codes.ts';
 import { checkedTextSlot, saveTextBookingRequest, resolvedTextBooking, missingTextIntake, deferKnownCustomerDetails, type TextBooking, type OpenDay } from './sms-booking-request.ts';
 
 const AI_URL = 'https://ai.gateway.lovable.dev/v1/responses';
@@ -125,6 +126,7 @@ OPEN times (Eastern, accounting for appointments, travel and blocked time):
 ${availability}
 - For every potential customer requesting service, collect their actual name, service street address with city and ZIP (city alone is NOT an address), vehicle year/make/model, problem and preferred day. Ask engine size once; if unknown, move on. Ask the next missing detail in each reply and continue intake after a time is chosen; do not end with just a time acknowledgment. Don't re-ask known details. Always fill "booking" with ALL details known from the conversation on each service-intake turn, even when incomplete, so new answers are saved. Never use a city as the name or invent details. Mike must review and confirm every request.
 - For a saved customer who says Mike already knows their details, acknowledge that and leave missing details to Mike. Do not ask the same intake questions again or invent their address. ${deferDetails ? 'This customer already said Mike knows: do not ask for name or address again; hand off missing details to Mike.' : ''}
+- ${FAULT_CODE_RULE}
 - If they ask for Mike/a person, are upset, or it's urgent/unsafe, set handoff=true and say Mike will reach out shortly.
 - Payment: cash is not accepted; customers pay the invoice, not the technician.
 - If the message needs no reply (e.g. "thanks", "ok", emoji), reply with an empty string.
@@ -144,6 +146,9 @@ Respond ONLY with JSON: {"reply": string, "handoff": boolean, "slot": null or {"
       ai.booking.description = withoutNegatedOil(customerWords.slice(-3).join(' ')).replace(/\s+/g, ' ').trim().slice(0, 500) || 'Service request (see texts)';
     }
   }
+
+  // Codes the customer texted are recorded even when the AI summary leaves them out.
+  if (ai.booking?.description) ai.booking.description = withCustomerCodes(ai.booking.description, customerWords.join(' ')).slice(0, 2000);
 
   const slot = checkedTextSlot(ai.slot, days);
   let reply = String(ai.reply || '').trim();

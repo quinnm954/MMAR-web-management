@@ -1,3 +1,4 @@
+import { FAULT_CODE_RULE } from '../_shared/fault-codes.ts';
 import { contactBlocked } from '../_shared/contact-block.ts';
 import { requireInternal } from '../_shared/internal-auth.ts';
 import { requireTwilio } from '../_shared/twilio-webhook.ts';
@@ -96,6 +97,7 @@ Facts:
 - Parts sourcing: whenever parts come up (buying a part, or a repair that needs parts), FIRST suggest the customer order them from the Advance Auto Parts website (advanceautoparts.com), which offers same-day delivery, and we install them. If the customer insists we provide the parts, agree — we will source them and Mike includes them in the written quote.
 - Competitor quotes: if a caller mentions a price or quote from another shop or service (e.g. Valyou), say Mike can review it and ask them to text a photo or screenshot of the itemized quote, showing the parts and labor lines, to this number. Never promise to match or beat it; Mike decides.
 - Pricing: the ONLY price you may ever give is the diagnosis fee, and only when the caller needs a diagnosis. Never quote labor, parts, or repair prices — for a specific repair say Mike will review it and send a written quote by text or email.
+- ${FAULT_CODE_RULE}
 - We book appointments starting the next day. Phone and text: 813-501-7572.
 - MMAR Care is our maintenance membership plan.
 
@@ -235,7 +237,7 @@ Deno.serve(async (req) => {
                   customer_name: { type: 'string', description: 'Caller full name' },
                   customer_phone: { type: 'string', description: 'Best phone number' },
                   vehicle_info: { type: 'string', description: 'Year make model engine, e.g. 2011 Chevy Cruze 1.4L' },
-                  description: { type: 'string', description: 'What is wrong with the vehicle' },
+                  description: { type: 'string', description: 'What is wrong with the vehicle. Include any fault codes the caller volunteers exactly (e.g. P0420); never ask for codes' },
                   service_address: { type: 'string', description: 'Service street address where the car is, not just the city' },
                   service_city: { type: 'string', description: 'City where the car is (always ask and confirm)' },
                   service_zip: { type: 'string', description: 'ZIP code where the car is (always ask and confirm)' },

@@ -1,3 +1,4 @@
+import { withCustomerCodes } from './fault-codes.ts';
 import { contactBlocked } from './contact-block.ts';
 // Booking follow-up bot: proposes afternoon times and saves requests for staff approval.
 const TWILIO_GW = 'https://connector-gateway.lovable.dev/twilio';
@@ -342,6 +343,9 @@ Respond ONLY with JSON: {"reply": string, "confirmed": boolean, "date": "YYYY-MM
   await sendSms(sb, from, reply, 'ai');
   const update: Record<string, unknown> = { bot_history: [...history, { role: 'assistant', content: reply }], bot_updated_at: new Date().toISOString() };
   if (status !== 'confirmed') update.bot_status = status;
+  // Codes volunteered in a reply are kept on the request; they are never asked for.
+  const described = withCustomerCodes(req.description, body);
+  if (described !== String(req.description || '').trim()) update.description = described.slice(0, 2000);
   await sb.from('booking_requests').update(update).eq('id', req.id);
   if (status === 'handoff' && !requested) await sb.rpc('_notify_staff_customer_action', { _title: 'Customer wants Mike', _body: `${req.customer_name || from}: ${body.slice(0, 120)}`, _link: '/admin/dashboard?tab=frontdesk' }).then(() => {}, () => {});
   return true;

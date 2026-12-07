@@ -162,3 +162,6 @@
 - [x] Staff-only streaming assistant with Technician and Admin modes
 - [x] Drawer with mode switcher, work-order badge, quick actions and thumbs
 - [x] Live check from a work order (admin side; technician login not tried)
+
+## Customer fault codes
+- [x] Never required; codes a customer volunteers by web form, text or call are saved on the request and its work order.
