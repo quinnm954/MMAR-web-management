@@ -48,6 +48,7 @@ import AdminSalesDashboard from '@/components/admin/AdminSalesDashboard';
 import AdConversionsCard from '@/components/admin/AdConversionsCard';
 import { lazy, Suspense } from 'react';
 import AdminHomeLaunchpad from '@/components/admin/AdminHomeLaunchpad';
+import { MasterMechanicButton } from '@/components/mechanic/MasterMechanicProvider';
 import AdminCustomerShare from '@/components/admin/AdminCustomerShare';
 import AdminGarage from '@/components/admin/AdminGarage';
 import AdminDeclinedWork from '@/components/admin/AdminDeclinedWork';
@@ -140,6 +141,7 @@ const AdminDashboard = () => {
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
             </Button>
             <NotificationsBell />
+            <MasterMechanicButton />
             <Button
               variant="ghost"
               size="sm"

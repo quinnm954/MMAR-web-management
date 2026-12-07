@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import GCalView, { CalView } from "@/components/calendar/GCalView";
 import { useNavigate } from "react-router-dom";
 import { useLaborMinutes, endFromLabor } from "@/lib/useLaborMinutes";
+import { MasterMechanicButton } from "@/components/mechanic/MasterMechanicProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -367,6 +368,7 @@ const TechJobs = () => {
                       <CheckCircle2 className="h-5 w-5 mr-2" /> Finish job
                     </Button>
                   )}
+                  <MasterMechanicButton variant="job" appointmentId={r.id} className="w-full" />
                   <Button
                     variant="hero"
                     size="sm"

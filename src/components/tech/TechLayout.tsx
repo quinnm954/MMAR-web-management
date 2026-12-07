@@ -3,6 +3,7 @@ import { ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Wrench, ClipboardCheck, LogOut, LayoutDashboard, Users, History, Bell, MessageCircle } from "lucide-react";
 import NotificationsBell from "@/components/notifications/NotificationsBell";
+import { MasterMechanicButton } from "@/components/mechanic/MasterMechanicProvider";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import InstallAppBanner from "@/components/shell/InstallAppBanner";
@@ -44,6 +45,7 @@ const TechLayout = ({ children }: { children: ReactNode }) => {
           </div>
           <div className="flex items-center gap-1">
             <NotificationsBell />
+            <MasterMechanicButton />
             <Button variant="ghost" size="sm" className="tap-44" onClick={async () => { await signOut(); navigate("/"); }}>
               <LogOut className="h-4 w-4 mr-1" /> Sign out
             </Button>

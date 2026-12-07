@@ -121,6 +121,117 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_mechanic_feedback: {
+        Row: {
+          created_at: string
+          id: string
+          message_id: string
+          note: string | null
+          rating: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message_id: string
+          note?: string | null
+          rating: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message_id?: string
+          note?: string | null
+          rating?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_mechanic_feedback_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "ai_mechanic_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_mechanic_messages: {
+        Row: {
+          content: string
+          created_at: string
+          created_by: string | null
+          id: string
+          mode: string
+          role: string
+          thread_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          mode: string
+          role: string
+          thread_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          mode?: string
+          role?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_mechanic_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "ai_mechanic_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_mechanic_threads: {
+        Row: {
+          appointment_id: string | null
+          created_at: string
+          created_by: string
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          appointment_id?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          appointment_id?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_mechanic_threads_appointment_id_fkey"
+            columns: ["appointment_id"]
+            isOneToOne: false
+            referencedRelation: "appointments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_usage_log: {
         Row: {
           completion_tokens: number | null
@@ -161,6 +272,7 @@ export type Database = {
           created_at: string
           customer_id: string
           description: string | null
+          fault_codes: string[]
           geo_city: string | null
           geo_county: string | null
           geo_lat: number | null
@@ -195,6 +307,7 @@ export type Database = {
           created_at?: string
           customer_id: string
           description?: string | null
+          fault_codes?: string[]
           geo_city?: string | null
           geo_county?: string | null
           geo_lat?: number | null
@@ -228,6 +341,7 @@ export type Database = {
           created_at?: string
           customer_id?: string
           description?: string | null
+          fault_codes?: string[]
           geo_city?: string | null
           geo_county?: string | null
           geo_lat?: number | null
@@ -4524,6 +4638,10 @@ export type Database = {
       admin_decline_booking_request: {
         Args: { _id: string; _reason?: string }
         Returns: Json
+      }
+      ai_mechanic_thread_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
       }
       bot_confirm_booking_request: {
         Args: { _date: string; _id: string; _time: string }

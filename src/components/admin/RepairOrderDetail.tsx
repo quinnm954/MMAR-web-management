@@ -14,6 +14,7 @@ import { Link } from "react-router-dom";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import ROAttachments from "./ROAttachments";
+import { MasterMechanicButton } from "@/components/mechanic/MasterMechanicProvider";
 import DeleteButton from "./DeleteButton";
 import { generateInvoiceForRepairOrder } from "@/lib/repairOrders";
 import { sendAppointmentConfirmation } from "@/lib/appointmentConfirm";
@@ -352,6 +353,7 @@ export default function RepairOrderDetail({ appointmentId, open, onClose }: Prop
             )}
           </DialogTitle>
         </DialogHeader>
+        {appt && <MasterMechanicButton variant="job" appointmentId={appt.id} className="self-start" />}
 
         {loading && (
           <div className="flex justify-center py-12">

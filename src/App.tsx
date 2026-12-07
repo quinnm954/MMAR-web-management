@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
+import { MasterMechanicProvider } from "@/components/mechanic/MasterMechanicProvider";
 import { isPhoneApp } from "@/lib/phoneApp";
 import { useNavigate } from "react-router-dom";
 import { GtagRouteTracker } from "@/components/GtagRouteTracker";
@@ -127,6 +128,7 @@ const App = () => (
           <GtagRouteTracker />
           <AppBadgeSync />
           <PhoneAppGuard />
+          <MasterMechanicProvider>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/tech-agreement/:token" element={<TechAgreementSign />} />
@@ -216,6 +218,7 @@ const App = () => (
             <Route path="/:landingSlug" element={<LocalLanding />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </MasterMechanicProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

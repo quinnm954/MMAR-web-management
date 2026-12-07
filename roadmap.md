@@ -156,3 +156,9 @@
 ## Texter oil-change misreads
 - [x] Diagnostic requests never get the subscriber-only oil-change reply; declined mentions ("no oil change needed") are ignored.
 - [x] Staff are alerted on every oil-change block, repeat, or suspected misread.
+
+## AI Master Mechanic
+- [x] Saved conversations, ratings and fault codes on work orders
+- [x] Staff-only streaming assistant with Technician and Admin modes
+- [x] Drawer with mode switcher, work-order badge, quick actions and thumbs
+- [x] Live check from a work order (admin side; technician login not tried)
