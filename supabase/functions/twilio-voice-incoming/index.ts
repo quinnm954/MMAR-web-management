@@ -1,5 +1,6 @@
 import { contactBlocked } from '../_shared/contact-block.ts';
 import { requireTwilio } from '../_shared/twilio-webhook.ts';
+import { unansweredGreeting } from '../_shared/receptionist-switch.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0';
 
 const corsHeaders = {
@@ -87,8 +88,8 @@ Deno.serve(async (req) => {
   }
 
   const forward = settings.forward_to_number?.trim();
-  const greeting = settings.voicemail_greeting ||
-    'Please leave a message after the tone.';
+  // Receptionist switched off: unanswered callers hear the owner's "text me" message, then may leave a voicemail.
+  const greeting = unansweredGreeting(settings);
   const recordCalls = settings.record_calls !== false;
   const transcribe = settings.transcribe_voicemail !== false;
   const ringTimeout = Number(settings.ring_timeout_seconds) || 20;

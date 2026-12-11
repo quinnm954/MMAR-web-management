@@ -1,5 +1,6 @@
 import { useCustomerHappiness } from '@/hooks/useCustomerHappiness';
 import AddCustomerFromThread from '@/components/admin/AddCustomerFromThread';
+import ReceptionistSwitch from '@/components/admin/ReceptionistSwitch';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { format, formatDistanceToNow } from 'date-fns';
 import {
@@ -602,6 +603,7 @@ export default function AdminPhoneHub({ fullscreen = false }: { fullscreen?: boo
                   <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[hsl(var(--ios-label-2))]" />
                   <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search" className="w-full h-9 rounded-[10px] bg-[hsl(var(--ios-fill))] pl-8 pr-3 text-[17px] placeholder:text-[hsl(var(--ios-label-2))] outline-none" />
                 </div>
+                {mode !== 'email' && <ReceptionistSwitch />}
                 {mode === 'email' && (
                   <div className="grid grid-cols-3 mt-3 p-0.5 rounded-[9px] bg-[hsl(var(--ios-fill))]">
                     {(['inbox', 'sent', 'drafts'] as EmailFolder[]).map(folder => (

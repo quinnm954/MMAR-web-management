@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
+import { receptionistFlags, receptionistOn } from '@/lib/receptionistSwitch';
 import { AlertTriangle, Bot, CheckCircle2, Copy, Loader2, Phone } from 'lucide-react';
 
 type Hours = { open: string; close: string } | null;
@@ -26,6 +27,8 @@ type Settings = {
   ai_agent_id: string | null;
   ai_greeting: string;
   ai_summary_to_number: string | null;
+  ai_sms_enabled: boolean;
+  receptionist_off_message: string;
 };
 
 const DAYS: Array<{ key: keyof BusinessHours; label: string }> = [
@@ -70,7 +73,8 @@ export default function AdminPhoneSettings() {
         transcribe_voicemail: s.transcribe_voicemail,
         ring_timeout_seconds: Number(s.ring_timeout_seconds) || 20,
         ai_enabled: s.ai_enabled,
-        ai_sms_enabled: (s as any).ai_sms_enabled !== false,
+        ai_sms_enabled: s.ai_sms_enabled !== false,
+        receptionist_off_message: s.receptionist_off_message,
         ai_greeting: s.ai_greeting,
         ai_summary_to_number: s.ai_summary_to_number || null,
       })
@@ -163,20 +167,24 @@ export default function AdminPhoneSettings() {
 
       <Card className="border-accent/40">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Bot className="h-5 w-5" />AI answering (missed calls)</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Bot className="h-5 w-5" />AI receptionist</CardTitle>
           <CardDescription>When you don't pick up, an AI receptionist answers, answers questions, takes booking requests, and can transfer urgent callers to you. You get a text summary after each call.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label htmlFor="ai" className="text-base">Let AI answer missed calls</Label>
-            <Switch id="ai" checked={s.ai_enabled} disabled={!s.ai_agent_id} onCheckedChange={(v) => setS({ ...s, ai_enabled: v })} />
+            <Label htmlFor="ai" className="text-base">AI receptionist (calls and texts)</Label>
+            <Switch id="ai" checked={receptionistOn(s)} onCheckedChange={(v) => setS({ ...s, ...receptionistFlags(v) })} />
           </div>
-          {!s.ai_agent_id && <p className="text-xs text-muted-foreground">Click "Set up AI receptionist" first.</p>}
-          <div className="flex items-center justify-between">
-            <Label htmlFor="aisms" className="text-base">Let AI answer texts</Label>
-            <Switch id="aisms" checked={(s as any).ai_sms_enabled !== false} onCheckedChange={(v) => setS({ ...s, ai_sms_enabled: v } as any)} />
+          <p className="text-xs text-muted-foreground -mt-2">
+            {receptionistOn(s)
+              ? 'Answers missed calls and texts. Stays quiet for 2 hours after you text someone yourself.'
+              : 'Off: your phone still rings first. Missed callers hear the message below and can leave a voicemail; texts get no automatic reply.'}
+          </p>
+          {!s.ai_agent_id && <p className="text-xs text-muted-foreground">Calls need "Set up AI receptionist" once before the AI can answer them.</p>}
+          <div>
+            <Label htmlFor="offmsg">What callers hear when the receptionist is off</Label>
+            <Textarea id="offmsg" rows={4} value={s.receptionist_off_message || ''} onChange={(e) => setS({ ...s, receptionist_off_message: e.target.value })} />
           </div>
-          <p className="text-xs text-muted-foreground -mt-2">Stays quiet for 2 hours after you text someone yourself.</p>
           <div>
             <Label htmlFor="aig">What the AI says first</Label>
             <Textarea id="aig" rows={2} value={s.ai_greeting} onChange={(e) => setS({ ...s, ai_greeting: e.target.value })} />

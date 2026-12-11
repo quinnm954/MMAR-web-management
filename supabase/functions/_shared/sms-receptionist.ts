@@ -1,4 +1,5 @@
 // AI text receptionist: answers any inbound text that the booking bot isn't already handling.
+import { textReceptionistOn } from './receptionist-switch.ts';
 import { sendSms, digits, openSlots, label12, isSlotOpen, friendlyDate } from './booking-bot.ts';
 import { receptionistSlots, receptionistFromDate, requestsMorning } from './receptionist-times.ts';
 import { smsAllowed } from './missed-call.ts';
@@ -34,8 +35,7 @@ const nowEt = () => new Date().toLocaleString('en-US', { timeZone: 'America/New_
 export async function handleReceptionistText(sb: any, from: string, body: string, threadId: string) {
   const text = body.trim();
   if (!text || /^\s*(stop|stopall|unsubscribe|cancel|end|quit|start|unstop|help)\s*$/i.test(text)) return;
-  const { data: ps } = await sb.from('phone_settings').select('ai_sms_enabled').eq('id', 1).maybeSingle();
-  if (ps && ps.ai_sms_enabled === false) return;
+  if (!(await textReceptionistOn(sb))) return;
   const key = digits(from);
   if (key.length !== 10) return; // short codes / automated senders
 

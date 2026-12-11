@@ -165,3 +165,7 @@
 
 ## Customer fault codes
 - [x] Never required; codes a customer volunteers by web form, text or call are saved on the request and its work order.
+
+## AI receptionist on/off switch
+- [x] One switch (Phone screen and Phone settings) turns the receptionist on or off for calls and texts.
+- [x] Off: phone rings first, missed callers hear the editable "under a car, send a text" message and can leave a voicemail; texts get no automatic reply.

@@ -1,3 +1,4 @@
+import { textReceptionistOn } from './receptionist-switch.ts';
 import { withCustomerCodes } from './fault-codes.ts';
 import { contactBlocked } from './contact-block.ts';
 // Booking follow-up bot: proposes afternoon times and saves requests for staff approval.
@@ -200,6 +201,8 @@ export function buildOpener(req: any, avail: { date: string; slots: number[] }[]
 }
 
 export async function startBot(sb: any, id: string) {
+  // Receptionist switched off: no automated opener; the request waits for staff untouched.
+  if (!(await textReceptionistOn(sb))) return { skipped: true, receptionistOff: true };
   const { data: req } = await sb.from('booking_requests')
     .update({ bot_status: 'active', bot_updated_at: new Date().toISOString() })
     .eq('id', id).is('bot_status', null).is('converted_appointment_id', null)
@@ -280,6 +283,7 @@ export async function handleBotReply(sb: any, from: string, body: string) {
       await sb.from('booking_requests').update({ bot_status: 'stopped' }).eq('id', r.id);
     return false;
   }
+  if (!(await textReceptionistOn(sb))) return false;
   const { data: list } = await sb.from('booking_requests').select('*').eq('bot_status', 'active')
     .gte('created_at', new Date(Date.now() - 14 * 86400_000).toISOString()).order('created_at', { ascending: false });
   const req = (list || []).find((r: any) => digits(r.customer_phone) === digits(from));
