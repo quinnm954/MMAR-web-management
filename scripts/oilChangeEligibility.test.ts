@@ -8,7 +8,8 @@ const originalDeno = globals.Deno;
 beforeAll(() => { globals.Deno = { env: { get: () => undefined } }; });
 afterAll(() => { globals.Deno = originalDeno; });
 
-const req = { id: 'test', customer_phone: '+12397899190', customer_name: 'Test', service_type: 'Mobile Oil Change', description: '', bot_history: [] };
+// Intake is complete, so the booking texter (not general intake) owns this conversation.
+const req = { id: 'test', customer_phone: '+12397899190', customer_name: 'Test', service_address: '123 Main St', vehicle_info: '2015 Toyota Camry', service_type: 'Mobile Oil Change', description: '', bot_history: [] };
 function client(eligible = false) {
   const writes: any[] = [];
   const reads: string[] = [];

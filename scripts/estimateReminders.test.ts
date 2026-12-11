@@ -1,4 +1,12 @@
-import { expect, mock, setSystemTime, test } from 'bun:test';
+import { afterAll, expect, mock, setSystemTime, test } from 'bun:test';
+
+// Module mocks are global in Bun: keep the real modules and put them back so other test files are unaffected.
+const shared = ['booking-bot', 'financing-reminders'].map(name => `../supabase/functions/_shared/${name}.ts`);
+const real = await Promise.all(shared.map(async path => ({ ...(await import(path)) })));
+afterAll(() => {
+  shared.forEach((path, i) => mock.module(path, () => real[i]));
+  mock.module('npm:@supabase/supabase-js@2', () => ({ createClient: () => { throw new Error('Unexpected live Cloud client in unit test'); } }));
+});
 
 test('hourly worker sends no estimate reminders, including pre-expiry nudges', async () => {
   setSystemTime(new Date('2026-11-03T17:00:00Z'));

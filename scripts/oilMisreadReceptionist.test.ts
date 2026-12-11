@@ -1,4 +1,8 @@
-import { expect, test, mock } from 'bun:test';
+import { afterAll, expect, test, mock } from 'bun:test';
+
+// Module mocks are global in Bun: keep the real modules and put them back so other test files are unaffected.
+const realBookingBot = { ...(await import('../supabase/functions/_shared/booking-bot.ts')) };
+afterAll(() => { mock.module('../supabase/functions/_shared/booking-bot.ts', () => realBookingBot); });
 import { isOilChange, OIL_CHANGE_MEMBERSHIP_REPLY } from '../supabase/functions/_shared/oil-change-eligibility.ts';
 
 const replies: string[] = [];

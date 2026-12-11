@@ -1,4 +1,8 @@
-import { expect, test, mock } from 'bun:test';
+import { afterAll, expect, test, mock } from 'bun:test';
+
+// Module mocks are global in Bun: keep the real modules and put them back so other test files are unaffected.
+const realBookingBot = { ...(await import('../supabase/functions/_shared/booking-bot.ts')) };
+afterAll(() => { mock.module('../supabase/functions/_shared/booking-bot.ts', () => realBookingBot); });
 
 const replies: string[] = [];
 mock.module('../supabase/functions/_shared/booking-bot.ts', () => ({
@@ -27,7 +31,7 @@ test('David saying He knows it saves known name and hands off without repeating 
     phone_settings: { ai_sms_enabled: true }, profiles: [{ id: 'david', full_name: 'David Case', phone: '+15555550101' }],
     employees: [], user_roles: [{ role: 'customer' }], vehicles: [], service_regions: [], user_service_regions: [],
     sms_messages: [{ direction: 'inbound', body: 'He knows it', created_at: new Date().toISOString() }],
-    booking_requests: [{ id: 'request', customer_phone: '+15555550101', customer_name: 'David Case' }],
+    booking_requests: [{ id: 'request', status: 'new', customer_phone: '+15555550101', customer_name: 'David Case' }],
   };
   const sb = {
     from(table: string) {
