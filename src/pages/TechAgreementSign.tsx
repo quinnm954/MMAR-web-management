@@ -82,7 +82,7 @@ export default function TechAgreementSign() {
             <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => window.print()}><Printer className="h-4 w-4 mr-1" /> Save PDF</Button>{ret && ret.startsWith("/tech") && <Button size="sm" onClick={() => nav(ret, { replace: true })}>Continue to app</Button>}</div>
           </div>
         )}
-        {a.agreement_version === 2 && <p className="text-xs text-muted-foreground print:hidden">Legal draft: obtain Florida legal and insurance review before signing.</p>}
+        {a.agreement_version !== undefined && a.agreement_version >= 2 && <p className="text-xs text-muted-foreground print:hidden">Legal draft: obtain Florida legal and insurance review before signing.</p>}
         {!scheduleReady && <p role="alert" className="border-l-2 border-accent pl-3 text-sm print:hidden">The company must complete the weekly payment schedule before either party signs. Contact the company to finalize it.</p>}
         <TechAgreementDocument
           a={a}

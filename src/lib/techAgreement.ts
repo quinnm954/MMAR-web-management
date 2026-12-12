@@ -1,8 +1,9 @@
 import { legacyAgreementSections, LEGACY_INITIAL_LABELS, COMPANY_DBA as LEGACY_DBA } from './legacyTechAgreement';
+import agreementV2 from './techAgreementV2.json';
 
 export const COMPANY_LEGAL = 'Capital Services Management, INC.';
 export const COMPANY_DBA = "Mike’s Mobile Auto Repair (MMAR)";
-export const AGREEMENT_VERSION = 2;
+export const AGREEMENT_VERSION = 3;
 export const CONTRACTOR_RATE = 50;
 export const PAYMENT_METHODS = ['Cash App', 'Venmo'] as const;
 export type PaymentMethod = typeof PAYMENT_METHODS[number];
@@ -26,6 +27,17 @@ export type AgreementSnapshot = {
   companyDba: string;
   initialLabels: Record<string, string>;
   sections: AgreementSection[];
+  customerProtection?: {
+    directAndIndirect: true;
+    coveredBusinessRelationships: readonly string[];
+    intermediariesCovered: true;
+    postTerminationMonths: 12;
+    protectedCustomersOnly: true;
+    unrelatedIndependentWorkAllowed: true;
+    exceptions: readonly string[];
+    technicianPersonallyBound: true;
+    separateEntityAutomaticallyBound: false;
+  };
   compensation?: {
     rate: number;
     basis: 'assigned_job_approved_labor_hours';
@@ -100,6 +112,8 @@ export function agreementSections(): AgreementSection[] {
       'During the engagement, Technician must not divert Company assignments, secretly arrange direct payment, use Company information to steer customers away, or solicit personal side work from Company customers in connection with an assignment. Other independent work remains permitted if it does not misuse confidential information or interfere with accepted Company commitments.',
       'For 12 months after termination, Technician will not directly target or solicit competing automotive repair business from a Company customer or fleet account with whom Technician had material dealings through Company during the preceding 12 months, or whose nonpublic service needs Technician learned through authorized Company access, within the Florida service area in which those dealings occurred. The restriction protects specific customer relationships and confidential information, not all potential customers or Technician’s ability to earn a living.',
       'Documented pre-existing customer relationships, untargeted general advertising and unsolicited customer contact not induced by a prohibited solicitation are excluded, provided Company confidential information is not used. This is not a blanket prohibition on accepting all work or competing throughout Florida. Any restraint must be limited to what applicable law permits and legitimate business interests justify. Company may seek proven damages and legally available injunctive relief, subject to proof and court requirements; no automatic per-customer penalty or guaranteed injunction applies. The parties will obtain Florida attorney review of this restriction before relying on it.',
+      'The restrictions in this section apply to Technician’s conduct both directly and indirectly, including conduct through any business Technician owns, operates, controls, manages, works for or assists. Technician must not use such a business, another person, a referral arrangement or an intermediary to carry out customer solicitation, assignment diversion or misuse of Company confidential information that this section prohibits Technician from undertaking personally. This includes arranging for a protected customer or fleet account to move Company work to Technician’s business through prohibited solicitation or diversion.',
+      'These obligations bind Technician personally and do not, by themselves, make a separate business entity a party to this Agreement. They do not prohibit lawful unrelated independent work, documented pre-existing customer relationships, untargeted general advertising or genuinely unsolicited customer contact that falls within the existing exceptions and does not involve prohibited diversion or misuse of Company information.',
     ] },
     { title: '13. Termination and Orderly Customer Handoff', paragraphs: [
       'This Agreement begins on the effective date and continues until either party gives written notice of termination; text or email to the designated business contact is acceptable. Company may stop offering assignments immediately for safety concerns, coverage lapses, serious misconduct or material breach. Technician must promptly disclose any accepted work that cannot be completed and cooperate in an orderly handoff without abandoning a vehicle in an unsafe condition.',
@@ -126,10 +140,18 @@ export function buildAgreementSnapshot(version = AGREEMENT_VERSION, legacyRate =
     companyLegal: COMPANY_LEGAL, companyDba: LEGACY_DBA, initialLabels: LEGACY_INITIAL_LABELS,
     sections: legacyAgreementSections(legacyRate),
   };
+  if (version === 2) return structuredClone(agreementV2) as AgreementSnapshot;
+  if (version !== AGREEMENT_VERSION) throw new Error('Unsupported agreement version');
   return {
     version: AGREEMENT_VERSION, title: 'Independent Automotive Technician Contractor Agreement',
     companyLegal: COMPANY_LEGAL, companyDba: COMPANY_DBA, initialLabels: INITIAL_LABELS,
     sections: agreementSections(),
+    customerProtection: { directAndIndirect: true,
+      coveredBusinessRelationships: ['owns', 'operates', 'controls', 'manages', 'works_for', 'assists'],
+      intermediariesCovered: true, postTerminationMonths: 12, protectedCustomersOnly: true,
+      unrelatedIndependentWorkAllowed: true,
+      exceptions: ['documented_pre_existing_relationships', 'untargeted_general_advertising', 'genuinely_unsolicited_contact_without_prohibited_conduct'],
+      technicianPersonallyBound: true, separateEntityAutomaticallyBound: false },
     compensation: { rate: CONTRACTOR_RATE, basis: 'assigned_job_approved_labor_hours', frequency: 'weekly',
       methods: PAYMENT_METHODS, withholdingAllowed: false, customerPaymentRequired: false,
       paperworkPaymentHoldAllowed: false, unilateralDeductionsAllowed: false },

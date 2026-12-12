@@ -5,7 +5,7 @@ BEGIN
   BEGIN
     INSERT INTO public.technician_agreements(tech_name,payment_method,payment_handle,payment_day,pay_period)
     VALUES ('Rollback-only contract rule test','Cash App','$test','Friday','Previous Monday through Sunday') RETURNING * INTO r;
-    IF r.hourly_rate <> 50 OR r.agreement_version <> 2 THEN RAISE EXCEPTION 'New contract rate/version failed'; END IF;
+    IF r.hourly_rate <> 50 OR r.agreement_version <> 3 THEN RAISE EXCEPTION 'New contract rate/version failed'; END IF;
     IF r.agreement_snapshot->'compensation'->>'frequency' <> 'weekly'
       OR r.agreement_snapshot->'compensation'->>'withholdingAllowed' <> 'false'
       OR r.agreement_snapshot->'compensation'->>'basis' <> 'assigned_job_approved_labor_hours' THEN

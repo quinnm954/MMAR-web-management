@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { buildAgreementSnapshot, CONTRACTOR_RATE, materialAgreementLocked, paymentScheduleComplete, readAgreementSnapshot } from '../src/lib/techAgreement';
 import { agreementSigningTerms } from '../src/lib/techAgreementSigning';
+import agreementV2 from '../src/lib/techAgreementV2.json';
 
 const schedule = { agreement_version: 2, payment_method: 'Venmo', payment_handle: '@contractor', payment_day: 'Friday', pay_period: 'Monday through Sunday of the preceding week' };
 describe('contractor agreement rules', () => {
@@ -37,7 +38,7 @@ describe('contractor agreement rules', () => {
     expect(paymentScheduleComplete({ agreement_version: 1 })).toBe(true);
     const legacyAgain = readAgreementSnapshot(JSON.parse(JSON.stringify(legacy)));
     expect(legacyAgain).toEqual(legacy);
-    expect(buildAgreementSnapshot().version).toBe(2);
+    expect(buildAgreementSnapshot().version).toBe(3);
   });
   test('either signature locks material terms; unsigned drafts remain editable', () => {
     expect(materialAgreementLocked({})).toBe(false);
@@ -58,5 +59,36 @@ describe('contractor agreement rules', () => {
     expect(readAgreementSnapshot({ version: 2, sections: [] })).toBeNull();
     expect(readAgreementSnapshot({ ...buildAgreementSnapshot(), sections: [{ title: 'Broken', paragraphs: [3] }] })).toBeNull();
     expect(readAgreementSnapshot(buildAgreementSnapshot())).not.toBeNull();
+  });
+  test('version two remains exactly preserved and is independent of new snapshots', () => {
+    expect(buildAgreementSnapshot(2)).toEqual(agreementV2);
+    const edited = buildAgreementSnapshot(2);
+    edited.sections.length = 0;
+    expect(buildAgreementSnapshot(2)).toEqual(agreementV2);
+    expect(buildAgreementSnapshot(2).customerProtection).toBeUndefined();
+  });
+  test('customer restrictions cover direct and indirect conduct through owned and assisted businesses', () => {
+    const rule = buildAgreementSnapshot().customerProtection;
+    expect(rule?.directAndIndirect).toBe(true);
+    expect(rule?.coveredBusinessRelationships).toEqual(['owns', 'operates', 'controls', 'manages', 'works_for', 'assists']);
+    expect(rule?.intermediariesCovered).toBe(true);
+  });
+  test('customer protection remains limited to protected customers for twelve months', () => {
+    const rule = buildAgreementSnapshot().customerProtection;
+    expect(rule?.postTerminationMonths).toBe(12);
+    expect(rule?.protectedCustomersOnly).toBe(true);
+  });
+  test('unrelated independent work and all existing exceptions remain allowed', () => {
+    const rule = buildAgreementSnapshot().customerProtection;
+    expect(rule?.unrelatedIndependentWorkAllowed).toBe(true);
+    expect(rule?.exceptions).toEqual(['documented_pre_existing_relationships', 'untargeted_general_advertising', 'genuinely_unsolicited_contact_without_prohibited_conduct']);
+  });
+  test('the technician is personally bound but a separate LLC is not automatically a party', () => {
+    const rule = buildAgreementSnapshot().customerProtection;
+    expect(rule?.technicianPersonallyBound).toBe(true);
+    expect(rule?.separateEntityAutomaticallyBound).toBe(false);
+  });
+  test('unsupported contract versions fail instead of substituting new wording', () => {
+    expect(() => buildAgreementSnapshot(4)).toThrow('Unsupported agreement version');
   });
 });

@@ -83,7 +83,7 @@ export default function AdminTechAgreements() {
     if (!paymentScheduleComplete({ ...form, agreement_version: version })) return toast.error('Complete the payment method, handle, weekly day and covered work period');
     setSaving(true);
     const payload = { ...form, tech_name: form.tech_name.trim(), employee_id: form.employee_id || null,
-      hourly_rate: version === 2 ? CONTRACTOR_RATE : Number(form.hourly_rate),
+      hourly_rate: version >= 2 ? CONTRACTOR_RATE : Number(form.hourly_rate),
       payment_method: form.payment_method || null, payment_handle: form.payment_handle.trim() || null,
       payment_day: form.payment_day || null, pay_period: form.pay_period.trim() || null };
     const { data: u } = await supabase.auth.getUser();
@@ -117,7 +117,7 @@ export default function AdminTechAgreements() {
     load();
   };
   const statusLabel = (r: Row) => r.tech_signed_at && r.company_signed_at ? 'Fully signed' : r.tech_signed_at ? 'Tech signed' : r.company_signed_at ? 'Awaiting tech' : 'Awaiting signatures';
-  const currentForm = (editing?.agreement_version ?? AGREEMENT_VERSION) === 2;
+  const currentForm = (editing?.agreement_version ?? AGREEMENT_VERSION) >= 2;
 
   return (
     <main className="min-h-screen bg-background p-4 sm:p-8 print:p-0">
@@ -137,7 +137,7 @@ export default function AdminTechAgreements() {
             <div key={r.id} className="p-4 flex flex-wrap items-center gap-3 justify-between">
               <div className="min-w-0">
                 <p className="font-medium break-words">{r.tech_name}</p>
-                <p className="text-xs text-muted-foreground">${Number(r.hourly_rate).toFixed(2)}/labor hr · {r.agreement_version === 2 ? 'Weekly' : 'Legacy'} · {r.effective_date}</p>
+                <p className="text-xs text-muted-foreground">${Number(r.hourly_rate).toFixed(2)}/labor hr · {r.agreement_version >= 2 ? 'Weekly' : 'Legacy'} · Version {r.agreement_version} · {r.effective_date}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={r.status === 'completed' ? 'default' : 'secondary'}>{statusLabel(r)}</Badge>

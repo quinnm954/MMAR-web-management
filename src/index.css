@@ -309,6 +309,13 @@
 /* Signed agreement print output uses document tokens, independent of app theme. */
 .agreement-signature { background: hsl(var(--agreement-paper)); }
 @media print {
+  body:has(.tech-agreement) {
+    --background: var(--agreement-paper);
+    --foreground: var(--agreement-ink);
+  }
+  body:has(.tech-agreement) main { background: hsl(var(--agreement-paper)) !important; }
+  body:has(.tech-agreement) [data-sonner-toaster],
+  body:has(.tech-agreement) [role="region"][aria-label*="Notifications"] { display: none !important; }
   .tech-agreement {
     background: hsl(var(--agreement-paper)) !important;
     color: hsl(var(--agreement-ink)) !important;
@@ -318,6 +325,8 @@
     border: 0 !important;
     box-shadow: none !important;
     overflow: visible !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
   }
   .tech-agreement * { color: hsl(var(--agreement-ink)) !important; border-color: hsl(var(--agreement-ink)) !important; }
   .tech-agreement h1 { font-size: 18pt; }

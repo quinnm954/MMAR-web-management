@@ -178,3 +178,7 @@
 ## Technician signup invitations
 - [x] Owner/admin copies secure contractor-specific signup invitation; verified technician signup redirects to exact agreement.
 - [x] Fifteen unit checks and rollback-only database invitation guards passed. Real verified test account opened the exact agreement, signed, entered technician home and retained access after reload; wrong-email/non-admin issuance rejected. Signup confirmation UI and return URL tested with an isolated response; a real confirmation email was not sent. Desktop/current-preview/phone layouts checked, preview builds clean. Unsigned sample and temporary roles removed; signed verification sample retained by contract retention rule. Publish before sending invitations.
+
+## Contractor customer protection through owned businesses
+- [x] Added version 3 covering direct/indirect customer diversion through owned/assisted businesses and intermediaries; independent-work exceptions remain and prior issued snapshots are unchanged.
+- [x] 21 unit tests and rollback-only database guards passed; admin-created sample was invited, initialed and signed by a verified temporary account, saved wording matched and technician home opened. Phone and desktop clause views checked; eight-page PDF inspected after fixing dark print margins/notices. Prior version-two records verified unchanged, temporary roles removed, signed sample retained. Florida attorney review remains required; publish new screens before issuing version 3.
