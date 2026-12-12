@@ -171,6 +171,6 @@
 - [x] Off: phone rings first, missed callers hear the editable "under a car, send a text" message and can leave a voicemail; texts get no automatic reply.
 
 ## Professional contractor hiring agreement
-- [ ] Replace new agreements with company/customer protections and weekly $50 assigned-labor-hour pay via Cash App/Venmo, no holds.
-- [ ] Freeze issued terms, preserve legacy signatures, and update admin, signing and print views.
-- [ ] Run rule tests and verify a new signed contract end-to-end on phone and desktop.
+- [x] Replace new agreements with 16-section company/customer protections and weekly $50 assigned-labor-hour pay via Cash App/Venmo, no holds.
+- [x] Freeze issued terms, preserve legacy versions, and update admin, phone signing and seven-page print views.
+- [x] 23 tests passed plus rollback-only database guards; test admin created a contract, both signatures read back, stale terms/edits/deletion rejected, no page errors or horizontal overflow, and all seven print pages inspected. One clearly labeled signed verification sample is retained by the signed-record retention rule; no real contractor or customer contacted. Legal/insurance review and each real agreement’s payment schedule remain required before use.

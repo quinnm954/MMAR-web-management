@@ -85,8 +85,12 @@ export default function AdminTechAgreements() {
     if (!paymentScheduleComplete(view)) return toast.error('Complete the weekly payment schedule before signing');
     if (!signer.trim()) return toast.error('Company signer name and title are required');
     const { data, error } = await supabase.from('technician_agreements').update({ company_signature: sig,
-      company_signer_name: signer.trim(), company_signed_at: new Date().toISOString() }).eq('id', view.id).select().single();
-    if (error) return toast.error(error.message);
+      company_signer_name: signer.trim(), company_signed_at: new Date().toISOString() }).eq('id', view.id).eq('updated_at', view.updated_at).select().single();
+    if (error) {
+      toast.error(error.code === 'PGRST116' ? 'The agreement changed. Reopen it and review the current terms before signing.' : error.message);
+      await load();
+      return;
+    }
     setView(data); load(); toast.success('Company signature saved');
   };
   const remove = async (r: Row) => {
