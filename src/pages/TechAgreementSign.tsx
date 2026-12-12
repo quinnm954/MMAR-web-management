@@ -8,8 +8,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Loader2, Printer, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import SignaturePad from "@/components/financing/SignaturePad";
-import TechAgreementDocument, { TechAgreementRecord } from "@/components/TechAgreementDocument";
-import { INITIAL_LABELS } from "@/lib/techAgreement";
+import TechAgreementDocument, { documentSnapshot, TechAgreementRecord } from "@/components/TechAgreementDocument";
+import { paymentScheduleComplete } from "@/lib/techAgreement";
+import { agreementSigningTerms } from "@/lib/techAgreementSigning";
+import type { Json } from "@/integrations/supabase/types";
 
 export default function TechAgreementSign() {
   const { token = "" } = useParams();
@@ -25,7 +27,8 @@ export default function TechAgreementSign() {
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
-    const { data } = await supabase.rpc("get_technician_agreement", { _token: token });
+    const { data, error } = await supabase.rpc("get_technician_agreement", { _token: token });
+    if (error) toast.error("The agreement could not be loaded. Please try again.");
     setA((data as unknown as TechAgreementRecord) ?? null);
     setLoading(false);
   };
@@ -35,21 +38,29 @@ export default function TechAgreementSign() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
-  const keys = Object.keys(INITIAL_LABELS);
-  const ready = keys.every((k) => (initials[k] || "").trim().length >= 2) && name.trim() && sig && agree;
+  const snapshot = a ? documentSnapshot(a) : null;
+  const labels = snapshot?.initialLabels ?? {};
+  const keys = Object.keys(labels);
+  const scheduleReady = a ? paymentScheduleComplete(a) : false;
+  const ready = Boolean(snapshot && scheduleReady && keys.length > 0 && keys.every(k => /^[A-Za-z]{2,4}$/.test(initials[k] || "")) && name.trim() && sig && agree);
 
   const submit = async () => {
-    if (!ready) return;
+    if (!ready || !a || !sig) return;
     setSaving(true);
-    const { error } = await supabase.rpc("sign_technician_agreement", {
+    const { error } = await supabase.rpc("sign_technician_agreement_versioned", {
       _token: token,
       _signed_name: name.trim(),
-      _signature: sig!,
+      _signature: sig,
       _initials: Object.fromEntries(keys.map((k) => [k, initials[k].trim().toUpperCase()])),
       _user_agent: navigator.userAgent,
+      _expected_terms: agreementSigningTerms(a) as Json,
     });
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      if (error.message.includes("terms changed")) { setInitials({}); setSig(null); setAgree(false); await load(); }
+      return;
+    }
     toast.success("Signed. Thank you!");
     load();
   };
@@ -71,6 +82,8 @@ export default function TechAgreementSign() {
             <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => window.print()}><Printer className="h-4 w-4 mr-1" /> Save PDF</Button>{ret && ret.startsWith("/tech") && <Button size="sm" onClick={() => nav(ret, { replace: true })}>Continue to app</Button>}</div>
           </div>
         )}
+        {a.agreement_version === 2 && <p className="text-xs text-muted-foreground print:hidden">Legal draft: obtain Florida legal and insurance review before signing.</p>}
+        {!scheduleReady && <p role="alert" className="border-l-2 border-accent pl-3 text-sm print:hidden">The company must complete the weekly payment schedule before either party signs. Contact the company to finalize it.</p>}
         <TechAgreementDocument
           a={a}
           initialsSlot={
@@ -78,7 +91,7 @@ export default function TechAgreementSign() {
               ? undefined
               : (k) => (
                   <Input
-                    aria-label={`Initials: ${INITIAL_LABELS[k]}`}
+                    aria-label={`Initials: ${labels[k]}`}
                     value={initials[k] || ""}
                     maxLength={4}
                     onChange={(e) => setInitials((p) => ({ ...p, [k]: e.target.value }))}
@@ -89,7 +102,7 @@ export default function TechAgreementSign() {
           }
         />
         {!signed && (
-          <div className="rounded-lg border border-border bg-card p-4 space-y-4 print:hidden">
+          <div className="agreement-signing border-t border-border pt-4 space-y-4 print:hidden">
             <h2 className="font-semibold">Sign electronically</h2>
             <div className="space-y-1">
               <Label htmlFor="signed-name">Full legal name</Label>
@@ -103,7 +116,7 @@ export default function TechAgreementSign() {
             <Button className="w-full" disabled={!ready || saving} onClick={submit}>
               {saving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />} Sign agreement
             </Button>
-            {!ready && <p className="text-xs text-muted-foreground">Initial all {keys.length} sections, enter your name, sign, and check the box.</p>}
+            {!ready && scheduleReady && <p className="text-xs text-muted-foreground">Initial all {keys.length} sections, enter your name, sign, and check the box.</p>}
           </div>
         )}
       </div>

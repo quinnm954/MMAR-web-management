@@ -3889,6 +3889,8 @@ export type Database = {
       }
       technician_agreements: {
         Row: {
+          agreement_snapshot: Json | null
+          agreement_version: number
           cashapp_handle: string | null
           company_signature: string | null
           company_signed_at: string | null
@@ -3899,6 +3901,10 @@ export type Database = {
           employee_id: string | null
           hourly_rate: number
           id: string
+          pay_period: string | null
+          payment_day: string | null
+          payment_handle: string | null
+          payment_method: string | null
           status: string
           tech_address: string | null
           tech_email: string | null
@@ -3912,9 +3918,12 @@ export type Database = {
           tech_user_id: string | null
           token: string
           updated_at: string
+          technician_agreement_signing_terms: Json | null
         }
-        ComputedFields: never
+        ComputedFields: "technician_agreement_signing_terms"
         Insert: {
+          agreement_snapshot?: Json | null
+          agreement_version?: number
           cashapp_handle?: string | null
           company_signature?: string | null
           company_signed_at?: string | null
@@ -3925,6 +3934,10 @@ export type Database = {
           employee_id?: string | null
           hourly_rate?: number
           id?: string
+          pay_period?: string | null
+          payment_day?: string | null
+          payment_handle?: string | null
+          payment_method?: string | null
           status?: string
           tech_address?: string | null
           tech_email?: string | null
@@ -3940,6 +3953,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          agreement_snapshot?: Json | null
+          agreement_version?: number
           cashapp_handle?: string | null
           company_signature?: string | null
           company_signed_at?: string | null
@@ -3950,6 +3965,10 @@ export type Database = {
           employee_id?: string | null
           hourly_rate?: number
           id?: string
+          pay_period?: string | null
+          payment_day?: string | null
+          payment_handle?: string | null
+          payment_method?: string | null
           status?: string
           tech_address?: string | null
           tech_email?: string | null
@@ -4819,6 +4838,17 @@ export type Database = {
         }
         Returns: Json
       }
+      sign_technician_agreement_versioned: {
+        Args: {
+          _expected_terms: Json
+          _initials: Json
+          _signature: string
+          _signed_name: string
+          _token: string
+          _user_agent: string
+        }
+        Returns: Json
+      }
       submit_booking_request: {
         Args: {
           _description: string
@@ -4903,6 +4933,19 @@ export type Database = {
       tech_has_vehicle: {
         Args: { _user_id: string; _vehicle_id: string }
         Returns: boolean
+      }
+      technician_agreement_signing_terms: {
+        Args: {
+          _a: Omit<
+            Database["public"]["Tables"]["technician_agreements"]["Row"],
+            Database["public"]["Tables"]["technician_agreements"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
+      technician_agreement_snapshot: {
+        Args: { _rate: number; _version: number }
+        Returns: Json
       }
       unread_message_count: { Args: { _user_id: string }; Returns: number }
       vehicle_name_distance: { Args: { a: string; b: string }; Returns: number }

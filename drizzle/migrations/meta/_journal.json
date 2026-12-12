@@ -505,6 +505,13 @@
       "when": 1796958107719,
       "tag": "0071_receptionist_off_message",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1797086852589,
+      "tag": "0072_version_technician_contracts",
+      "breakpoints": true
     }
   ]
 }

@@ -169,3 +169,8 @@
 ## AI receptionist on/off switch
 - [x] One switch (Phone screen and Phone settings) turns the receptionist on or off for calls and texts.
 - [x] Off: phone rings first, missed callers hear the editable "under a car, send a text" message and can leave a voicemail; texts get no automatic reply.
+
+## Professional contractor hiring agreement
+- [ ] Replace new agreements with company/customer protections and weekly $50 assigned-labor-hour pay via Cash App/Venmo, no holds.
+- [ ] Freeze issued terms, preserve legacy signatures, and update admin, signing and print views.
+- [ ] Run rule tests and verify a new signed contract end-to-end on phone and desktop.

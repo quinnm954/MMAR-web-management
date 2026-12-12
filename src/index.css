@@ -38,6 +38,8 @@
     --ring: 200 80% 55%;
 
     --radius: 0.5rem;
+    --agreement-paper: 0 0% 100%;
+    --agreement-ink: 0 0% 0%;
 
     /* Custom design tokens */
     --color-sky: 200 80% 55%;
@@ -303,3 +305,26 @@
   .bottom-safe { bottom: env(safe-area-inset-bottom); }
   .tap-44 { min-height: 44px; min-width: 44px; }
 }
+
+/* Signed agreement print output uses document tokens, independent of app theme. */
+.agreement-signature { background: hsl(var(--agreement-paper)); }
+@media print {
+  .tech-agreement {
+    background: hsl(var(--agreement-paper)) !important;
+    color: hsl(var(--agreement-ink)) !important;
+    font-family: "Times New Roman", serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .tech-agreement * { color: hsl(var(--agreement-ink)) !important; border-color: hsl(var(--agreement-ink)) !important; }
+  .tech-agreement h1 { font-size: 18pt; }
+  .tech-agreement h2 { font-size: 12pt; break-after: avoid; }
+  .tech-agreement p { orphans: 3; widows: 3; }
+  .tech-agreement section { break-inside: auto; }
+  .tech-agreement .agreement-signatures, .tech-agreement .agreement-payment { break-inside: avoid; }
+  .agreement-signatures, .agreement-payment dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.agreement-signing canvas { max-width: 100%; height: auto !important; }
