@@ -12,6 +12,7 @@ import { GtagRouteTracker } from "@/components/GtagRouteTracker";
 import Index from "./pages/Index";
 
 import TechAgreementSign from "./pages/TechAgreementSign";
+import TechnicianJoin from "./pages/TechnicianJoin";
 import AdminTechAgreements from "./pages/admin/AdminTechAgreements";
 import WarrantyPolicy from "./pages/WarrantyPolicy";
 import { PrivacyPolicy, TermsOfService } from "./pages/LegalPage";
@@ -132,6 +133,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/tech-agreement/:token" element={<TechAgreementSign />} />
+            <Route path="/tech/join/:token" element={<TechnicianJoin />} />
             <Route path="/admin/tech-agreements" element={<ProtectedRoute><AdminTechAgreements /></ProtectedRoute>} />
             <Route path="/warranty-policy" element={<WarrantyPolicy />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />

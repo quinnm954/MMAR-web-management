@@ -512,6 +512,13 @@
       "when": 1797086852589,
       "tag": "0072_version_technician_contracts",
       "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1797087851895,
+      "tag": "0073_technician_signup_invitations",
+      "breakpoints": true
     }
   ]
 }

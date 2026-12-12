@@ -1,5 +1,6 @@
 
 - Read subdirectory AGENTS.md before changing files there.
+- Technician signup uses owner/admin-issued hashed, expiring invitations redeemed transactionally by verified matching-email accounts; link the exact agreement without changing its signed terms or employee pay settings, because public signup must not grant arbitrary staff access or duplicate contracts.
 - Admin provider balances are fetched by the admin-only `admin-service-usage` edge function, with independent service results and server-only connector credentials; why: account billing data must not reach technicians or customers and one unavailable service must not hide the other.
 - Receptionist offer windows and reopening floor use shared `receptionistSlots`/`receptionistFromDate` separately from physical `openSlots`; voice booking validates the floor and availability failures fail closed; why: customer preferences must not change staff calendar hours or permit unchecked times.
 - Automated booking and receptionist SMS are tagged `ai` at insertion; why: system replies must not trigger the human-text two-hour suppression window.

@@ -174,3 +174,7 @@
 - [x] Replace new agreements with 16-section company/customer protections and weekly $50 assigned-labor-hour pay via Cash App/Venmo, no holds.
 - [x] Freeze issued terms, preserve legacy versions, and update admin, phone signing and seven-page print views.
 - [x] 23 tests passed plus rollback-only database guards; test admin created a contract, both signatures read back, stale terms/edits/deletion rejected, no page errors or horizontal overflow, and all seven print pages inspected. One clearly labeled signed verification sample is retained by the signed-record retention rule; no real contractor or customer contacted. Legal/insurance review and each real agreement’s payment schedule remain required before use.
+
+## Technician signup invitations
+- [x] Owner/admin copies secure contractor-specific signup invitation; verified technician signup redirects to exact agreement.
+- [x] Fifteen unit checks and rollback-only database invitation guards passed. Real verified test account opened the exact agreement, signed, entered technician home and retained access after reload; wrong-email/non-admin issuance rejected. Signup confirmation UI and return URL tested with an isolated response; a real confirmation email was not sent. Desktop/current-preview/phone layouts checked, preview builds clean. Unsigned sample and temporary roles removed; signed verification sample retained by contract retention rule. Publish before sending invitations.

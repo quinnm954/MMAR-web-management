@@ -3993,6 +3993,54 @@ export type Database = {
           },
         ]
       }
+      technician_invitations: {
+        Row: {
+          agreement_id: string
+          created_at: string
+          created_by: string
+          expires_at: string
+          id: string
+          invited_email: string
+          redeemed_at: string | null
+          redeemed_by: string | null
+          revoked_at: string | null
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          agreement_id: string
+          created_at?: string
+          created_by: string
+          expires_at?: string
+          id?: string
+          invited_email: string
+          redeemed_at?: string | null
+          redeemed_by?: string | null
+          revoked_at?: string | null
+          token_hash: string
+        }
+        Update: {
+          agreement_id?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string
+          id?: string
+          invited_email?: string
+          redeemed_at?: string | null
+          redeemed_by?: string | null
+          revoked_at?: string | null
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "technician_invitations_agreement_id_fkey"
+            columns: ["agreement_id"]
+            isOneToOne: false
+            referencedRelation: "technician_agreements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tiktok_videos: {
         Row: {
           caption: string | null
@@ -4672,6 +4720,10 @@ export type Database = {
         Args: { _date: string; _id: string; _time: string }
         Returns: Json
       }
+      check_technician_invitation: {
+        Args: { _token: string }
+        Returns: boolean
+      }
       contact_blocked: {
         Args: {
           _customer_id?: string
@@ -4766,6 +4818,10 @@ export type Database = {
       is_office_staff: { Args: { _user_id: string }; Returns: boolean }
       is_oil_change_request: { Args: { _text: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      issue_technician_invitation: {
+        Args: { _agreement_id: string }
+        Returns: string
+      }
       my_tech_agreement: { Args: Record<PropertyKey, never>; Returns: Json }
       my_tech_earnings: { Args: { _from: string; _to: string }; Returns: Json }
       oil_change_eligible: {
@@ -4797,6 +4853,7 @@ export type Database = {
         Args: { _miles: number; _token: string }
         Returns: Json
       }
+      redeem_technician_invitation: { Args: { _token: string }; Returns: Json }
       region_for_address: { Args: { _addr: string }; Returns: string }
       register_fleet_for_me: {
         Args: {
@@ -4811,6 +4868,10 @@ export type Database = {
           _yard_address: string
         }
         Returns: Json
+      }
+      revoke_technician_invitations: {
+        Args: { _agreement_id: string }
+        Returns: undefined
       }
       seed_vehicle_master_checklist: {
         Args: { _vehicle_id: string }

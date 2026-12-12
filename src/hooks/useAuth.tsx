@@ -21,6 +21,7 @@ interface AuthContextType {
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
+  refreshRoles: () => Promise<void>;
 }
 
 const RECOVERY_KEY = 'sb-password-recovery';
@@ -135,6 +136,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const hasRole = (role: AppRole) => roles.includes(role) || (role === 'admin' && roles.includes('owner'));
+  const refreshRoles = async () => {
+    if (user) setRoles(await loadRoles(user.id));
+  };
   const hasAnyRole = (rs: AppRole[]) => rs.some(r => hasRole(r));
   const isAdmin = roles.includes('admin') || roles.includes('owner');
   const isManager = roles.includes('manager');
@@ -157,6 +161,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         signIn,
         signUp,
         signOut,
+        refreshRoles,
       }}
     >
       {children}

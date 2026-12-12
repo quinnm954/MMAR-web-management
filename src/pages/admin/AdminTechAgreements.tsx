@@ -13,6 +13,7 @@ import SignaturePad from '@/components/financing/SignaturePad';
 import TechAgreementDocument from '@/components/TechAgreementDocument';
 import { AGREEMENT_VERSION, CONTRACTOR_RATE, materialAgreementLocked, PAYMENT_METHODS, paymentScheduleComplete, WEEKDAYS } from '@/lib/techAgreement';
 import type { Tables } from '@/integrations/supabase/types';
+import { technicianInvitationLink, TECHNICIAN_INVITATION_ORIGIN } from '@/lib/technicianInvitation';
 
 type Row = Tables<'technician_agreements'>;
 const blank = { tech_name: '', tech_phone: '', tech_email: '', tech_address: '', cashapp_handle: '', hourly_rate: String(CONTRACTOR_RATE),
@@ -44,7 +45,22 @@ export default function AdminTechAgreements() {
     });
   }, []);
 
-  const link = (r: Row) => `${window.location.origin}/tech-agreement/${r.token}`;
+  const link = (r: Row) => `${TECHNICIAN_INVITATION_ORIGIN}/tech-agreement/${r.token}`;
+  const invite = async (r: Row) => {
+    if (!r.tech_email?.trim() || !paymentScheduleComplete(r)) return toast.error('Add the contractor email and complete the payment schedule first');
+    if (!confirm(`Create a technician signup invitation for ${r.tech_name}? Any previous unused invitation will be replaced.`)) return;
+    const { data, error } = await supabase.rpc('issue_technician_invitation', { _agreement_id: r.id });
+    if (error) return toast.error(error.message);
+    const url = typeof data === 'string' ? technicianInvitationLink(data) : null;
+    if (!url) return toast.error('Invitation could not be created');
+    try { await navigator.clipboard.writeText(url); toast.success('Technician signup link copied — valid for 14 days'); }
+    catch { window.prompt('Copy this technician signup link:', url); }
+  };
+  const revokeInvite = async (r: Row) => {
+    if (!confirm(`Revoke unused technician signup invitations for ${r.tech_name}?`)) return;
+    const { error } = await supabase.rpc('revoke_technician_invitations', { _agreement_id: r.id });
+    if (error) toast.error(error.message); else toast.success('Unused invitations revoked');
+  };
   const copyLink = async (r: Row) => {
     try { await navigator.clipboard.writeText(link(r)); toast.success('Signing link copied'); }
     catch { toast.error('Could not copy the link. Please try again.'); }
@@ -126,6 +142,7 @@ export default function AdminTechAgreements() {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={r.status === 'completed' ? 'default' : 'secondary'}>{statusLabel(r)}</Badge>
                 <Button size="sm" variant="outline" onClick={() => copyLink(r)}><Copy className="h-4 w-4 mr-1" /> Link</Button>
+                <Button size="sm" variant="outline" onClick={() => invite(r)}><Copy className="h-4 w-4 mr-1" /> Technician signup link</Button>
                 <Button size="sm" onClick={() => { setView(r); setSigner(r.company_signer_name || 'Michael Quinn'); }}>Open</Button>
                 <Button size="icon" variant="ghost" aria-label="Delete unsigned agreement" title={materialAgreementLocked(r) ? 'Signed agreements are retained' : 'Delete unsigned agreement'} disabled={materialAgreementLocked(r)} onClick={() => remove(r)}><Trash2 className="h-4 w-4" /></Button>
               </div>
@@ -137,6 +154,8 @@ export default function AdminTechAgreements() {
             <div className="flex flex-wrap gap-2 print:hidden">
               <Button variant="outline" onClick={() => window.print()}><Printer className="h-4 w-4 mr-1" /> Print / Save PDF</Button>
               <Button variant="outline" onClick={() => copyLink(view)}><Copy className="h-4 w-4 mr-1" /> Copy signing link</Button>
+              <Button variant="outline" onClick={() => invite(view)}><Copy className="h-4 w-4 mr-1" /> Copy technician signup link</Button>
+              <Button variant="ghost" onClick={() => revokeInvite(view)}>Revoke unused invitations</Button>
               {!materialAgreementLocked(view) && <Button variant="outline" onClick={() => edit(view)}><Pencil className="h-4 w-4 mr-1" /> Edit unsigned agreement</Button>}
               <Button variant="ghost" onClick={() => setView(null)}>Close</Button>
             </div>
