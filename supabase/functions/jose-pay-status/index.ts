@@ -26,6 +26,8 @@ function weeklyPlan(now: number) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+  // The offer window has closed: no payment status is looked up or disclosed any more.
+  if (Date.now() >= DEADLINE) return json({ expired: true });
   const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2025-08-27.basil" });
   try {
     const list = await stripe.checkout.sessions.list({ customer: CUSTOMER, limit: 100 });

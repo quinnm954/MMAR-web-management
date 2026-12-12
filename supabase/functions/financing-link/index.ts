@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
       metadata: { contract_id: c.id },
     });
 
-    const phone = p?.phone || body.phone;
+    const phone = p?.phone; // only the customer's saved number
     const name = (p?.full_name || c.client_name || "").split(" ")[0];
     const text = `Hi ${name}, it's Mike's Mobile Auto Repair. Here's your secure payment link for your ${c.vehicle_info || "vehicle"} repair: $${Number(c.down_payment).toFixed(2)} today, then weekly card payments every Monday as listed in your agreement. ${session.url}\nCash is not accepted. Please pay the invoice, not the technician.`;
     const sent = phone ? await sendSms(admin, phone, text) : false;

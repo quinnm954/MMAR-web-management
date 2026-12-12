@@ -1,3 +1,4 @@
+import { requireInternal } from '../_shared/internal-auth.ts';
 import { sendAndLog } from '../_shared/send-and-log.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0';
 
@@ -12,7 +13,8 @@ const COOLDOWN_DAYS = 21;
 const REMINDER_TYPE = 'mileage_update_request';
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  const denied = await requireInternal(req);
+  if (denied) return denied;
 
   const sb = createClient(
     Deno.env.get('SUPABASE_URL')!,

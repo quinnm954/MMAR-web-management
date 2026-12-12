@@ -36,7 +36,17 @@ Deno.serve(async (req) => {
 
     const body = await req.json().catch(() => ({}));
     const customerId: string = body.customer_id;
-    if (!customerId) throw new Error("customer_id required");
+    if (typeof customerId !== "string" || !/^[0-9a-f-]{36}$/i.test(customerId)) throw new Error("customer_id required");
+    if (customerId === userData.user.id) throw new Error("You cannot delete your own account");
+    // Only customer accounts may be removed here; staff access is managed in Employees.
+    const { data: targetRoles, error: targetErr } = await admin
+      .from("user_roles").select("role").eq("user_id", customerId);
+    if (targetErr) throw new Error("Could not verify this account");
+    if ((targetRoles ?? []).some((r: any) => !["customer", "user"].includes(r.role))) {
+      return new Response(JSON.stringify({ error: "This is a staff account and cannot be deleted as a customer" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     // Best-effort delete the auth user (may not exist if profile was created without one)
     try {

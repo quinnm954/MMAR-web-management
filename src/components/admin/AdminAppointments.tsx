@@ -91,17 +91,7 @@ const AdminAppointments = () => {
       (patch.status === "scheduled" && row?.status !== "scheduled") ||
       (patch.scheduled_at && row?.status === "requested");
     if (becameScheduled && row?.customer?.email) {
-      const when = (patch.scheduled_at as string) || row.scheduled_at || row.requested_date || "";
-      void supabase.functions.invoke("notify-appointment-confirmed", { body: {
-        recipientEmail: row.customer.email,
-        idempotencyKey: `appt-confirmed-${id}-${when}`,
-        templateData: {
-          customerName: row.customer.full_name || undefined,
-          appointmentDate: when ? new Date(when).toLocaleString() : (row.requested_date ?? undefined),
-          serviceType: row.service_type,
-          vehicle: row.vehicle ? `${row.vehicle.year ?? ""} ${row.vehicle.make ?? ""} ${row.vehicle.model ?? ""}`.trim() : undefined,
-        },
-      } }).then(() => {}, () => {});
+      void supabase.functions.invoke("notify-appointment-confirmed", { body: { appointmentId: id } }).then(() => {}, () => {});
     }
     load();
   };

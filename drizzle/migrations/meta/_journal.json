@@ -526,6 +526,13 @@
       "when": 1797088638308,
       "tag": "0074_contractor_customer_business_protection_v3",
       "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1797090289263,
+      "tag": "0075_security_hardening_selected_findings",
+      "breakpoints": true
     }
   ]
 }

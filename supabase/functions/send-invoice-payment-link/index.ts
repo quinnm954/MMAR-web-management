@@ -1,3 +1,4 @@
+import { phoneKey, savedPhone } from "../_shared/message-recipient.ts";
 import { PAYMENT_ORIGIN } from '../_shared/payment-origin.ts';
 import { contactBlocked } from '../_shared/contact-block.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.57.2";
@@ -71,31 +72,25 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "Nothing due" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
-    // Look up phone if not provided (skip when copy_only)
+    // The text may only go to a number already saved for this invoice's customer.
     let threadId: string | null = null;
     if (!copyOnly) {
-      if (!phone) {
-        const { data: thread } = await admin
-          .from("sms_threads")
-          .select("id, phone")
-          .eq("customer_id", invoice.customer_id)
-          .order("updated_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
-        if (thread) {
-          phone = thread.phone;
-          threadId = thread.id;
-        }
+      const [{ data: threads, error: tErr }, { data: prof, error: pErr }] = await Promise.all([
+        admin.from("sms_threads").select("id, phone").eq("customer_id", invoice.customer_id).order("updated_at", { ascending: false }),
+        admin.from("profiles").select("phone").eq("id", invoice.customer_id).maybeSingle(),
+      ]);
+      if (tErr || pErr) {
+        return new Response(JSON.stringify({ error: "Could not verify customer phone" }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }
-      if (!phone) {
-        const { data: prof } = await admin.from("profiles").select("phone").eq("id", invoice.customer_id).maybeSingle();
-        const digits = String(prof?.phone || "").replace(/\D/g, "");
-        if (digits.length === 10) phone = `+1${digits}`;
-        else if (digits.length === 11 && digits.startsWith("1")) phone = `+${digits}`;
+      // Saved numbers are compared by digits, whatever punctuation they were typed with.
+      const saved = [...(threads || []).map((t: { phone: string }) => t.phone), prof?.phone]
+        .map((value) => phoneKey(value)).filter((digits) => /^\d{10,15}$/.test(digits)).map((digits) => `+${digits}`);
+      const match = savedPhone(phone, saved);
+      if (!match) {
+        return new Response(JSON.stringify({ error: "Payment texts can only go to a phone number saved for this customer. Save the number on their profile first." }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
       }
-      if (!phone) {
-        return new Response(JSON.stringify({ error: "No phone number on file. Please provide one." }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-      }
+      phone = `+${phoneKey(match)}`;
+      threadId = (threads || []).find((t: { id: string; phone: string }) => phoneKey(t.phone) === phoneKey(match))?.id ?? null;
     }
 
     // Customer profile (for email + name)

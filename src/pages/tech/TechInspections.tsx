@@ -275,10 +275,12 @@ const TechInspections = () => {
         .eq("id", current.appointment_id)
         .maybeSingle();
 
-      await supabase
-        .from("appointments")
-        .update({ status: "completed" })
-        .eq("id", current.appointment_id);
+      // Jobs are finished through the Finish Job step so the office is alerted.
+      const { error: finishErr } = await supabase.rpc("tech_finish_job", {
+        _appointment_id: current.appointment_id,
+        _mileage: current.mileage ?? undefined,
+      });
+      if (finishErr) toast.error(finishErr.message);
 
       if (appt?.vehicle_id) {
         const { data: existing } = await supabase

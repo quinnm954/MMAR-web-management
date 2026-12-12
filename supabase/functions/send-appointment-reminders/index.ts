@@ -1,3 +1,4 @@
+import { requireInternal } from "../_shared/internal-auth.ts";
 import { contactBlocked } from '../_shared/contact-block.ts';
 // Sends MMAR Care appointment reminders 24h and 2h before each scheduled appointment.
 // Triggered hourly by pg_cron — see the migration that schedules it.
@@ -77,7 +78,8 @@ async function sendPushFor(
 }
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const denied = await requireInternal(req);
+  if (denied) return denied;
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;

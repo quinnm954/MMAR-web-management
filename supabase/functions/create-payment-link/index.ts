@@ -67,7 +67,10 @@ Deno.serve(async (req) => {
     const kind = body?.kind as Kind | undefined;
     const referenceId = body?.reference_id as string | undefined;
     const amountInput = body?.amount as number | undefined;
-    const descriptionInput = body?.description as string | undefined;
+    // A custom payment label is a short plain name: no links, line breaks or free-form messages.
+    const descriptionInput = typeof body?.description === "string"
+      ? body.description.replace(/https?:\/\/\S+|www\.\S+/gi, " ").replace(/[^\w $.,&#'()\/-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) || undefined
+      : undefined;
     const sendSms = body?.send_sms === true;
     const requestedPhone: unknown = body?.phone;
     let phone: string | undefined;

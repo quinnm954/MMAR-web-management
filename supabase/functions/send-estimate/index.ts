@@ -10,7 +10,7 @@ const SITE = 'https://mikesmautorepair.com';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-  const auth = await requireStaff(req);
+  const auth = await requireStaff(req, ['owner', 'admin', 'manager', 'service_advisor']);
   if (auth instanceof Response) return auth;
   try {
     const { id } = await req.json().catch(() => ({}));

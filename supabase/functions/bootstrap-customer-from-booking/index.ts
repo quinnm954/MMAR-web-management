@@ -77,9 +77,12 @@ Deno.serve(async (req) => {
     let reused = false;
 
     const existing = await findUserByEmail(rawEmail);
+    // An existing account is never changed from a public booking form.
+    const untouched = () => new Response(JSON.stringify({ created: false, reused: true }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
     if (existing) {
-      userId = existing.id;
-      reused = true;
+      return untouched();
     } else {
       const tempPassword = crypto.randomUUID() + "Aa1!";
       const { data: created, error: createErr } = await admin.auth.admin.createUser({
@@ -96,10 +99,7 @@ Deno.serve(async (req) => {
       if (createErr) {
         const msg = (createErr.message || "").toLowerCase();
         if (msg.includes("already") || msg.includes("registered") || msg.includes("exists")) {
-          const retry = await findUserByEmail(rawEmail);
-          if (!retry) throw createErr;
-          userId = retry.id;
-          reused = true;
+          return untouched();
         } else {
           throw createErr;
         }

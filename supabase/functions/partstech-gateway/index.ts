@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
         searchParams,
         urls: {
           callbackUrl,
-          returnUrl: body.returnUrl ?? null,
+          returnUrl: trustedReturnUrl(body.returnUrl),
         },
       })
       if (!ok) return json({ error: 'PartsTech quote creation failed', status, detail: data }, 502)
@@ -161,3 +161,14 @@ Deno.serve(async (req) => {
     return json({ error: (e as Error).message }, 500)
   }
 })
+
+/** Punchout may only return to the business website. */
+function trustedReturnUrl(value: unknown): string | null {
+  if (typeof value !== 'string' || value.length > 500) return null
+  try {
+    const u = new URL(value)
+    return u.origin === 'https://mikesmautorepair.com' ? u.toString() : null
+  } catch {
+    return null
+  }
+}

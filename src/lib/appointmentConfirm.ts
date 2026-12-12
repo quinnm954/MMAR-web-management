@@ -24,11 +24,7 @@ export async function sendAppointmentConfirmation(opts: {
   const sent: string[] = [];
   try {
     if (customer.email) {
-      const { error } = await supabase.functions.invoke("notify-appointment-confirmed", { body: {
-        recipientEmail: customer.email,
-        idempotencyKey: `appt-confirmed-${appointmentId}-${scheduledAt}`,
-        templateData: { customerName: customer.full_name || undefined, appointmentDate: when, serviceType: serviceType ?? undefined, vehicle: veh || undefined },
-      } });
+      const { error } = await supabase.functions.invoke("notify-appointment-confirmed", { body: { appointmentId } });
       if (!error) sent.push("email");
     }
   } catch { /* ignore */ }

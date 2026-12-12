@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
     if (action !== 'confirm_bank' && (typeof id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))) return json({ error: 'Invalid payment or contract ID' }, 400);
     if (action === 'confirm_bank' && (typeof body.session_id !== 'string' || !/^cs_[A-Za-z0-9_]{1,250}$/.test(body.session_id))) return json({ error: 'Invalid checkout session' }, 400);
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2025-08-27.basil" });
-    const origin = req.headers.get("origin") || "https://mikesmautorepair.com";
+    const origin = "https://mikesmautorepair.com"; // never the request Origin
 
     const loadContract = async (id: string) => {
       const { data } = await admin.from("financing_contracts").select("*").eq("id", id).maybeSingle();

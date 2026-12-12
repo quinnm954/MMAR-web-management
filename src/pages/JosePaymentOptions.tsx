@@ -33,7 +33,7 @@ const JosePaymentOptions = () => {
         <div className="container mx-auto px-4 max-w-xl">
           <h1 className="font-display text-3xl sm:text-4xl tracking-wide mb-2"><span className="text-sky">PAYMENT</span> <span className="text-gold">OPTIONS</span></h1>
           {state === "loading" && <p className="text-muted-foreground">Loading...</p>}
-          {state === "expired" && <p className="text-lg">This payment link has expired. Please text Mike at 813-501-7572 for a new one.</p>}
+          {state === "expired" && <p className="text-lg">This payment page is closed. If you've already paid, you're all set. Otherwise please text Mike at 813-501-7572.</p>}
           {state === "paid" && <p className="text-lg">Thank you, Jose. Your payment has been received and this link is no longer active.</p>}
           {state === "open" && <>
           <p className="text-muted-foreground mb-8">Hi Jose, choose one option below. You only need to pay one. This link is good through Nov 21.</p>

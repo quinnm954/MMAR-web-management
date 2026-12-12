@@ -17,8 +17,8 @@ Deno.serve(async (req) => {
     if (password.length < 8 || password.length > 72) return j({ error: 'Password must be at least 8 characters' }, 400)
   }
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
-  const { data: est } = await sb.from('estimates').select('customer_id').eq('approval_token', token).maybeSingle()
-  const customerId = est?.customer_id || (await sb.from('enrollment_tokens').select('user_id').eq('token', token).maybeSingle()).data?.user_id
+  // Only the dedicated enrollment link can set up an account; estimate links cannot.
+  const customerId = (await sb.from('enrollment_tokens').select('user_id').eq('token', token).maybeSingle()).data?.user_id
   if (!customerId) return j({ error: 'This link is no longer valid' }, 404)
   const { data: u } = await sb.auth.admin.getUserById(customerId)
   const user = u?.user

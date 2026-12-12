@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
       .eq("user_id", userData.user.id);
     const roles = (roleRows ?? []).map((r: any) => r.role);
     const isStaff = roles.some((r: string) =>
-      ["owner", "admin", "manager", "service_advisor", "technician", "parts"].includes(r)
+      ["owner", "admin", "manager", "service_advisor"].includes(r)
     );
     if (!isStaff) {
       return new Response(JSON.stringify({ error: "Forbidden" }), {
@@ -67,11 +67,20 @@ Deno.serve(async (req) => {
 
     let userId: string | null = null;
     let reused = false;
+    // An existing account may be reused only when it is a customer, never a staff login.
+    const assertCustomerAccount = async (id: string) => {
+      const { data: rows, error } = await admin.from("user_roles").select("role").eq("user_id", id);
+      if (error) throw new Error("Could not verify the existing account");
+      if ((rows ?? []).some((r: any) => !["customer", "user"].includes(r.role))) {
+        throw new Error("That email belongs to a staff account");
+      }
+    };
 
     if (rawEmail) {
       // Try to reuse an existing auth user with this email
       const existing = await findUserByEmail(rawEmail);
       if (existing) {
+        await assertCustomerAccount(existing.id);
         userId = existing.id;
         reused = true;
       } else {
@@ -87,6 +96,7 @@ Deno.serve(async (req) => {
           if (msg.includes("already") || msg.includes("registered") || msg.includes("exists")) {
             const retry = await findUserByEmail(rawEmail);
             if (!retry) throw createErr;
+            await assertCustomerAccount(retry.id);
             userId = retry.id;
             reused = true;
           } else {
@@ -117,10 +127,14 @@ Deno.serve(async (req) => {
     }
 
     // Ensure profile exists / is up to date
+    // A reused account keeps its saved details; only blanks are filled in.
+    const { data: current } = reused
+      ? await admin.from("profiles").select("email, full_name").eq("id", userId!).maybeSingle()
+      : { data: null };
     const { error: profErr } = await admin.from("profiles").upsert({
       id: userId,
-      email: rawEmail || null,
-      full_name: fullName || null,
+      email: current?.email || rawEmail || null,
+      full_name: current?.full_name || fullName || null,
     });
     if (profErr) throw profErr;
 

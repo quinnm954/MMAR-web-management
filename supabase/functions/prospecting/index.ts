@@ -187,7 +187,10 @@ Deno.serve(async (req) => {
 
     if (action === 'pitch') {
       const cat = z.string().min(2).max(40).safeParse(body.category);
-      if (!cat.success) return json({ error: 'category required' }, 400);
+      if (!cat.success || !/^[A-Za-z][A-Za-z &/-]{1,39}$/.test(cat.data)) return json({ error: 'category required' }, 400);
+      // Only trades already in the prospect list may be written about.
+      const { data: known } = await sb.from('prospects').select('id').eq('category', cat.data).limit(1);
+      if (!known?.length) return json({ error: 'Unknown category' }, 400);
       const { data: cached } = await sb.from('prospect_pitches').select('*').eq('category', cat.data).maybeSingle();
       if (cached && !body.regenerate) return json({ ok: true, pitch: cached });
       const text = await streamResponses(

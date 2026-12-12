@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
         signature_image,
         plan:membership_plans ( name, monthly_price, deposit_amount, total_at_signup, features ),
         vehicle:vehicles ( year, make, model, trim, vin, license_plate ),
-        ach:ach_authorizations ( account_holder_name, bank_name, account_last4, routing_last4, authorization_text )
+        ach:ach_authorizations ( customer_id, account_holder_name, bank_name, account_last4, routing_last4, authorization_text )
       `)
       .eq("id", membership_id)
       .single();
@@ -91,7 +91,8 @@ Deno.serve(async (req) => {
 
     const plan = m.plan as any;
     const vehicle = m.vehicle as any;
-    const ach = m.ach as any;
+    // Bank details are printed only when the authorization belongs to this membership's customer.
+    const ach = (m.ach as any)?.customer_id === m.customer_id ? (m.ach as any) : null;
 
     doc.setFont("helvetica", "bold");
     doc.text("Member Information", margin, y); y += lineH;

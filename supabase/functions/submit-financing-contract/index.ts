@@ -11,10 +11,19 @@ const optStr = (v: unknown, max = MAX_TEXT) =>
   v === null || v === undefined || (typeof v === "string" && v.length <= max);
 const isNum = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v < 1e9;
 const isDate = (v: unknown) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
-const isPngDataUrl = (v: unknown) =>
-  typeof v === "string" &&
-  v.startsWith("data:image/png;base64,") &&
-  v.length <= MAX_SIG_BYTES;
+const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, -1, -1, -1, -1, 0x49, 0x48, 0x44, 0x52];
+/** Requires real PNG bytes (signature + IHDR), not just the data-URL label. */
+const isPngDataUrl = (v: unknown) => {
+  if (typeof v !== "string" || !v.startsWith("data:image/png;base64,") || v.length > MAX_SIG_BYTES) return false;
+  const b64 = v.slice("data:image/png;base64,".length);
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) return false;
+  try {
+    const head = atob(b64.slice(0, 24));
+    return PNG_MAGIC.every((byte, i) => byte < 0 || head.charCodeAt(i) === byte);
+  } catch {
+    return false;
+  }
+};
 const optPng = (v: unknown) => v === null || v === undefined || isPngDataUrl(v);
 const optIso = (v: unknown) =>
   v === null || v === undefined || (typeof v === "string" && !Number.isNaN(Date.parse(v)));
@@ -106,7 +115,7 @@ Deno.serve(async (req) => {
     .from("user_roles")
     .select("role")
     .eq("user_id", user.id);
-  const isStaff = roleRows?.some(({ role }) => ["admin", "manager"].includes(role)) ?? false;
+  const isStaff = roleRows?.some(({ role }) => ["owner", "admin", "manager"].includes(role)) ?? false;
 
   let clientSigPath: string | null = null;
   let providerSigPath: string | null = null;
@@ -114,7 +123,8 @@ Deno.serve(async (req) => {
     if (body.client_signature) {
       clientSigPath = await uploadSignature(admin, body.client_signature as string, "client");
     }
-    if (body.provider_signature) {
+    // Only the shop can supply the shop's signature.
+    if (isStaff && body.provider_signature) {
       providerSigPath = await uploadSignature(admin, body.provider_signature as string, "provider");
     }
   } catch (e) {
@@ -198,13 +208,13 @@ Deno.serve(async (req) => {
     client_signature_url: clientSigPath,
     client_signed_at: body.client_signed_at ?? null,
     provider_signature_url: providerSigPath,
-    provider_signed_at: body.provider_signed_at ?? null,
+    provider_signed_at: isStaff && providerSigPath ? body.provider_signed_at ?? null : null,
     initial_terms: body.initial_terms ?? null,
     initial_security_interest: body.initial_security_interest ?? null,
     initial_default_consequences: body.initial_default_consequences ?? null,
     initial_info_accuracy: body.initial_info_accuracy ?? null,
     initial_received_copy: body.initial_received_copy ?? null,
-    status,
+    status: !isStaff && status === "signed" ? "pending" : status,
     ip_address: ip,
     user_agent: userAgent,
   });

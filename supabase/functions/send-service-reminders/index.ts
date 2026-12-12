@@ -1,3 +1,4 @@
+import { requireInternal } from '../_shared/internal-auth.ts';
 import { contactBlocked } from '../_shared/contact-block.ts';
 import { enrollSuffix } from '../_shared/enroll.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0';
@@ -33,7 +34,8 @@ async function sendSms(to: string, body: string): Promise<{ ok: boolean; error?:
 }
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  const denied = await requireInternal(req);
+  if (denied) return denied;
 
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   const sent: any[] = [];
