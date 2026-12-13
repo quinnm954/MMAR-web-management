@@ -185,4 +185,4 @@
 
 ## Labor only (customer supplies parts)
 - [x] Receptionist calls/texts, booking replies, labor quotes, draft-estimate notes, estimate page and web request form say customers supply parts.
-- [ ] Website marketing copy still mentions shop-supplied parts and a parts warranty — waiting on Mike's decision.
+- [x] Website marketing copy left unchanged by Mike's choice (parts account issue may be temporary).
