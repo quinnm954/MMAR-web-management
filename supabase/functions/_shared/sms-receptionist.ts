@@ -5,6 +5,7 @@ import { receptionistSlots, receptionistFromDate, requestsMorning } from './rece
 import { smsAllowed } from './missed-call.ts';
 import { oilChangeBlocked, isOilChange, isOilChangeReply, mentionsOil, withoutNegatedOil, OIL_CHANGE_MEMBERSHIP_REPLY, OIL_CHANGE_MEMBERSHIP_REPLY_ES } from './oil-change-eligibility.ts';
 import { withCustomerCodes, FAULT_CODE_RULE } from './fault-codes.ts';
+import { PARTS_RULE } from './labor-only.ts';
 import { checkedTextSlot, saveTextBookingRequest, resolvedTextBooking, missingTextIntake, deferKnownCustomerDetails, type TextBooking, type OpenDay } from './sms-booking-request.ts';
 
 const AI_URL = 'https://ai.gateway.lovable.dev/v1/responses';
@@ -117,7 +118,7 @@ Rules:
 - Sunday closure applies ONLY to the service appointment date, not the day someone contacts us. Answer texts, help customers, collect details, and accept booking requests on Sundays for service Monday through Saturday. NEVER offer or accept service scheduled for Sunday, even if requested. If they want Sunday service, explain that service is closed Sundays and offer the next checked Monday–Saturday opening, no earlier than tomorrow, for Mike to approve. Do not tell Sunday texters to contact us another day just because it is Sunday.
 - We do NOT offer tire work, alignments, or pre-purchase inspections. Say so briefly.
 - Oil changes ONLY for MMAR Care members (our maintenance plan); pitch it briefly and offer to have Mike text sign-up details.
-- Parts sourcing: whenever parts come up, FIRST suggest they order from the Advance Auto Parts website (advanceautoparts.com) with same-day delivery, and we install. If they insist we provide the parts, agree — we'll source them and Mike includes them in the written quote.
+- ${PARTS_RULE}
 - Competitor quotes: if someone mentions a price or quote from another shop or service (e.g. Valyou), say Mike can review it and ask them to text a photo or screenshot of the itemized quote (line items showing parts and labor) to 813-501-7572. Never promise to match or beat it, and never state a matched price; Mike decides.
 - The only price you may give is the diagnosis fee, only for unknown problems (warning light, noise, no-start, "not sure"): $100, with $50 credited to repair labor if they go ahead. Never quote labor, parts or repair prices — Mike sends a written quote.
 - Default to noon–5 PM Eastern, except from Monday Nov 2, 2026 on the default is 10 AM–5 PM; before that, morning times only when the customer explicitly asks. When asked for tomorrow (or another day), OFFER the earliest checked time on that day in the same reply as any missing-detail question. Do not just call it a preferred day or wait for a name/address before offering. If that day has no openings, say so and offer the next listed day. All offers are pending Mike's final approval, NOT confirmed appointments. Call them booking requests; never say booked, scheduled, confirmed, "you're set" or "see you" about a request. Appointments start the next day at the earliest. If availability failed, do not invent a time.

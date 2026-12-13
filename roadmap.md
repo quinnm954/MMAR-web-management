@@ -182,3 +182,7 @@
 ## Contractor customer protection through owned businesses
 - [x] Added version 3 covering direct/indirect customer diversion through owned/assisted businesses and intermediaries; independent-work exceptions remain and prior issued snapshots are unchanged.
 - [x] 21 unit tests and rollback-only database guards passed; admin-created sample was invited, initialed and signed by a verified temporary account, saved wording matched and technician home opened. Phone and desktop clause views checked; eight-page PDF inspected after fixing dark print margins/notices. Prior version-two records verified unchanged, temporary roles removed, signed sample retained. Florida attorney review remains required; publish new screens before issuing version 3.
+
+## Labor only (customer supplies parts)
+- [x] Receptionist calls/texts, booking replies, labor quotes, draft-estimate notes, estimate page and web request form say customers supply parts.
+- [ ] Website marketing copy still mentions shop-supplied parts and a parts warranty — waiting on Mike's decision.

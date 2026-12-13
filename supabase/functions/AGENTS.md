@@ -25,3 +25,4 @@
 - Customer notices (`notify-appointment-confirmed`, payment-link texts) take a record id and resolve recipient and content server-side, returning the same reply whether or not contact is blocked; why: callers must not pick recipients, write content, or learn contact preferences.
 - Account-changing functions never modify an existing account from a public token or an email match (booking bootstrap, enrollment, billing portal), and customer create/delete refuse staff accounts; why: an email claim or unrelated link is not proof of ownership.
 - Customer-typed fields enter AI prompts only through `promptData` as quoted, bounded data; why: request text must not act as instructions.
+- Labor-only policy wording lives in `_shared/labor-only.ts` (`PARTS_RULE` for every receptionist prompt, `PARTS_NOTE` for labor quotes); why: voice, text and booking replies must give the same answer about who supplies parts.

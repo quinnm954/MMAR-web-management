@@ -190,7 +190,7 @@ const EstimateApproval = () => {
         )}
       </div>
       <p className="mb-3 rounded border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm font-semibold text-destructive">
-        Cash is not accepted. Payment is made through your invoice — please do not pay the technician.
+        This estimate covers labor only — please have the parts for the repair on hand before your appointment. Cash is not accepted. Payment is made through your invoice — please do not pay the technician.
       </p>
 
       {!locked && (

@@ -1,5 +1,6 @@
 // Automatic labor quote for booking requests: Open Labor Project book times x shop rate.
-// Parts are never priced here — customer can supply their own or the shop sources them.
+// Parts are never priced here — the shop is labor only; customers supply their own parts.
+import { PARTS_NOTE } from './labor-only.ts';
 import { cleanService, sendSms } from './booking-bot.ts';
 import { sendAndLog } from './send-and-log.ts';
 import { smsAllowed } from './missed-call.ts';
@@ -159,7 +160,7 @@ export function quoteSentence(q: LaborQuote) {
   const lab = !q.engineMatched && q.lo != null && q.hi != null && q.hi > q.lo
     ? `Labor for the ${q.job} on your ${q.vehicle} runs about ${usd(q.lo * q.rate)} to ${usd(q.hi * q.rate)} depending on the engine.`
     : `Labor for the ${q.job}${q.engine ? ` on your ${q.engine}` : ''} is about ${hr(h)} hrs (${usd(h * q.rate)}).`;
-  return `${lab} Parts are extra — we can get them for you or you can supply your own.`;
+  return `${lab} ${PARTS_NOTE}`;
 }
 
 // Draft estimate for admin review (only when the booker already has an account).
@@ -193,7 +194,7 @@ export async function createDraftEstimate(sb: any, req: any, q: LaborQuote, opts
     const { data, error } = await sb.from('estimates').insert({
       customer_id: prof.id, vehicle_id: vehicleId, appointment_id: opts.appointmentId, status: 'draft', line_items: [], subtotal: 0, total: 0, valid_until: valid,
       customer_phone: req.customer_phone || null,
-      notes: `Auto-created for confirmed booking (${req.service_type || 'service'}, ${req.vehicle_info || 'vehicle n/a'}). No labor guide match — add labor and parts, then send.`,
+      notes: `Auto-created for confirmed booking (${req.service_type || 'service'}, ${req.vehicle_info || 'vehicle n/a'}). No labor guide match — add labor only (customer supplies parts), then send.`,
     }).select('id').single();
     if (error) { console.error('draft estimate', error); return null; }
     return data.id as string;
@@ -207,7 +208,7 @@ export async function createDraftEstimate(sb: any, req: any, q: LaborQuote, opts
     const { data, error } = await sb.from('estimates').insert({
       customer_id: prof.id, vehicle_id: vehicleId, appointment_id: opts.appointmentId || null, status: 'draft', line_items: lines, subtotal: total, total, valid_until: valid,
       customer_phone: req.customer_phone || null,
-      notes: `Auto-drafted (${req.vehicle_info || 'vehicle n/a'}). Engine size unknown — confirm engine, adjust hours, add parts, then send.`,
+      notes: `Auto-drafted (${req.vehicle_info || 'vehicle n/a'}). Engine size unknown — confirm engine, adjust hours, then send. Labor only — customer supplies parts.`,
     }).select('id').single();
     if (error) { console.error('draft estimate', error); return null; }
     return data.id as string;
@@ -216,7 +217,7 @@ export async function createDraftEstimate(sb: any, req: any, q: LaborQuote, opts
   const { data, error } = await sb.from('estimates').insert({
     customer_id: prof.id, vehicle_id: vehicleId, status: 'draft', line_items: lines, subtotal: total, total, valid_until: valid,
     customer_phone: req.customer_phone || null, appointment_id: opts.appointmentId || null,
-    notes: `Auto-drafted from booking request (${req.vehicle_info || 'vehicle n/a'}). Labor times are estimates — verify hours, add parts, then send.`,
+    notes: `Auto-drafted from booking request (${req.vehicle_info || 'vehicle n/a'}). Labor times are estimates — verify hours, then send. Labor only — customer supplies parts.`,
   }).select('id').single();
   if (error) { console.error('draft estimate', error); return null; }
   return data.id as string;

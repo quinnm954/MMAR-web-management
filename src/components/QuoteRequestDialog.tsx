@@ -453,6 +453,7 @@ const QuoteRequestDialog = ({
 
           <div className="space-y-1.5">
             <Label htmlFor="notes">What's going on? (part to replace or symptoms)</Label>
+            <p className="text-xs text-muted-foreground">We're labor only — you supply the parts and we install them.</p>
             <Textarea
               id="notes"
               placeholder="e.g. replace front brake pads, or clunking over bumps / loose steering…"
