@@ -23,8 +23,8 @@ const card = { backgroundColor: '#ffffff', border: '1px solid #dbe3eb', borderTo
 export const BrandFooter = () => (
   <Section style={footWrap}>
     <Text style={footLine}>
-      <Link href="tel:+18135017572" style={footLink}>Call 813-501-7572</Link>{'  ·  '}
-      <Link href="sms:+18135017572" style={footLink}>Text us</Link>{'  ·  '}
+      <Link href="tel:+12398395441" style={footLink}>Call 239-839-5441</Link>{'  ·  '}
+      <Link href="sms:+12398395441" style={footLink}>Text us</Link>{'  ·  '}
       <Link href="https://mikesmautorepair.com/book" style={footLink}>Book online</Link>
     </Text>
     <Text style={footLine}>

@@ -10,12 +10,12 @@ const InlineCallStrip = ({ label = "Need help right now?" }: { label?: string })
       </p>
       <div className="flex gap-3 w-full sm:w-auto">
         <Button variant="hero" size="lg" className="min-h-[48px] flex-1 sm:flex-none" asChild>
-          <a href="tel:8135017572" onClick={() => trackConversion("phone_call")}>
+          <a href="tel:2398395441" onClick={() => trackConversion("phone_call")}>
             <Phone className="mr-2" /> Call
           </a>
         </Button>
         <Button variant="heroOutline" size="lg" className="min-h-[48px] flex-1 sm:flex-none" asChild>
-          <a href="sms:8135017572" onClick={() => trackConversion("text_click")}>
+          <a href="sms:2398395441" onClick={() => trackConversion("text_click")}>
             <MessageSquare className="mr-2" /> Text
           </a>
         </Button>

@@ -99,7 +99,7 @@ push({
   title:
     "Mobile Auto Repair in Fort Myers & Lehigh Acres, FL | Mike's Mobile Auto Repair",
   description:
-    "Mobile mechanic serving Fort Myers and Lehigh Acres, FL. We come to you for diagnostics, brakes, batteries, starters and alternators. Call (813) 501-7572.",
+    "Mobile mechanic serving Fort Myers and Lehigh Acres, FL. We come to you for diagnostics, brakes, batteries, starters and alternators. Call (239) 839-5441.",
   canonical: `${SITE}/`,
   // The AutoRepair business entity (with aggregateRating, hours, address,
   // sameAs) is declared once in index.html under @id #business. Here we
@@ -114,7 +114,7 @@ push({
           "@type": "AutoRepair",
           "@id": `${SITE}/#business`,
           name: "Mike's Mobile Auto Repair LLC",
-          telephone: "+18135017572",
+          telephone: "+12398395441",
           url: `${SITE}/`,
           address: {
             "@type": "PostalAddress",
@@ -324,9 +324,9 @@ push({
 // Contact
 push({
   path: "/contact",
-  title: "Contact Mike's Mobile Auto Repair | Call or Text (813) 501-7572",
+  title: "Contact Mike's Mobile Auto Repair | Call or Text (239) 839-5441",
   description:
-    "Call or text Mike's Mobile Auto Repair at (813) 501-7572 for same-day mobile mechanic service across Lehigh Acres and Fort Myers.",
+    "Call or text Mike's Mobile Auto Repair at (239) 839-5441 for same-day mobile mechanic service across Lehigh Acres and Fort Myers.",
   canonical: `${SITE}/contact`,
   jsonLd: [
     breadcrumb([
@@ -516,7 +516,7 @@ for (const lp of DATA.landingPages) {
       availableChannel: {
         "@type": "ServiceChannel",
         serviceUrl: canonical,
-        servicePhone: "+1-813-501-7572",
+        servicePhone: "+1-239-839-5441",
         availableLanguage: ["English", "Spanish"],
       },
       hoursAvailable: {

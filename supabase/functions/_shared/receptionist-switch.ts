@@ -14,7 +14,16 @@ export function unansweredGreeting(settings: CallSettings): string {
 
 /** False when the owner switched automated text conversations off. A failed read stays quiet: staff still see the text. */
 export async function textReceptionistOn(sb: any): Promise<boolean> {
-  const { data, error } = await sb.from('phone_settings').select('ai_sms_enabled').eq('id', 1).maybeSingle();
-  if (error) return false;
+  const { data, error } = await sb.from('phone_settings').select('ai_sms_enabled, auto_texts_paused').eq('id', 1).maybeSingle();
+  if (error || data?.auto_texts_paused === true) return false;
   return !(data && data.ai_sms_enabled === false);
+}
+
+/**
+ * Master pause for every automated text (reminders, follow-ups, receptionist replies).
+ * Fails closed: an unreadable or missing setting counts as paused. Manual staff sends never call this.
+ */
+export async function autoTextsPaused(sb: any): Promise<boolean> {
+  const { data, error } = await sb.from('phone_settings').select('auto_texts_paused').eq('id', 1).maybeSingle();
+  return !!error || !data || data.auto_texts_paused !== false;
 }

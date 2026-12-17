@@ -16,7 +16,7 @@ const pick = (cat: string): Trade => T[String(cat || '').toLowerCase()] ?? { veh
 export function prospectEmail(category: string, name: string, step: number) {
   const t = pick(category);
   const hi = `Hi ${name} team,`;
-  const sig = `Mike\nMike's Mobile Auto Repair · 813-501-7572`;
+  const sig = `Mike\nMike's Mobile Auto Repair · 239-839-5441`;
   if (step <= 1) return {
     subject: `Quick question about your ${t.vehicle}`,
     body: `${hi}\n\n${t.hook} ${t.pain}\n\nI'm a mobile mechanic in Fort Myers and Lehigh Acres. I come to your yard and do the repair there. First visit I'll do a free check on up to 3 of your ${t.vehicle}.\n\nWorth a 10-minute visit to your yard?\n\n${sig}`,

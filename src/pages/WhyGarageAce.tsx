@@ -27,8 +27,8 @@ import {
 } from "lucide-react";
 import { useSeo } from "@/lib/useSeo";
 
-const PHONE = "8135017572";
-const PHONE_PRETTY = "(813) 501-7572";
+const PHONE = "2398395441";
+const PHONE_PRETTY = "(239) 839-5441";
 
 const PROBLEMS = [
   "Receipts crumpled in the glove box",

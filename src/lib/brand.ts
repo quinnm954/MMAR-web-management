@@ -27,3 +27,12 @@ export const PRODUCT_BRAND = {
   tagline: "Monthly maintenance plans for your vehicle",
   shopName: "Mike's Mobile Auto Repair",
 } as const;
+
+/** The shop's public contact number. Change it here and in supabase/functions/_shared/shop-phone.ts. */
+export const SHOP_PHONE = {
+  display: "(239) 839-5441",
+  dashed: "239-839-5441",
+  e164: "+12398395441",
+  tel: "tel:2398395441",
+  sms: "sms:2398395441",
+} as const;

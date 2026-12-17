@@ -120,10 +120,10 @@ const LocalLanding = () => {
           </p>
 
           <a
-            href="tel:8135017572"
+            href="tel:2398395441"
             className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-semibold mb-8"
           >
-            <Phone className="w-4 h-4" /> (813) 501-7572
+            <Phone className="w-4 h-4" /> (239) 839-5441
           </a>
 
           <TrustBadges />

@@ -13,6 +13,7 @@ import { screenedTransferXml, standardVoicemailXml, transferNeedsVoicemail, esca
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0';
 import { geocodeRow } from '../_shared/geocode-region.ts';
 import { sendMissedCallFollowup } from '../_shared/missed-call.ts';
+import { autoTextsPaused } from '../_shared/receptionist-switch.ts';
 import { isSlotOpen, openSlots, label12 } from '../_shared/booking-bot.ts';
 import { receptionistSlots, receptionistFromDate, RECEPTIONIST_RESUME_DATE, defaultStartMinute, isSunday } from '../_shared/receptionist-times.ts';
 import { buildLaborQuote, quoteSentence, createDraftEstimate } from '../_shared/labor-quote.ts';
@@ -99,7 +100,7 @@ Facts:
 - Competitor quotes: if a caller mentions a price or quote from another shop or service (e.g. Valyou), say Mike can review it and ask them to text a photo or screenshot of the itemized quote, showing the parts and labor lines, to this number. Never promise to match or beat it; Mike decides.
 - Pricing: the ONLY price you may ever give is the diagnosis fee, and only when the caller needs a diagnosis. Never quote labor, parts, or repair prices — for a specific repair say Mike will review it and send a written quote by text or email.
 - ${FAULT_CODE_RULE}
-- We book appointments starting the next day. Phone and text: 813-501-7572.
+- We book appointments starting the next day. Phone and text: 239-839-5441.
 - MMAR Care is our maintenance membership plan.
 
 How to act:
@@ -123,7 +124,7 @@ Closing style (FUGI, light humor, never pushy, never rude):
 - Indifference: zero pressure. "No deposit to hold it — if something changes, just text us."
 - Use at most ONE humor line per call, keep it short, and skip humor if the caller is stressed, stranded, or upset.
 - Close with a direct question on the earliest real returned time. Clearly say the time is requested for Mike's approval, not reserved or confirmed.
-- Objections: "too expensive / just shopping" → mention no tow, written quote first, no deposit, then offer the earliest time again. "Need to check my schedule" → "Totally get it — want me to pencil in the earliest one with no deposit? If it doesn't work, just text us." "Let me think" → offer once to hold the spot; if they still decline, tell them they can text 813-501-7572 anytime and end politely.
+- Objections: "too expensive / just shopping" → mention no tow, written quote first, no deposit, then offer the earliest time again. "Need to check my schedule" → "Totally get it — want me to pencil in the earliest one with no deposit? If it doesn't work, just text us." "Let me think" → offer once to hold the spot; if they still decline, tell them they can text 239-839-5441 anytime and end politely.
 - Before saving the booking, confirm the details in ONE short sentence (vehicle, problem, place, time), then save it.
 - Never invent prices, hours, or promises. If unsure, say Mike will follow up.
 - Caller's number: {{caller_number}}. Use it as their phone unless they give another.`;
@@ -544,7 +545,7 @@ Deno.serve(async (req) => {
         const { data: pending } = d10.length === 10 ? await sb.from('booking_requests').select('id')
           .ilike('customer_phone', `%${d10.slice(-4)}%`).eq('status', 'pending')
           .gte('created_at', new Date(Date.now() - 2 * 3600000).toISOString()).limit(1) : { data: [] };
-        if (pending?.length) {
+        if (pending?.length && !(await autoTextsPaused(sb))) {
           await sendSms(caller, `Thanks for calling Mike's Mobile Auto Repair! We've got your appointment request and will text you to confirm the time. Questions? Just reply here. Reply STOP to opt out.`, sb, fromNum);
         }
       } else if (caller) {

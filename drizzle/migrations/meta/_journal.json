@@ -533,6 +533,13 @@
       "when": 1797090289263,
       "tag": "0075_security_hardening_selected_findings",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1797524541993,
+      "tag": "0076_auto_texts_pause",
+      "breakpoints": true
     }
   ]
 }

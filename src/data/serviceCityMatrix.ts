@@ -207,7 +207,7 @@ function buildPage(categoryId: string, citySlug: string): LocalLandingPage | nul
     proc,
     `${serviceLabel} pricing in ${city.name} matches or beats brick-and-mortar shops once the tow and the lost workday are factored in. We quote in writing before any work begins, and the diagnosis fee is $100, with $50 credited to repair labor if you go ahead. Next-day windows are typical for in-stock work; special-order parts may push to next day.`,
     `Every job is backed by our 12-month / 12,000-mile warranty on parts and labor. If a repair has a problem after we leave, the same technician returns at no charge — there's no dispatcher and no second-tier sub. Real ASE-grade work, real accountability.`,
-    `Need ${serviceLabel.toLowerCase()} in ${city.name} today? Call or text (813) 501-7572. A real technician answers and quotes the work in writing before anything starts.`,
+    `Need ${serviceLabel.toLowerCase()} in ${city.name} today? Call or text (239) 839-5441. A real technician answers and quotes the work in writing before anything starts.`,
   ];
 
   const faqs = [
@@ -240,7 +240,7 @@ function buildPage(categoryId: string, citySlug: string): LocalLandingPage | nul
     categoryId,
     h1: `${serviceLabel} in ${city.name}, ${city.state}`,
     metaTitle: `${serviceLabel} in ${city.name}, ${city.state} | Mike's Mobile`,
-    metaDescription: `${serviceLabel} in ${city.name}, ${city.state}. Mobile mechanic comes to you across ${zipList}. Up-front quotes, 12-mo/12k warranty. Call (813) 501-7572.`,
+    metaDescription: `${serviceLabel} in ${city.name}, ${city.state}. Mobile mechanic comes to you across ${zipList}. Up-front quotes, 12-mo/12k warranty. Call (239) 839-5441.`,
     canonical: `${SITE}/${slug}`,
     intro,
     paragraphs,

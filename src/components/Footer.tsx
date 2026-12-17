@@ -28,16 +28,16 @@ const Footer = () => {
               {sfl ? "Mobile auto repair coming to Broward and Palm Beach, FL." : "Mobile auto repair across Fort Myers and Lehigh Acres, FL."}
             </p>
             <a
-              href="tel:8135017572"
+              href="tel:2398395441"
               className="block mt-2 text-primary hover:underline text-sm font-medium"
             >
-              Call: (813) 501-7572
+              Call: (239) 839-5441
             </a>
             <a
-              href="sms:8135017572"
+              href="sms:2398395441"
               className="block text-primary hover:underline text-sm font-medium"
             >
-              Text: (813) 501-7572
+              Text: (239) 839-5441
             </a>
             <a
               href="mailto:mikesmarllc@gmail.com"
@@ -123,8 +123,8 @@ const Footer = () => {
           <Link to="/warranty-policy" className="text-muted-foreground hover:text-primary">Warranty Policy</Link>
           <Link to="/privacy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link>
           <Link to="/terms" className="text-muted-foreground hover:text-primary">Terms</Link>
-          <a href="tel:8135017572" className="text-muted-foreground hover:text-primary">(813) 501-7572</a>
-          <a href="sms:8135017572" className="text-muted-foreground hover:text-primary">Text Us</a>
+          <a href="tel:2398395441" className="text-muted-foreground hover:text-primary">(239) 839-5441</a>
+          <a href="sms:2398395441" className="text-muted-foreground hover:text-primary">Text Us</a>
         </div>
 
         <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs md:text-sm text-muted-foreground">

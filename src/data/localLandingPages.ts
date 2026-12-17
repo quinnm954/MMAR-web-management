@@ -33,7 +33,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Brake Repair in Lehigh Acres, FL",
     metaTitle: "Mobile Brake Repair in Lehigh Acres, FL | Pads & Rotors",
     metaDescription:
-      "Mobile brake repair in Lehigh Acres, FL. Pads, rotors, calipers, and brake fluid done in your driveway. Next-day service. Call (813) 501-7572.",
+      "Mobile brake repair in Lehigh Acres, FL. Pads, rotors, calipers, and brake fluid done in your driveway. Next-day service. Call (239) 839-5441.",
     intro:
       "Brake heat fade is the underlying enemy in Lehigh Acres. The long stretches of stop-and-go on Lee Boulevard heading toward Fort Myers cycle pad temperatures from 200°F at cruise to 600°F under heavy braking, dozens of times per commute. That thermal load is what destroys cheap pads in 18 months and good pads in 3–4 years.",
     paragraphs: [
@@ -41,7 +41,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Rotor metallurgy matters more than most shops admit. The OE replacement rotors most chains install are gray cast iron with low carbon content — they're cheap to make and warp predictably under repeated heat cycles. We spec rotors with higher carbon content (G3500 or better), which costs about $15 more per rotor but extends life by 30–40% in Lehigh Acres conditions.",
       "Caliper service is the part shops skip to save 20 minutes. Slide pins seize from boot tears, especially in the rainy season; one frozen pin means uneven pad wear, increased stopping distance, and eventual rotor warpage. Every brake job includes pin removal, full clean, inspection of the boot, and high-temperature silicone grease — the only lubricant rated for the temperatures inside a caliper bracket.",
       "Brake fluid is hygroscopic — it absorbs water out of humid Florida air through the reservoir cap and through micro-permeable rubber lines. Once moisture content passes 3%, fluid boil point drops from 446°F to under 311°F, and the first hard stop on a hot day produces vapor lock. We test moisture content on every brake call and recommend a full flush every 36 months in Lehigh Acres.",
-      "Next-day mobile brake service is usually available across all Lehigh Acres ZIPs. Call or text (813) 501-7572 and we'll quote up front, before any wrench turns.",
+      "Next-day mobile brake service is usually available across all Lehigh Acres ZIPs. Call or text (239) 839-5441 and we'll quote up front, before any wrench turns.",
     ],
     included: [
       "Pad friction-compound selection matched to vehicle weight",
@@ -79,7 +79,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Brake Repair in Fort Myers, FL",
     metaTitle: "Mobile Brake Repair in Fort Myers, FL | Pads & Rotors",
     metaDescription:
-      "Mobile brake repair in Fort Myers, FL. Coastal corrosion-resistant hardware, ABS diagnosis, pad-and-rotor service in your driveway. Call (813) 501-7572.",
+      "Mobile brake repair in Fort Myers, FL. Coastal corrosion-resistant hardware, ABS diagnosis, pad-and-rotor service in your driveway. Call (239) 839-5441.",
     intro:
       "Fort Myers brake systems fight a war on two fronts: stop-and-go heat from Colonial, US-41, and Daniels Parkway, plus salt-air corrosion if you're anywhere west of McGregor. Our mobile brake service factors both into how we spec the parts and how we install them.",
     paragraphs: [
@@ -87,7 +87,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Brake shudder under highway braking on Daniels Parkway or I-75 is almost always rotor-related, but not always rotor warpage. A common alternative cause in Fort Myers is uneven pad-material transfer — the pad has laid down a thicker friction film on one section of the rotor face. Resurfacing or new rotors fixes it; identifying which is needed requires a runout measurement with a dial indicator, not a guess.",
       "ABS and stability-control systems on modern Fort Myers vehicles use up to four wheel-speed sensors, a yaw sensor, and a steering-angle sensor. Any one out of range will trigger lights and disable both systems. Our scan tool reads live data from each, lets us compare wheel speeds in real time at 25 mph, and isolates which sensor is actually drifting before any part is replaced.",
       "Every Fort Myers brake job ends with a controlled bed-in procedure: 8–10 progressive stops from 35 to 5 mph, then a 5-minute cool-down, then two slow rolls to settle the pads against fresh rotors. Skipping bed-in is the most common cause of 'new brakes that already shudder' complaints we hear on follow-up calls.",
-      "Call or text (813) 501-7572 for mobile brake service anywhere in Fort Myers — Downtown, McGregor, Gateway, Whiskey Creek, Iona, or San Carlos Park.",
+      "Call or text (239) 839-5441 for mobile brake service anywhere in Fort Myers — Downtown, McGregor, Gateway, Whiskey Creek, Iona, or San Carlos Park.",
     ],
     included: [
       "Coastal-grade stainless brake hardware on coastal-area vehicles",
@@ -125,7 +125,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     metaTitle:
       "Mobile Brake Repair in Lehigh Acres and Fort Myers | Pads, Rotors & Calipers At Your Driveway",
     metaDescription:
-      "Mobile brake repair across Lehigh Acres and Fort Myers — diagnostic-first pad and rotor service, caliper rebuilds, ABS testing. Call (813) 501-7572.",
+      "Mobile brake repair across Lehigh Acres and Fort Myers — diagnostic-first pad and rotor service, caliper rebuilds, ABS testing. Call (239) 839-5441.",
     canonical: "https://mikesmautorepair.com/brake-repair",
     intro:
       "Brake symptoms tell a story if you know the language. A brake-light-only warning means low fluid (and probably a leak). An ABS-light-only warning means a wheel-speed sensor or module fault. Both lights together usually means the ABS module has disabled itself and you've lost stability control. We translate before we replace.",
@@ -134,7 +134,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Rotor warpage in the classic sense is rare. What feels like warpage is almost always one of two things: uneven pad-material transfer (correctable with re-bedding or resurface) or actual rotor thickness variation (DTV) measured with a micrometer at 8 points around the rotor face. We measure before we condemn.",
       "Caliper service across both Lehigh Acres and Fort Myers focuses on slide-pin freedom, piston retraction, and dust-boot integrity. A single seized pin causes uneven pad wear within 5,000 miles and accelerated rotor wear right after. We service the calipers on every pad job; that's part of why our brake repairs last longer than chain-shop equivalents.",
       "Brake fluid hygroscopy is real and underappreciated in Florida. DOT 3 fluid absorbs water through the reservoir cap and through the microscopic permeability of rubber brake lines. After 36 months in this climate, the fluid is typically 3% water by weight, and the boiling point has fallen from 446°F to under 311°F. The result is pedal fade after repeated heavy stops. We test with a refractometer and recommend flush at 36-month intervals.",
-      "Service spans every Lehigh Acres and Fort Myers ZIP. Quotes are written before any work starts. Call or text (813) 501-7572.",
+      "Service spans every Lehigh Acres and Fort Myers ZIP. Quotes are written before any work starts. Call or text (239) 839-5441.",
     ],
     included: [
       "Pad-compound selection by vehicle weight and use",
@@ -171,7 +171,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Brake Repair in Lehigh Acres and Fort Myers",
     metaTitle: "Brake Repair in Lehigh Acres and Fort Myers | Mobile Pads, Rotors & Calipers",
     metaDescription:
-      "Mobile brake repair across Lehigh Acres and Fort Myers — pad and rotor work, caliper rebuilds, ABS diagnosis. Call (813) 501-7572.",
+      "Mobile brake repair across Lehigh Acres and Fort Myers — pad and rotor work, caliper rebuilds, ABS diagnosis. Call (239) 839-5441.",
     intro:
       "Brake repair is one of the few services where doing it cheap actually costs more, faster. Bargain pads glaze under heat and wear rotors uneven; warped rotors destroy new pads in 8,000 miles; a seized caliper torches a $200 set of pads in a single weekend. Our approach is to fix what's actually wrong on the first visit.",
     paragraphs: [
@@ -179,7 +179,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Modern brake systems are integrated with stability control, traction control, hill-hold, and on newer vehicles regenerative braking blending. Replacing pads on a hybrid or EV requires using a scan tool to retract the caliper electronically — pushing the piston back manually damages the parking-brake actuator. Our scan tools cover that on most domestic, Asian, and European makes.",
       "Brake hardware — clips, shims, springs — is consumable. We replace it on every pad job. Re-using old hardware is the single most common reason a 'fresh' brake job is back making noise within 90 days. The clips lose tension, the shims lose their shim coating, the pad rattles in the bracket and either squeals or wears unevenly.",
       "Brake fluid service belongs in every preventive plan in this climate. Florida humidity drives moisture into the fluid through the reservoir cap and lines; once moisture passes 3%, you have a safety problem on the first hot day. We test with a refractometer, not by looking at fluid color.",
-      "Service across every Lehigh Acres and Fort Myers ZIP. Next-day appointments usually available. Call or text (813) 501-7572.",
+      "Service across every Lehigh Acres and Fort Myers ZIP. Next-day appointments usually available. Call or text (239) 839-5441.",
     ],
     included: [
       "Diagnostic before any parts are recommended",
@@ -221,7 +221,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Alternator Repair in Fort Myers, FL",
     metaTitle: "Mobile Alternator Replacement in Fort Myers, FL",
     metaDescription:
-      "Mobile alternator repair in Fort Myers, FL. Diode testing, ground-strap analysis, output-amperage matching. Call (813) 501-7572.",
+      "Mobile alternator repair in Fort Myers, FL. Diode testing, ground-strap analysis, output-amperage matching. Call (239) 839-5441.",
     intro:
       "Most alternator misdiagnosis we see in Fort Myers comes from one shortcut: testing the alternator on its own instead of testing the entire charging circuit. The alternator can pass a bench test and still fail to charge the vehicle if the cabling is degraded.",
     paragraphs: [
@@ -229,7 +229,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Engine-to-chassis ground straps in Fort Myers vehicles corrode predictably between years 5 and 8. The strap looks fine externally but the copper braid under the heat-shield insulation has oxidized. The fix is replacement, not cleaning — once the copper has lost cross-section to corrosion, no amount of brushing restores conductivity.",
       "Newer Fort Myers vehicles (2014 and later, especially GM and Ford) use 'smart' charging systems that vary alternator output based on battery state-of-charge as commanded by the body control module. Replacing the alternator on a smart-charging vehicle without resetting the battery monitor sensor produces the symptom 'new alternator overcharges or undercharges.' Our scan tool resets the battery sensor on every applicable job.",
       "AGM batteries, common in Fort Myers stop-start vehicles, require a charging system that can hold 14.6–14.8 volts at temperature, higher than a flooded battery's 13.8–14.4. Mismatching the alternator profile to the battery type cooks the battery in 12 months. We confirm battery type before recommending the alternator part.",
-      "Next-day mobile alternator service usually available. Call or text (813) 501-7572.",
+      "Next-day mobile alternator service usually available. Call or text (239) 839-5441.",
     ],
     included: [
       "Full charging-circuit voltage-drop test",
@@ -267,7 +267,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Alternator Repair in Lehigh Acres, FL",
     metaTitle: "Mobile Alternator Replacement in Lehigh Acres, FL",
     metaDescription:
-      "Mobile alternator repair in Lehigh Acres, FL. Smart-charging system reset, battery monitor calibration, load-tested install. Call (813) 501-7572.",
+      "Mobile alternator repair in Lehigh Acres, FL. Smart-charging system reset, battery monitor calibration, load-tested install. Call (239) 839-5441.",
     intro:
       "If your battery light flickers only when you turn the steering wheel hard or hit a bump, you almost certainly don't need an alternator — you need to find and tighten a loose connection. We diagnose intermittent charging issues before we replace anything.",
     paragraphs: [
@@ -275,7 +275,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Alternator brushes are the wear item inside the alternator. They're spring-loaded carbon contacts that ride against the slip rings to deliver field current to the rotor. When they wear past about 5mm of length (typically at 150,000+ miles in Lehigh Acres), output gets unstable — fine at idle, weak under load, then total failure. Some alternators support brush-only service; most don't, and it's a full replacement.",
       "Pulley engagement is overlooked. A one-way clutch pulley (OAD) decouples the alternator from belt deceleration to reduce belt fatigue — when it fails, the symptom is a chirp on engine shutdown or a rattle at idle, and the alternator behind it eventually overheats from belt-shock. We inspect the OAD on every alternator service.",
       "Lehigh Acres heat is the underlying stressor. Engine bay temperatures regularly exceed 220°F in summer, and the alternator sits inches from that heat. Diode rectifiers fail thermally, voltage regulators drift with temperature, and bearings dry out. Quality remanufactured alternators with new diodes, new bearings, and new regulators cost about 20% more than basic units and last roughly twice as long here.",
-      "Next-day service across all Lehigh Acres ZIPs. Call or text (813) 501-7572.",
+      "Next-day service across all Lehigh Acres ZIPs. Call or text (239) 839-5441.",
     ],
     included: [
       "Live-load charging system test (not bench-style)",
@@ -312,7 +312,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Alternator Repair in Lehigh Acres and Fort Myers",
     metaTitle: "Mobile Alternator Repair in Lehigh Acres and Fort Myers | On-Site Charging-System Service",
     metaDescription:
-      "Mobile alternator repair across Lehigh Acres and Fort Myers — circuit-level diagnosis and load-tested install. Call (813) 501-7572.",
+      "Mobile alternator repair across Lehigh Acres and Fort Myers — circuit-level diagnosis and load-tested install. Call (239) 839-5441.",
     canonical: "https://mikesmautorepair.com/alternator-repair",
     intro:
       "An alternator works hard in Florida. AC compressor pulls 30–60 amps, electric cooling fans pull another 30, headlights and electronics another 25 — sustained 100+ amp draw at idle is normal here, and a marginal alternator fails fast under that load.",
@@ -321,7 +321,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Selection of replacement amperage matters. We don't downgrade a 160A truck alternator to a 105A 'universal fit' unit because that's what's cheap on the shelf. We match or exceed the OE rating, especially on Lehigh Acres trucks and Fort Myers tow vehicles that pull at full demand for hours.",
       "Smart-charging vehicles (2014+ from most makes) require a battery-monitor reset after alternator or battery replacement. Without the reset, the body control module commands wrong output and either undercharges or cooks the battery. We carry the right scan-tool coverage for most makes.",
       "Belt-system geometry is often the hidden culprit. A failing tensioner, glazed belt, or misaligned idler pulley produces belt slip under load, which produces low alternator output, which the customer reads as 'bad alternator.' Replacing the alternator without addressing the belt issue means the new unit lasts a few months at best.",
-      "Next-day mobile service across every Lehigh Acres and Fort Myers ZIP. Call or text (813) 501-7572.",
+      "Next-day mobile service across every Lehigh Acres and Fort Myers ZIP. Call or text (239) 839-5441.",
     ],
     included: [
       "Full charging-circuit test (load + voltage drop)",
@@ -358,7 +358,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Alternator Repair in Lehigh Acres and Fort Myers",
     metaTitle: "Alternator Repair in Lehigh Acres and Fort Myers | Mobile Charging-System Service",
     metaDescription:
-      "Mobile alternator repair across Lehigh Acres and Fort Myers — battery, alternator, ground, and belt diagnosis. Call (813) 501-7572.",
+      "Mobile alternator repair across Lehigh Acres and Fort Myers — battery, alternator, ground, and belt diagnosis. Call (239) 839-5441.",
     intro:
       "Three failure modes account for over 90% of alternator complaints we diagnose across Lehigh Acres and Fort Myers: failed diode rectifier (cook the battery with AC ripple), worn brushes (intermittent output), and seized bearing (squeal then seizure). Each looks identical from the dash and each needs different verification.",
     paragraphs: [
@@ -366,7 +366,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Brush wear shows up as intermittent charging that gets worse with vibration. Most common Lehigh Acres / Fort Myers symptom: dash voltage drops by a few tenths every time you go over a speed bump or hit Lee Boulevard's rougher patches. The brushes momentarily lose contact with the slip rings.",
       "Bearing failure announces itself with a high-pitched squeal under acceleration, audible from the front of the engine. Once it starts, you have weeks at most before the bearing seizes — and a seized alternator pulley snaps the serpentine belt and disables every belt-driven accessory at once.",
       "Belt-driven accessories are integrated. A weak alternator can mask a tensioner problem, and a tensioner problem can mask a weak alternator. We inspect the entire belt path on every alternator call and replace the belt with the alternator if it has more than 60,000 miles or shows any glazing.",
-      "Next-day service available. Call or text (813) 501-7572.",
+      "Next-day service available. Call or text (239) 839-5441.",
     ],
     included: [
       "Diode-rectifier test (oscilloscope ripple measurement)",
@@ -408,7 +408,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     metaTitle:
       "Mobile Battery Replacement in Lehigh Acres and Fort Myers",
     metaDescription:
-      "Mobile car battery delivery and install across Lehigh Acres and Fort Myers. AGM, EFB, and flooded options. Call (813) 501-7572.",
+      "Mobile car battery delivery and install across Lehigh Acres and Fort Myers. AGM, EFB, and flooded options. Call (239) 839-5441.",
     canonical: "https://mikesmautorepair.com/battery-replacement",
     intro:
       "Battery technology has fragmented. A 2010 sedan takes a flooded battery; a 2018 with stop-start needs an EFB or AGM; a 2022 with regenerative braking needs an AGM with specific cold-cranking-amps and reserve-capacity ratings. Installing the wrong type causes early failure or charging-system damage.",
@@ -417,7 +417,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "EFB (Enhanced Flooded Battery) is the entry-level upgrade for stop-start vehicles. It tolerates the higher cycle count of stop-start operation and costs roughly 30% more than flooded. Most 2015+ economy cars with stop-start need EFB or better; installing flooded shortens battery life to 12–18 months.",
       "AGM (Absorbed Glass Mat) is sealed, vibration-resistant, and the only correct choice for vehicles with regenerative braking, premium audio, or significant key-off electrical load. AGM holds higher voltage (12.85V resting versus 12.6V for flooded) and tolerates deep discharge cycles flooded batteries can't. Cost is roughly double flooded; service life is typically 4–6 years even in Florida.",
       "Group size, cold-cranking amps, reserve capacity, and terminal layout all need to match the vehicle. Wrong group size means the battery doesn't fit the tray. Wrong CCA leaves marginal cold cranking. Wrong reserve capacity means accessories drain it faster. We carry the right specs for most vehicles and install with proper terminal cleaning, hold-down torque, and post-install voltage verification.",
-      "Service across every Lehigh Acres and Fort Myers ZIP. Next-day standard. Call or text (813) 501-7572.",
+      "Service across every Lehigh Acres and Fort Myers ZIP. Next-day standard. Call or text (239) 839-5441.",
     ],
     included: [
       "Battery type matched to vehicle (flooded / EFB / AGM)",
@@ -454,7 +454,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Car Battery Replacement in Lehigh Acres and Fort Myers",
     metaTitle: "Car Battery Replacement in Lehigh Acres and Fort Myers | Mobile Install",
     metaDescription:
-      "Mobile car battery replacement across Lehigh Acres and Fort Myers. Parasitic-draw test included. Call (813) 501-7572.",
+      "Mobile car battery replacement across Lehigh Acres and Fort Myers. Parasitic-draw test included. Call (239) 839-5441.",
     intro:
       "The number-one reason a 'new' battery fails within a year in Florida is a parasitic draw nobody checked for. A trunk light that doesn't shut off, an aftermarket dash camera wired wrong, or a glove-box bulb that stays lit will pull 50–500 milliamps continuously and drain the battery overnight while you sleep.",
     paragraphs: [
@@ -462,7 +462,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Battery state-of-health is more meaningful than voltage. A 12.6V resting battery looks fine on a multimeter but may fail a 50% load test if internal sulfation has reduced capacity. Our load testers measure cold-cranking-amp output under simulated start load — that's the only test that reveals usable battery condition.",
       "Heat is what kills batteries in Lehigh Acres and Fort Myers. The chemical reaction that produces electricity accelerates with temperature, but so does internal grid corrosion and water loss. A battery rated for 60 months in Minnesota will deliver 30–36 months here. AGM construction tolerates heat better than flooded; that's why we recommend AGM for any vehicle that parks outdoors regularly.",
       "Charging-system condition determines whether the new battery has a chance. An alternator producing 13.5V instead of the spec 14.2V will undercharge the battery for its entire life. An alternator with diode ripple will produce charge but cook the battery from electrolyte agitation. We test both before declaring the install complete.",
-      "Next-day service. Call or text (813) 501-7572.",
+      "Next-day service. Call or text (239) 839-5441.",
     ],
     included: [
       "Parasitic-draw measurement with inductive clamp",
@@ -500,7 +500,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Car Battery Replacement in Lehigh Acres, FL",
     metaTitle: "Mobile Car Battery Replacement in Lehigh Acres, FL",
     metaDescription:
-      "Mobile car battery delivery and installation in Lehigh Acres, FL. Parasitic draw test, charging-system verification. Call (813) 501-7572.",
+      "Mobile car battery delivery and installation in Lehigh Acres, FL. Parasitic draw test, charging-system verification. Call (239) 839-5441.",
     intro:
       "Most Lehigh Acres battery failures we diagnose at first call aren't actually batteries — they're cable corrosion. The chalky white-green crust on the terminal looks cosmetic but adds enough resistance to drop starting voltage by a full volt at the starter solenoid. The car cranks slow, the customer thinks 'battery,' and a new battery only postpones the real fix by a few weeks.",
     paragraphs: [
@@ -508,7 +508,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Parasitic-draw testing is part of every Lehigh Acres battery install. We measure with an inductive clamp after the vehicle has been locked and gone through its sleep cycle (typically 30 minutes). Above 50 mA continuous draw means something isn't sleeping properly — most common offenders in this market are aftermarket alarm modules, dash cameras hard-wired incorrectly, and trunk lights with failed pin switches.",
       "Battery selection depends on vehicle. A daily-driver Camry doesn't need AGM. A 2020 F-150 with stop-start absolutely does. A 2017 Ram with trailer-tow package needs higher CCA than the base model. We carry battery references for most makes and don't 'universal-fit' a battery into a vehicle that needs a specific spec.",
       "Lehigh Acres summers cycle a battery between 100°F engine-off heat soak and 200°F+ engine-on heat. That thermal stress is what cuts service life from a rated 60 months down to a real-world 30–36 months. We mention AGM upgrade on every install for vehicles that park outdoors all summer; in our experience the longer life justifies the price difference within the second year.",
-      "Next-day Lehigh Acres mobile battery service. Call or text (813) 501-7572.",
+      "Next-day Lehigh Acres mobile battery service. Call or text (239) 839-5441.",
     ],
     included: [
       "Battery removal and full terminal corrosion cleanup",
@@ -546,7 +546,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Battery Replacement in Fort Myers, FL",
     metaTitle: "Mobile Car Battery Replacement in Fort Myers, FL",
     metaDescription:
-      "Mobile car battery delivery and install in Fort Myers, FL. AGM, EFB, flooded. Smart-charging reset. Call (813) 501-7572.",
+      "Mobile car battery delivery and install in Fort Myers, FL. AGM, EFB, flooded. Smart-charging reset. Call (239) 839-5441.",
     intro:
       "Fort Myers vehicles often get the wrong battery installed. Stop-start trucks routinely show up with flooded batteries (dead in 14 months). Coastal Iona and Beach vehicles get standard-grade batteries when they should have sealed AGM (corroded terminals in 8 months). We carry the spec match and install with the climate in mind.",
     paragraphs: [
@@ -554,7 +554,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Coastal Fort Myers vehicles (Iona, Fort Myers Beach, parts of South Fort Myers, McGregor near the river) need sealed AGM construction for one specific reason: the vented gas from a flooded battery reacts with salt-laden humid air to form acidic crust that destroys the terminals and surrounding metal in months. AGM is sealed, no venting, no terminal corrosion.",
       "Charging-system testing is non-negotiable on every install. An alternator producing low voltage will undercharge the new battery for its life; an alternator with diode ripple will cook it from inside. We measure both before declaring the install complete.",
       "Battery monitor sensors on smart-charging Fort Myers vehicles need to be reset with a scan tool after install. Skip the reset and the alternator commands wrong output for weeks until the system relearns — meanwhile the new battery is being mishandled. Our scan tool covers most makes.",
-      "Next-day Fort Myers mobile battery service across every ZIP. Call or text (813) 501-7572.",
+      "Next-day Fort Myers mobile battery service across every ZIP. Call or text (239) 839-5441.",
     ],
     included: [
       "Battery type matched to vehicle (AGM/EFB/flooded)",
@@ -596,7 +596,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     metaTitle:
       "Mobile Starter Repair in Lehigh Acres and Fort Myers | On-Site Starter Replacement",
     metaDescription:
-      "Single click and no crank? Mobile starter replacement across Lehigh Acres and Fort Myers. Voltage-drop tested. Call (813) 501-7572.",
+      "Single click and no crank? Mobile starter replacement across Lehigh Acres and Fort Myers. Voltage-drop tested. Call (239) 839-5441.",
     intro:
       "Starter symptoms divide into three patterns: single click + no crank (solenoid contact failure), rapid clicking (battery or cable), and slow grinding crank (worn brushes or bushing failure). Each has a different root cause and a different fix; we test before we replace.",
     paragraphs: [
@@ -604,7 +604,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Voltage-drop testing on the starter circuit is where DIY diagnosis usually fails. The cables and connections look fine, voltage at the battery is fine, but voltage at the starter under crank load drops below the 9.6V minimum for solenoid engagement. The problem is often a corroded ground strap or a high-resistance positive cable connection — not the starter at all.",
       "Heat-soak no-start is a common Lehigh Acres / Fort Myers starter complaint. The car starts fine cold; after a 20-minute drive and a 10-minute heat soak (engine off, exhaust radiating onto the starter), it won't restart. Cool the starter with a wet rag and it cranks. That's a heat-failed starter — internal solenoid windings have lost insulation integrity.",
       "Replacement starters need to match the OE spec exactly, including pinion tooth count, gear-reduction ratio, and mounting bolt pattern. 'Universal fit' starters that close-enough at a parts store often have wrong rotation timing and grind on engagement. We carry direct-fit OE-equivalent units.",
-      "Next-day mobile starter service across both cities. Call or text (813) 501-7572.",
+      "Next-day mobile starter service across both cities. Call or text (239) 839-5441.",
     ],
     included: [
       "Battery and ground-cable voltage-drop test",
@@ -646,7 +646,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     metaTitle:
       "Mobile Car Diagnostics in Lehigh Acres and Fort Myers | OBD-II Scan & Drivability Testing",
     metaDescription:
-      "Mobile vehicle diagnostics across Lehigh Acres and Fort Myers — bidirectional scan tools, live data, mode-6 testing. Call (813) 501-7572.",
+      "Mobile vehicle diagnostics across Lehigh Acres and Fort Myers — bidirectional scan tools, live data, mode-6 testing. Call (239) 839-5441.",
     canonical: "https://mikesmautorepair.com/vehicle-diagnostics",
     intro:
       "A check-engine code is a starting point, not a diagnosis. P0420 means 'catalyst efficiency below threshold' — that's the symptom. The cause might be a failed catalytic converter, a lazy upstream O2 sensor, an exhaust leak before the cat, an ignition misfire fouling the cat, or a fueling issue burning rich. Five very different repairs, all from one code.",
@@ -655,7 +655,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Live-data freeze-frame data from the moment the code set is the next layer. RPM, load, coolant temp, short-term and long-term fuel trims, speed, throttle position — all captured at code-set. That snapshot tells you whether the fault occurred at idle, cruise, full throttle, cold, or hot. We don't recommend a repair without reviewing freeze frame.",
       "Bidirectional control is what separates a $200 scan tool from real diagnostic equipment. We can command individual injectors off to identify a misfiring cylinder, command the EVAP solenoid to test for leaks, command the ABS module to cycle individual wheel modulators, and command transmission solenoids to verify mechanical function. None of that is possible with a code reader.",
       "Mode-6 emission monitor data tells us readiness status for state inspection in advance — useful before tag renewal. We also pull pending codes (faults that haven't matured to MIL-on yet) which often catch problems early enough to avoid a tow.",
-      "Diagnostic appointments across Lehigh Acres and Fort Myers run $80–$150 and are credited toward any repair. Call or text (813) 501-7572.",
+      "Diagnostic appointments across Lehigh Acres and Fort Myers run $80–$150 and are credited toward any repair. Call or text (239) 839-5441.",
     ],
     included: [
       "All-module scan (engine, ABS, SRS, BCM, transmission, HVAC)",
@@ -692,7 +692,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Vehicle Diagnostics in Lehigh Acres and Fort Myers",
     metaTitle: "Vehicle Diagnostics in Lehigh Acres and Fort Myers | Mobile OBD-II & Live Data",
     metaDescription:
-      "Mobile vehicle diagnostics across Lehigh Acres and Fort Myers — bidirectional scan tools, mode-6 data, scope work. Call (813) 501-7572.",
+      "Mobile vehicle diagnostics across Lehigh Acres and Fort Myers — bidirectional scan tools, mode-6 data, scope work. Call (239) 839-5441.",
     intro:
       "Three of every four 'diagnose my check engine light' calls we take across Lehigh Acres and Fort Myers ultimately involve the diagnosis being different from what a parts-store free scan suggested. A real diagnostic doesn't read codes — it interprets them, in context, with live data and bidirectional testing.",
     paragraphs: [
@@ -700,7 +700,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Misfire counters by cylinder are stored in the ECU and accessible through the scan tool — even if no misfire code has set. A single cylinder showing 30 misfires per 1000 cycles is well below the threshold for a P030X code, but it points at a specific coil, plug, or injector to investigate before the misfire matures.",
       "Network communication faults — U-codes — are increasingly common on 10+ year old vehicles in Lehigh Acres and Fort Myers. A failed module, broken CAN-bus wire, or corrupted firmware can disable multiple systems and produce confusing symptoms (no-start, no dash, won't shift). We pull all-module scans on every diagnostic so U-codes don't get missed.",
       "Scope work is reserved for the harder cases — verifying ignition coil primary waveform, checking fuel injector pulse-width and current ramp, capturing crankshaft position sensor signal at no-start. Most diagnostics don't need a scope, but the few that do can't be solved without one.",
-      "Service across all of Lehigh Acres and Fort Myers. Call or text (813) 501-7572.",
+      "Service across all of Lehigh Acres and Fort Myers. Call or text (239) 839-5441.",
     ],
     included: [
       "Fuel-trim analysis at idle and cruise",
@@ -738,7 +738,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Vehicle Diagnostics in Lehigh Acres, FL",
     metaTitle: "Check Engine Light Diagnostics in Lehigh Acres, FL | Mobile",
     metaDescription:
-      "Mobile vehicle diagnostics in Lehigh Acres, FL — Mode-6 data, bidirectional scan, live data graphing. Call (813) 501-7572.",
+      "Mobile vehicle diagnostics in Lehigh Acres, FL — Mode-6 data, bidirectional scan, live data graphing. Call (239) 839-5441.",
     intro:
       "Most Lehigh Acres check-engine calls fall into a small handful of code families: P0420 (catalyst efficiency), P0171/P0174 (system lean), P0300-series (misfire), P0440-series (EVAP leak), and P0700-series (transmission). Each family has typical real-world causes specific to the vehicle, and pattern recognition speeds the diagnosis.",
     paragraphs: [
@@ -746,7 +746,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "P0171/P0174 lean codes in Lehigh Acres vehicles are usually intake-side: a torn PCV hose, a cracked intake boot after the MAF, or a leaking EVAP purge solenoid letting unmeasured air into the manifold. We smoke-test the intake on every lean-code diagnosis to find the leak directly rather than guessing.",
       "P0300 random-misfire codes in older Lehigh Acres vehicles (10+ years) are most often coil packs or spark plugs at end of life — Florida humidity is hard on coil insulation and platinum plugs degrade by 60,000-80,000 miles. Cylinder-specific misfire codes (P0301, P0302, etc) point at the individual coil, plug, or injector for that cylinder.",
       "P0440-series EVAP codes are easy to misdiagnose because the leak is rarely visible. We pressurize the EVAP system with smoke and watch for emissions at the gas cap, the canister vent valve, the purge solenoid, and the fuel filler neck. Most EVAP leaks turn out to be a $20 gas cap or a $40 vent valve — but only if we identify which.",
-      "Diagnostic appointments in Lehigh Acres run $80–$150 and credit toward any repair. Call or text (813) 501-7572.",
+      "Diagnostic appointments in Lehigh Acres run $80–$150 and credit toward any repair. Call or text (239) 839-5441.",
     ],
     included: [
       "Code family pattern matching by vehicle and miles",
@@ -783,7 +783,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Vehicle Diagnostics in Lehigh Acres and Fort Myers",
     metaTitle: "Mobile Vehicle Diagnostics in Lehigh Acres and Fort Myers | Real OBD-II Testing",
     metaDescription:
-      "Mobile diagnostics across Lehigh Acres and Fort Myers. Mode-6, freeze-frame, smoke-test. Call (813) 501-7572.",
+      "Mobile diagnostics across Lehigh Acres and Fort Myers. Mode-6, freeze-frame, smoke-test. Call (239) 839-5441.",
     canonical: "https://mikesmautorepair.com/diagnostics",
     intro:
       "Diagnostic accuracy comes from layering tests, not from a single tool. Code → freeze frame → live data → bidirectional command → physical inspection. Each layer narrows the cause; skipping a layer is how shops misdiagnose.",
@@ -793,7 +793,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Layer three: live data review with the vehicle running. Watching multiple parameters in real time catches relationships — for example, a MAF reading that doesn't match throttle position, or an O2 voltage that's stuck mid-band. Graphing is more useful than numbers alone for spotting trends.",
       "Layer four: bidirectional commands. Tell the EVAP purge to open and watch for vacuum. Disable an injector and watch RPM drop. Cycle an ABS modulator and feel the pedal pulse. These tests confirm whether a suspected component is mechanically functional.",
       "Layer five: physical inspection guided by data. Smoke-test the intake. Pressure-test the cooling system. Scope the ignition. Resistance-test a sensor. The data tells us where to look; the inspection tells us what's actually broken.",
-      "Available across every Lehigh Acres and Fort Myers ZIP. Call or text (813) 501-7572.",
+      "Available across every Lehigh Acres and Fort Myers ZIP. Call or text (239) 839-5441.",
     ],
     included: [
       "Current, pending, history, and permanent code retrieval",
@@ -831,7 +831,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Engine Diagnostics in Fort Myers, FL",
     metaTitle: "Check Engine Light Diagnostics in Fort Myers, FL | Mobile",
     metaDescription:
-      "Mobile engine diagnostics in Fort Myers, FL. Misfire isolation, fuel-trim analysis, EVAP smoke testing. Call (813) 501-7572.",
+      "Mobile engine diagnostics in Fort Myers, FL. Misfire isolation, fuel-trim analysis, EVAP smoke testing. Call (239) 839-5441.",
     intro:
       "A flashing check-engine light in Fort Myers means active misfire. Drive on it and the unburned fuel washes the catalyst — a $30 ignition coil becomes a $1,800 catalyst job in under 100 miles. We diagnose flashing-MIL situations next-day and prioritize them.",
     paragraphs: [
@@ -839,7 +839,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Misfire root causes in Fort Myers vehicles, in approximate order of frequency: failing ignition coil (most common, especially on coil-on-plug systems past 80,000 miles), worn spark plug (overdue service interval), dirty or leaking injector, vacuum leak on a single intake runner, failing oxygen sensor causing wrong fueling, low compression on the affected cylinder. We test in that order.",
       "Fuel-trim analysis catches a lot of Fort Myers no-MIL drivability complaints. Long-term trims at idle versus at cruise tell us whether the issue is unmetered air entering after the MAF (idle-only trim deviation) or a fueling issue across the operating range (uniform trim deviation). The diagnosis path forks based on that data.",
       "EVAP small-leak codes (P0442, P0455, P0456) account for a meaningful share of Fort Myers MIL calls. The fix is usually inexpensive — gas cap, vent valve, purge solenoid — but only if we find the actual leak with smoke testing instead of replacing parts speculatively.",
-      "Diagnostic appointments in Fort Myers credit toward repair. Call or text (813) 501-7572.",
+      "Diagnostic appointments in Fort Myers credit toward repair. Call or text (239) 839-5441.",
     ],
     included: [
       "Per-cylinder misfire isolation and swap-testing",
@@ -877,7 +877,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     metaTitle:
       "Mobile Engine Diagnostics in Lehigh Acres and Fort Myers | Check Engine Light & Drivability",
     metaDescription:
-      "Mobile engine diagnostics across Lehigh Acres and Fort Myers — misfire isolation, compression testing, scope work. Call (813) 501-7572.",
+      "Mobile engine diagnostics across Lehigh Acres and Fort Myers — misfire isolation, compression testing, scope work. Call (239) 839-5441.",
     intro:
       "Engine diagnostics is mostly process-of-elimination guided by data. Codes set under specific conditions; live data narrows the cause; targeted testing confirms the failed component. Done in that order, the diagnosis is usually right the first time.",
     paragraphs: [
@@ -885,7 +885,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Cylinder leak-down testing is the next layer when compression is low. With the cylinder at TDC compression stroke and pressurized through the spark-plug hole, we listen for escape: at the intake (intake valve), at the exhaust (exhaust valve), at the dipstick (rings), at the radiator (head gasket). The location of escape identifies the exact failure.",
       "Scope work on ignition primary current ramps catches coil failures that don't quite trigger a misfire code. The current ramp shape tells us whether the coil's primary winding has degraded — a flat-topped ramp means weak coil, a normal saw-tooth means healthy. Same approach for injector pulse-width and current.",
       "EGR-related drivability issues in Florida vehicles are common because the system rarely sees long highway cleaning cycles in stop-and-go traffic. Carbon builds in the EGR passages, the valve sticks open or closed, and idle quality suffers. We can decarbon the EGR system on most vehicles as part of repair.",
-      "Service across every Lehigh Acres and Fort Myers ZIP. Call or text (813) 501-7572.",
+      "Service across every Lehigh Acres and Fort Myers ZIP. Call or text (239) 839-5441.",
     ],
     included: [
       "Compression and cylinder leak-down testing",
@@ -926,7 +926,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     metaTitle:
       "Mobile No-Start Diagnostics in Lehigh Acres and Fort Myers | Won't Crank or Won't Fire",
     metaDescription:
-      "Won't crank or won't fire? Mobile no-start diagnostics across Lehigh Acres and Fort Myers — battery, starter, fuel, ignition, security. Call (813) 501-7572.",
+      "Won't crank or won't fire? Mobile no-start diagnostics across Lehigh Acres and Fort Myers — battery, starter, fuel, ignition, security. Call (239) 839-5441.",
     canonical: "https://mikesmautorepair.com/no-start-diagnostics",
     intro:
       "No-start splits into two distinct families: 'won't crank' (no engine rotation when the key is in start) and 'cranks but won't fire' (engine rotates but doesn't catch). Each has a completely different diagnostic path. The first 30 seconds of testing tells us which family we're in.",
@@ -935,7 +935,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Cranks-but-won't-fire diagnosis follows the three-things-an-engine-needs framework: spark, fuel, compression. We verify each. Spark: pull a coil and check for spark to ground during crank. Fuel: check fuel-pressure with a gauge during crank — should read at or near spec. Compression: usually presumed if the engine cranks at normal speed and recently ran fine, otherwise verified with a compression gauge.",
       "Security/immobilizer is the one Lehigh Acres / Fort Myers no-start that often gets missed. The engine cranks normally, has spark, has fuel, but won't fire because the immobilizer hasn't authorized the start. Symptom is identical to a fueling or ignition problem unless you're looking for the security light flashing on the dash — which most diagnostic shortcuts skip.",
       "Crank-position sensor failures account for a significant share of cranks-but-won't-fire calls in this region. The sensor often fails heat-related — works cold, dies after the engine warms up, comes back after the sensor cools. We've seen vehicles towed three times before someone identified a heat-failed crank sensor.",
-      "Next-day no-start service across all of Lehigh Acres and Fort Myers — these are priority calls. Call or text (813) 501-7572.",
+      "Next-day no-start service across all of Lehigh Acres and Fort Myers — these are priority calls. Call or text (239) 839-5441.",
     ],
     included: [
       "Battery, starter circuit, and start-signal verification",
@@ -972,7 +972,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "No-Start Diagnostics in Lehigh Acres and Fort Myers",
     metaTitle: "No-Start Diagnostics in Lehigh Acres and Fort Myers | Mobile Won't-Start Service",
     metaDescription:
-      "Mobile no-start diagnostics across Lehigh Acres and Fort Myers — won't crank, won't fire, intermittent. Call (813) 501-7572.",
+      "Mobile no-start diagnostics across Lehigh Acres and Fort Myers — won't crank, won't fire, intermittent. Call (239) 839-5441.",
     intro:
       "Three diagnostic facts solve most no-start cases in under an hour: cranking voltage at the starter, fuel pressure during crank, and spark presence during crank. With those three numbers, we can isolate which system has failed — and most of them are repairable on site.",
     paragraphs: [
@@ -980,7 +980,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Fuel pressure during crank should read at or near manufacturer spec — typically 40-60 psi for port-injected gasoline engines, 800-2200 psi for direct injection. Zero pressure during crank: dead fuel pump, blown fuel-pump fuse, or failed fuel-pump relay. Pressure that rapidly bleeds off after key-off: failed fuel-pressure regulator or leaking injector.",
       "Spark verification: pull one coil-on-plug or one plug wire, ground the plug to a clean engine surface, crank the engine. Visible blue spark means ignition system is functional. No spark or weak yellow spark points at coil, ignition control module, or — for cranks-but-no-spark — most often the crankshaft position sensor.",
       "If all three (voltage, fuel, spark) are present and the engine still won't fire, the path narrows quickly to: timing-chain skipped (cam-vs-crank correlation off), security/immobilizer block, or — rarest — internal mechanical failure like jumped timing belt or hydrolocked cylinder.",
-      "Priority next-day service. Call or text (813) 501-7572.",
+      "Priority next-day service. Call or text (239) 839-5441.",
     ],
     included: [
       "Cranking-voltage measurement at the starter",
@@ -1016,9 +1016,9 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     categoryId: "electrical",
     h1: "Mobile Battery, Alternator & Starter Service in Lehigh Acres and Fort Myers",
     metaTitle:
-      "Mobile Battery, Alternator & Starter Repair | Lehigh Acres and Fort Myers | (813) 501-7572",
+      "Mobile Battery, Alternator & Starter Repair | Lehigh Acres and Fort Myers | (239) 839-5441",
     metaDescription:
-      "On-site battery, alternator, and starter testing and replacement across Lehigh Acres and Fort Myers. Call (813) 501-7572.",
+      "On-site battery, alternator, and starter testing and replacement across Lehigh Acres and Fort Myers. Call (239) 839-5441.",
     canonical: "https://mikesmautorepair.com/battery-alternator-starter",
     intro:
       "The starting-and-charging triangle: battery, alternator, starter. A failure in any one looks like a failure in the others, which is why misdiagnosis is so common. Test all three before condemning any one.",
@@ -1027,7 +1027,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Alternator condition is measured by output voltage at idle (should be 13.8V minimum), output under full electrical load (lights, AC, defroster on — should hold 13.5V minimum), and AC ripple (should be under 50 mV). A pass on voltage but a fail on ripple means the diode rectifier is failing and will kill the next battery.",
       "Starter condition is measured by current draw during crank — typically 150-250 amps for a healthy small-engine starter, 300-450 for a large V8. High draw means worn brushes or armature; low draw with no rotation means ignition-side or circuit problem upstream.",
       "Cabling and grounds are the system's hidden weak point. A corroded battery cable, a failing engine-to-chassis ground strap, or a high-resistance starter solenoid lead can mimic any of the three component failures. Voltage-drop testing isolates these in minutes.",
-      "We test all three components plus cabling on every starting-and-charging call across Lehigh Acres and Fort Myers. Next-day service standard. Call or text (813) 501-7572.",
+      "We test all three components plus cabling on every starting-and-charging call across Lehigh Acres and Fort Myers. Next-day service standard. Call or text (239) 839-5441.",
     ],
     included: [
       "Battery CCA load test",
@@ -1069,7 +1069,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     metaTitle:
       "Mobile Oil Change in Lehigh Acres and Fort Myers | At Your Home or Office",
     metaDescription:
-      "Conventional, blend, and full synthetic mobile oil changes across Lehigh Acres and Fort Myers. Multi-point inspection included. Call (813) 501-7572.",
+      "Conventional, blend, and full synthetic mobile oil changes across Lehigh Acres and Fort Myers. Multi-point inspection included. Call (239) 839-5441.",
     intro:
       "An oil change is a 25-minute service that, done wrong, costs you a $5,000 engine. Wrong viscosity, wrong specification, missed fill level, double-stacked filter gaskets — those are the actual mistakes that destroy engines. We do the boring fundamentals correctly every time.",
     paragraphs: [
@@ -1077,7 +1077,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Filter quality determines how well the oil stays clean between services. A bypass-valve filter at the wrong opening pressure dumps unfiltered oil into the engine the moment the filter restricts. We use OEM or premium aftermarket filters with the correct bypass setting and the correct anti-drainback valve to prevent dry-start wear.",
       "Drain-plug and crush-washer integrity matters. A reused crush washer leaks slowly; a stripped drain plug leaks fast. We replace the crush washer on every oil change and torque the drain plug to manufacturer spec — most are 18-25 ft-lbs, not 'as tight as you can get it.'",
       "Full multi-point inspection is included on every oil change in Lehigh Acres and Fort Myers — brake pad measurement, tire tread depth, belt and hose condition, coolant level and condition, battery state-of-health, and a check of all under-hood fluids. The point isn't to upsell you; it's to give you advance warning before something becomes a roadside breakdown.",
-      "Service available across every Lehigh Acres and Fort Myers ZIP. Most appointments take 30 minutes. Call or text (813) 501-7572.",
+      "Service available across every Lehigh Acres and Fort Myers ZIP. Most appointments take 30 minutes. Call or text (239) 839-5441.",
     ],
     included: [
       "OEM-approved oil for the specific vehicle (verified, not assumed)",
@@ -1114,7 +1114,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Oil Change in Lehigh Acres and Fort Myers",
     metaTitle: "Mobile Oil Change in Lehigh Acres and Fort Myers | At Your Home or Office",
     metaDescription:
-      "Mobile oil change at your driveway across Lehigh Acres and Fort Myers. OEM-spec oils and filters. Call (813) 501-7572.",
+      "Mobile oil change at your driveway across Lehigh Acres and Fort Myers. OEM-spec oils and filters. Call (239) 839-5441.",
     canonical: "https://mikesmautorepair.com/oil-change",
     intro:
       "Florida heat is hard on engine oil. The same 5W-30 that lasts 7,500 miles in Vermont breaks down 1,000-2,000 miles sooner here because the oil sees more time at high operating temperature. Following the severe-service interval — not the normal interval — is the right call in this climate.",
@@ -1123,7 +1123,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Modern oils are formulated with an additive package that depletes over time. The base oil might still look clean at 8,000 miles, but the detergent, anti-wear, and friction-modifier additives are spent. The result: piston-deposit accumulation, increased ring wear, and (on direct-injected engines) intake-valve carbon buildup. Following the interval matters even when the oil looks fine.",
       "Synthetic versus conventional is mostly a question of how long the additive package lasts under heat. Synthetic base stocks resist thermal breakdown; conventional doesn't. For Florida-driven vehicles, full synthetic is usually the right call even when the manufacturer permits conventional.",
       "Oil-filter selection matters more than the brand on the box. Filter media (synthetic versus cellulose), bypass-valve opening pressure, and anti-drainback valve quality all affect engine wear. We use OEM or top-tier aftermarket — not bargain filters that compromise on media or valve quality.",
-      "Service across every Lehigh Acres and Fort Myers ZIP. Call or text (813) 501-7572.",
+      "Service across every Lehigh Acres and Fort Myers ZIP. Call or text (239) 839-5441.",
     ],
     included: [
       "Full synthetic, blend, or conventional per vehicle spec",
@@ -1161,7 +1161,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Oil Change in Lehigh Acres, FL",
     metaTitle: "Mobile Oil Change in Lehigh Acres, FL | At Your Driveway",
     metaDescription:
-      "Mobile oil change in Lehigh Acres, FL — full synthetic, blend, or conventional. Multi-point inspection. Call (813) 501-7572.",
+      "Mobile oil change in Lehigh Acres, FL — full synthetic, blend, or conventional. Multi-point inspection. Call (239) 839-5441.",
     intro:
       "Most Lehigh Acres oil-change customers we pick up after a chain shop have one of three problems waiting: wrong viscosity for the vehicle, wrong specification (no OEM approval), or overfilled by 0.5-1 quart. Those mistakes are how a quick-lube saves five minutes and costs you a turbo.",
     paragraphs: [
@@ -1169,7 +1169,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Wrong-viscosity oil is the second-most-common mistake. A modern engine specifying 0W-20 with a 5W-30 in the sump runs higher oil pressure, slower oil flow at startup, and (on engines with variable-valve-timing using oil pressure as actuation) erratic VVT behavior. Symptoms can be subtle: hesitation under throttle, MIL with a P0011 or P0014 code.",
       "Wrong-specification oil is the sneakiest. The viscosity is right and the brand is reputable, but the oil doesn't carry the manufacturer's specific approval (dexos1, 502 00, 229.5, etc.). Direct-injected gasoline engines using non-approved oil can experience LSPI (low-speed pre-ignition) — a destructive event that breaks pistons. Approved oils are formulated to prevent it.",
       "Every Lehigh Acres oil change we perform verifies the OEM-approved oil and filter spec for the specific vehicle, measures capacity to the tenth, includes new crush washer, and torques the drain plug to manufacturer ft-lbs. Those four steps eliminate the most common chain-shop failure modes.",
-      "Service across all six Lehigh Acres ZIPs. Next-day available. Call or text (813) 501-7572.",
+      "Service across all six Lehigh Acres ZIPs. Next-day available. Call or text (239) 839-5441.",
     ],
     included: [
       "Verified OEM-approved oil and filter for the specific vehicle",
@@ -1207,7 +1207,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Oil Change in Fort Myers, FL",
     metaTitle: "Mobile Oil Change in Fort Myers, FL | At Your Driveway",
     metaDescription:
-      "Mobile oil change in Fort Myers, FL. OEM-approved synthetic oils, dealer-grade filters, multi-point. Call (813) 501-7572.",
+      "Mobile oil change in Fort Myers, FL. OEM-approved synthetic oils, dealer-grade filters, multi-point. Call (239) 839-5441.",
     intro:
       "Fort Myers stop-and-go on Colonial, US-41, and Daniels Parkway is among the harshest service Florida engines see — frequent thermal cycling, long idle times, short trips between cooled-off intervals. The severe-service interval, not the normal interval, is the right reference here.",
     paragraphs: [
@@ -1215,7 +1215,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Idle time is harder on oil than miles. An engine idling in Fort Myers traffic at 80 RPM for 10 minutes accumulates the wear-equivalent of about 7 highway miles. Oil-life monitors on most modern vehicles factor this; if your maintenance-minder hits well before your mileage interval, that's why.",
       "Synthetic oils carry pour-point depressants and viscosity-index improvers that retain stability across the temperature range Florida engines see. Conventional oils lose viscosity faster at sustained high temperature and shear in turbocharger bearings sooner. Synthetic is the right choice for any Fort Myers vehicle with a turbo, direct injection, or stop-start.",
       "Filter quality is where chain shops cut margin. A budget filter with weak bypass-valve calibration or compromised filter media lets unfiltered oil through under cold-start or high-RPM conditions. We use OEM-grade filters that match the vehicle's design specifications.",
-      "Next-day mobile oil change across every Fort Myers ZIP. Call or text (813) 501-7572.",
+      "Next-day mobile oil change across every Fort Myers ZIP. Call or text (239) 839-5441.",
     ],
     included: [
       "Synthetic, synthetic blend, conventional, or diesel-rated oil",
@@ -1257,7 +1257,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     metaTitle:
       "Mobile Suspension & Steering Repair in Lehigh Acres and Fort Myers | On-Site Service",
     metaDescription:
-      "Shocks, struts, control arms, ball joints, tie rods, wheel bearings — mobile suspension repair across Lehigh Acres and Fort Myers. Call (813) 501-7572.",
+      "Shocks, struts, control arms, ball joints, tie rods, wheel bearings — mobile suspension repair across Lehigh Acres and Fort Myers. Call (239) 839-5441.",
     intro:
       "Suspension complaints break into three families: ride quality (clunks, harshness, body roll), steering feel (vague, wandering, pulling), and tire wear (cupping, edge wear, feathering). The same repair list — control arms, ball joints, tie rods, struts, sway bar links, wheel bearings — fixes all three, but the diagnostic path differs.",
     paragraphs: [
@@ -1265,7 +1265,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Steering complaints — vague feel, wandering, pulling — usually trace to tie rods (inner or outer), worn rack bushings, low or contaminated power-steering fluid, or alignment that's drifted from worn components. We check tie-rod free play with the tires off the ground and the steering centered; any vertical or lateral movement at the rod end is replacement.",
       "Tire wear patterns tell a clear story. Inner-edge wear: negative camber excess, often from worn upper control arm or strut mount. Outer-edge wear: positive camber excess, often from sagged spring or strut. Cupping: usually shocks/struts past their useful life. Feathering: toe out of spec from worn tie rods.",
       "Wheel bearings announce themselves with a steady hum that changes pitch with vehicle speed and changes loudness with steering input. Loaded turn (vehicle leaning on the bearing) typically makes a bad bearing louder; unloaded turn makes it quieter. Confirms which side has failed without disassembly.",
-      "Most suspension and steering repairs are mobile-friendly across Lehigh Acres and Fort Myers. Some require alignment afterward — we'll quote that separately or refer to a local alignment partner. Call or text (813) 501-7572.",
+      "Most suspension and steering repairs are mobile-friendly across Lehigh Acres and Fort Myers. Some require alignment afterward — we'll quote that separately or refer to a local alignment partner. Call or text (239) 839-5441.",
     ],
     included: [
       "Strut/shock function test (bounce, leak inspection)",
@@ -1307,7 +1307,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile AC Repair in Fort Myers, FL",
     metaTitle: "Car AC Repair Fort Myers, FL | Mobile Leak Fix & Recharge",
     metaDescription:
-      "Car AC blowing warm in Fort Myers? Our mobile mechanic comes to you: we find the leak, fix it, then vacuum and recharge to factory spec. Call or text (813) 501-7572.",
+      "Car AC blowing warm in Fort Myers? Our mobile mechanic comes to you: we find the leak, fix it, then vacuum and recharge to factory spec. Call or text (239) 839-5441.",
     intro:
       "An AC system that 'needs a recharge' every year doesn't need a recharge — it has a leak. Topping it off with refrigerant from the parts store fixes nothing and often introduces moisture and incorrect refrigerant volume. We find the leak first, fix it, then evacuate and charge to spec.",
     paragraphs: [
@@ -1315,7 +1315,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Leak detection is done with electronic leak detectors and UV-dye injection. Most leaks in Fort Myers vehicles trace to one of: Schrader-valve cores in the service ports (under $20 to fix, common on aged systems), condenser punctures from highway debris, evaporator core leaks (more involved repair, usually requires dash work), and O-ring failures at line connections (preventive replacement during any disassembly).",
       "Evacuation is non-negotiable before charging. The system must be pulled to vacuum (typically 29 inches Hg) and held for at least 30 minutes — moisture in the system reacts with refrigerant to form acids that destroy the compressor and clog expansion devices. A 'top off' from a parts-store can does not vacuum the system.",
       "Charging by weight to OE specification — typically printed on the underhood AC label — is the only correct method. Charging 'until it gets cold' overcharges the system, raises high-side pressures past safe limits, and either trips the high-pressure cutout or damages the compressor.",
-      "Mobile AC service across every Fort Myers ZIP. Compressor and condenser jobs are doable on site for most vehicles. Call or text (813) 501-7572.",
+      "Mobile AC service across every Fort Myers ZIP. Compressor and condenser jobs are doable on site for most vehicles. Call or text (239) 839-5441.",
     ],
     included: [
       "Refrigerant identification (R-134a / R-1234yf)",
@@ -1353,7 +1353,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile AC Repair in Lehigh Acres, FL",
     metaTitle: "Mobile Car AC Repair in Lehigh Acres, FL | Recharge & Compressor",
     metaDescription:
-      "Mobile auto AC repair in Lehigh Acres, FL. Proper evacuation, charge by weight, compressor service. Call (813) 501-7572.",
+      "Mobile auto AC repair in Lehigh Acres, FL. Proper evacuation, charge by weight, compressor service. Call (239) 839-5441.",
     intro:
       "Most Lehigh Acres AC failures we diagnose break down to one of three things: a leak that's gone unaddressed, a clogged condenser from road debris and bug grit, or a compressor clutch that won't engage because of low refrigerant cutoff or electrical fault. The diagnosis takes 20 minutes; the repair takes longer.",
     paragraphs: [
@@ -1361,7 +1361,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Condenser airflow restriction is the second-most-common Lehigh Acres complaint. The condenser sits in front of the radiator and accumulates road debris, bug grit, and cottonwood fluff over years. Restricted airflow means the high side can't shed heat, pressures climb, and the high-pressure cutoff trips. A condenser cleaning often restores function without any refrigerant work at all.",
       "Refrigerant leaks in Lehigh Acres vehicles most often originate at: AC service-port Schrader valves (cheap to replace), the condenser core itself (after rock damage on Lee Boulevard or SR-82), or evaporator core (older vehicles, requires dash R&R for replacement). UV dye injection identifies the leak location within 1-2 weeks of operation.",
       "Charging by weight to OE spec is the only correct method. Most modern AC systems hold 1.5-2.5 lbs of refrigerant total — over-charging by even 4-6 ounces raises high-side pressure into the danger zone and either trips the cutoff or damages the compressor. We use a recover/recycle/recharge machine that measures to the gram.",
-      "Next-day mobile AC service across all Lehigh Acres ZIPs. Call or text (813) 501-7572.",
+      "Next-day mobile AC service across all Lehigh Acres ZIPs. Call or text (239) 839-5441.",
     ],
     included: [
       "Compressor clutch electrical and mechanical test",
@@ -1403,7 +1403,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Mechanic Near You in Lehigh Acres, FL",
     metaTitle: "Mobile Mechanic Near You in Lehigh Acres, FL | On-Site Auto Repair",
     metaDescription:
-      "Trusted mobile mechanic near you in Lehigh Acres. We handle on-site diagnostics, brake repair, starters & alternators right in your driveway. Call (813) 501-7572.",
+      "Trusted mobile mechanic near you in Lehigh Acres. We handle on-site diagnostics, brake repair, starters & alternators right in your driveway. Call (239) 839-5441.",
     intro:
       "Searching for a mobile mechanic near you in Lehigh Acres? We bring on-site auto repair to your driveway, workplace or parking lot, so you skip the tow truck and the shop waiting room. Every visit starts with a real diagnosis, then you get a written quote before any repair begins.",
     paragraphs: [
@@ -1412,7 +1412,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Diagnostic tools matter. Our scan-tool coverage includes most domestic, Asian and European makes with bidirectional capability, meaning we can command components on, not just read codes. We also use smoke testing for vacuum and EVAP leaks, an oscilloscope for ignition and injector waveforms, leak-down testing and standard pressure and electrical testing.",
       "Repairs we routinely complete on site in Lehigh Acres: brake pads, rotors and calipers, <a href=\"/alternator-repair-lehigh-acres-fl\">alternator replacement</a>, <a href=\"/mobile-starter-repair\">starter replacement</a>, battery replacement, water pumps (most vehicles), serpentine belts and tensioners, ignition coils and spark plugs, oxygen and engine sensors, AC recharges and most leak repairs, control arms, ball joints, tie rods and wheel bearings, and EVAP repairs. Oil changes are available to <a href=\"/mmar-care\">MMAR Care</a> members.",
       "Jobs that usually aren't mobile-friendly: head gaskets, clutch and transmission internals, body and frame work, alignments and some in-tank fuel pumps that need a lift. We tell you up front when a job is or isn't a fit for driveway repair.",
-      "Next-day mobile service across all Lehigh Acres ZIPs (33936, 33971, 33972, 33973, 33974, 33976). Call or text (813) 501-7572 to book a mobile mechanic near you.",
+      "Next-day mobile service across all Lehigh Acres ZIPs (33936, 33971, 33972, 33973, 33974, 33976). Call or text (239) 839-5441 to book a mobile mechanic near you.",
     ],
     included: [
       "On-site auto repair at your home, work or parking lot",
@@ -1426,7 +1426,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     faqs: [
       {
         q: "Is there a mobile mechanic near me in Lehigh Acres?",
-        a: "Yes. We serve every Lehigh Acres ZIP code with next-day on-site appointments at your home, workplace or parking lot. Call or text (813) 501-7572.",
+        a: "Yes. We serve every Lehigh Acres ZIP code with next-day on-site appointments at your home, workplace or parking lot. Call or text (239) 839-5441.",
       },
       {
         q: "What can't you do mobile in Lehigh Acres?",
@@ -1454,7 +1454,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     h1: "Mobile Mechanic Near You in Fort Myers, FL",
     metaTitle: "Mobile Mechanic Near You in Fort Myers, FL | On-Site Auto Repair",
     metaDescription:
-      "Looking for a mobile mechanic near you in Fort Myers? On-site auto repair right at your driveway or workplace: diagnostics, brakes, starters & AC. Call (813) 501-7572.",
+      "Looking for a mobile mechanic near you in Fort Myers? On-site auto repair right at your driveway or workplace: diagnostics, brakes, starters & AC. Call (239) 839-5441.",
     intro:
       "Looking for a mobile mechanic near you in Fort Myers? We bring on-site auto repair to your driveway, office parking lot or condo lot, so you skip the tow and the shop waiting room. Every visit starts with a real diagnosis and a written quote before any repair begins.",
     paragraphs: [
@@ -1463,7 +1463,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
       "Not sure whether it's your battery, starter or alternator? Our guides to <a href=\"/blog/dead-battery-vs-bad-starter\">dead battery vs bad starter</a> and the <a href=\"/blog/signs-of-a-bad-alternator\">signs of a bad alternator</a> cover the usual symptoms, and an on-site test confirms the cause before you buy a part.",
       "Coastal Fort Myers neighborhoods (Iona, McGregor and parts of South Fort Myers) see faster corrosion on brake hardware and electrical connections from salt air. We check for it on every job and protect exposed connections during the repair.",
       "Fort Myers fleet support is a meaningful part of our work: small businesses (HVAC, plumbing, landscaping, locksmiths, mobile detailing, delivery) running 2-12 vehicles. Scheduled on-site maintenance keeps trucks earning instead of sitting at a shop. Oil changes are available to <a href=\"/mmar-care\">MMAR Care</a> members.",
-      "Next-day mobile mechanic service across every Fort Myers ZIP. Call or text (813) 501-7572 to book a mobile mechanic near you.",
+      "Next-day mobile mechanic service across every Fort Myers ZIP. Call or text (239) 839-5441 to book a mobile mechanic near you.",
     ],
     included: [
       "On-site auto repair at home, office or parking lot",
@@ -1477,7 +1477,7 @@ const _allLocalLandingPages: LocalLandingPage[] = [
     faqs: [
       {
         q: "Is there a mobile mechanic near me in Fort Myers?",
-        a: "Yes. We cover every Fort Myers ZIP code with next-day on-site appointments at your home, office or parking lot. Call or text (813) 501-7572.",
+        a: "Yes. We cover every Fort Myers ZIP code with next-day on-site appointments at your home, office or parking lot. Call or text (239) 839-5441.",
       },
       {
         q: "Can you work in my office parking lot?",
@@ -1533,7 +1533,7 @@ const localFaqs = (cityName: string, service: string): FAQ[] => [
   },
   {
     q: `Can you come out the same day in ${cityName}?`,
-    a: `We don't book same-day repairs. Appointments start the next day, Monday to Saturday, 8 AM to 8 PM. Call or text (813) 501-7572 and we'll offer you the earliest open time.`,
+    a: `We don't book same-day repairs. Appointments start the next day, Monday to Saturday, 8 AM to 8 PM. Call or text (239) 839-5441 and we'll offer you the earliest open time.`,
   },
 ];
 

@@ -1,0 +1,2 @@
+ALTER TABLE public.phone_settings ADD COLUMN IF NOT EXISTS auto_texts_paused boolean NOT NULL DEFAULT true;
+COMMENT ON COLUMN public.phone_settings.auto_texts_paused IS 'Master pause: when true no automated text (reminders, follow-ups, receptionist) is sent. Manual staff sends are unaffected.';

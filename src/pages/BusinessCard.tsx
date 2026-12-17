@@ -6,8 +6,8 @@ import { trackConversion } from "@/lib/gtag";
 import { shareLink } from "@/lib/share";
 import { useSeo } from "@/lib/useSeo";
 
-const PHONE_DISPLAY = "(813) 501-7572";
-const PHONE_TEL = "8135017572";
+const PHONE_DISPLAY = "(239) 839-5441";
+const PHONE_TEL = "2398395441";
 const EMAIL = "mikesmarllc@gmail.com";
 const WEBSITE = "https://mikesmautorepair.com";
 const GMB_URL = "https://share.google/bx2Gb42dslCITJdS8";
@@ -70,7 +70,7 @@ const BusinessCard = () => {
   useSeo({
     title: "Mike's Mobile Auto Repair — Digital Business Card",
     description:
-      "Save Mike's Mobile Auto Repair to your contacts. Call or text (813) 501-7572 for mobile mechanic service across Southwest Florida.",
+      "Save Mike's Mobile Auto Repair to your contacts. Call or text (239) 839-5441 for mobile mechanic service across Southwest Florida.",
     canonical: "https://mikesmautorepair.com/card",
   });
 

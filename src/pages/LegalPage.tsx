@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
 const BUSINESS = "Mike's Mobile Auto Repair (operated by Capital Services Management, INC.)";
-const CONTACT = "Contact us at (813) 501-7572, mikesmarllc@gmail.com, or 1143 Joel Blvd, Lehigh Acres, FL 33936.";
+const CONTACT = "Contact us at (239) 839-5441, mikesmarllc@gmail.com, or 1143 Joel Blvd, Lehigh Acres, FL 33936.";
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="space-y-2">
@@ -50,7 +50,7 @@ export const PrivacyPolicy = () => (
       <p>We do not sell your personal information. We share it only with service providers who help us run our business (such as payment processing and messaging delivery), and only as needed to serve you, or when required by law.</p>
     </Section>
     <Section title="Your choices">
-      <p>You can ask us to update or delete your information by calling or texting (813) 501-7572.</p>
+      <p>You can ask us to update or delete your information by calling or texting (239) 839-5441.</p>
     </Section>
   </Shell>
 );
@@ -64,7 +64,7 @@ export const TermsOfService = () => (
       <p><strong className="text-foreground">Program:</strong> Mike's Mobile Auto Repair customer notifications — appointment confirmations, reminders, service updates, estimates, and invoices.</p>
       <p><strong className="text-foreground">Opt in:</strong> by checking the SMS consent box when requesting service on our website, or by texting us first.</p>
       <p><strong className="text-foreground">Frequency:</strong> message frequency varies. <strong className="text-foreground">Cost:</strong> message and data rates may apply.</p>
-      <p><strong className="text-foreground">Opt out:</strong> reply STOP at any time. You'll receive one confirmation and no further messages. <strong className="text-foreground">Help:</strong> reply HELP or call (813) 501-7572.</p>
+      <p><strong className="text-foreground">Opt out:</strong> reply STOP at any time. You'll receive one confirmation and no further messages. <strong className="text-foreground">Help:</strong> reply HELP or call (239) 839-5441.</p>
       <p>Carriers are not liable for delayed or undelivered messages.</p>
     </Section>
     <Section title="Warranty">

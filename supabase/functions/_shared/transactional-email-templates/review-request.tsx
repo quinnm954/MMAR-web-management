@@ -23,7 +23,7 @@ const ReviewRequestEmail = ({ customerName, customerId }: Props) => (
           <Section style={{ textAlign: 'center', margin: '24px 0' }}>
             <Button href={`https://mikesmautorepair.com/review${customerId ? `?c=${customerId}` : ''}`} style={button}>Share your experience</Button>
           </Section>
-          <Text style={text}>Questions? Call or text <strong>813-501-7572</strong>.</Text>
+          <Text style={text}>Questions? Call or text <strong>239-839-5441</strong>.</Text>
           <Hr style={hr} />
           <Text style={footer}>— The {SITE_NAME} Team</Text>
         </BrandCard>

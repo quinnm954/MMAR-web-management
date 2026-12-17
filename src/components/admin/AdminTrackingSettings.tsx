@@ -145,7 +145,7 @@ export default function AdminTrackingSettings() {
               <Label htmlFor="wcc-phone">Displayed Phone Number</Label>
               <Input
                 id="wcc-phone"
-                placeholder="(813) 501-7572"
+                placeholder="(239) 839-5441"
                 value={s.wcc_phone_number ?? ""}
                 onChange={(e) => set("wcc_phone_number", e.target.value)}
               />

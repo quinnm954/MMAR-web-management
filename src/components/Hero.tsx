@@ -28,7 +28,7 @@ const Hero = () => {
           {region === "sfl" && !SOUTH_FLORIDA_BOOKING_OPEN && (
             <div className="glass-card max-w-xl mx-auto mb-7 rounded-xl border border-accent/40 px-4 py-3 text-sm sm:text-base">
               <p className="font-semibold text-accent">Now coming to Broward &amp; Palm Beach</p>
-              <p className="text-muted-foreground">Call or text (813) 501-7572 to get on the list — we'll reach out as soon as appointments open in your area.</p>
+              <p className="text-muted-foreground">Call or text (239) 839-5441 to get on the list — we'll reach out as soon as appointments open in your area.</p>
             </div>
           )}
 
@@ -38,7 +38,7 @@ const Hero = () => {
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
               <Button variant="hero" size="lg" className="w-full min-h-[52px] px-3 bg-white/75 text-primary hover:bg-white/95 hover:text-primary border-2 border-white/80 backdrop-blur-sm" asChild>
-                <a href="tel:8135017572" onClick={() => trackConversion("phone_call")}>
+                <a href="tel:2398395441" onClick={() => trackConversion("phone_call")}>
                   <Phone className="w-5 h-5 mr-2 shrink-0" />
                   <span className="truncate">Call Now</span>
                 </a>
@@ -77,9 +77,9 @@ const Hero = () => {
               <MapPin className="w-5 h-5 text-primary shrink-0" />
               <span className="text-sm sm:text-base">{A.areas}</span>
             </div>
-            <a href="tel:8135017572" onClick={() => trackConversion("phone_call")} className="flex items-center gap-2 hover:text-accent transition-colors active:scale-95">
+            <a href="tel:2398395441" onClick={() => trackConversion("phone_call")} className="flex items-center gap-2 hover:text-accent transition-colors active:scale-95">
               <Phone className="w-5 h-5 text-accent shrink-0" />
-              <span className="text-sm sm:text-base font-medium">(813) 501-7572</span>
+              <span className="text-sm sm:text-base font-medium">(239) 839-5441</span>
             </a>
           </div>
         </div>

@@ -110,7 +110,7 @@ const AppointmentConfirmation = () => {
                 <h1 className="text-xl font-semibold">Appointment not found</h1>
                 <p className="text-muted-foreground mt-2">
                   This link may have expired. Call us at{" "}
-                  <a className="text-primary font-medium" href="tel:8135017572">813-501-7572</a>{" "}
+                  <a className="text-primary font-medium" href="tel:2398395441">239-839-5441</a>{" "}
                   and we'll help.
                 </p>
                 <Button asChild variant="hero" className="mt-5">
@@ -199,7 +199,7 @@ const AppointmentConfirmation = () => {
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Button asChild variant="hero" size="lg">
-                  <a href="tel:8135017572"><Phone className="h-4 w-4 mr-2" /> Call 813-501-7572</a>
+                  <a href="tel:2398395441"><Phone className="h-4 w-4 mr-2" /> Call 239-839-5441</a>
                 </Button>
                 <Button asChild variant="outline" size="lg">
                   <Link to="/login?tab=signup">Create an account to track</Link>

@@ -67,7 +67,7 @@ export default function FleetRegister() {
         _vehicle_types: d.types, _yard_address: d.yard, _city: d.city, _notes: d.notes ?? "", _sms_consent: d.sms,
       });
       setBusy(false);
-      if (e2) { setFormError(e2.message.includes("already") ? "Your account already has a fleet set up. Open My Fleet in your account." : "Couldn't save your fleet details. Please call/text 813-501-7572."); return; }
+      if (e2) { setFormError(e2.message.includes("already") ? "Your account already has a fleet set up. Open My Fleet in your account." : "Couldn't save your fleet details. Please call/text 239-839-5441."); return; }
       setDone(true);
       return;
     }
@@ -92,7 +92,7 @@ export default function FleetRegister() {
     });
     setBusy(false);
     if (rpcErr) {
-      setFormError("Your account was created, but we couldn't save your fleet details. Please call/text 813-501-7572.");
+      setFormError("Your account was created, but we couldn't save your fleet details. Please call/text 239-839-5441.");
       return;
     }
     setDone(true);

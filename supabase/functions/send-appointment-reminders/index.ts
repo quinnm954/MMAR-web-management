@@ -8,6 +8,7 @@ import { contactBlocked } from '../_shared/contact-block.ts';
 //   - Sends an SMS via Twilio if the customer has a phone number and SMS reminders are enabled
 //   - Marks the corresponding reminder_sent_24h / reminder_sent_2h flag
 
+import { autoTextsPaused } from "../_shared/receptionist-switch.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.95.0";
 
 const corsHeaders = {
@@ -85,6 +86,7 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, serviceKey);
+    const textsPaused = await autoTextsPaused(supabase);
 
     const now = new Date();
     const in23h = new Date(now.getTime() + 23 * 60 * 60 * 1000);
@@ -150,7 +152,7 @@ Deno.serve(async (req) => {
         const svc = String(a.service_type || "").replace(/\s+(in|near)\s+[A-Z].*$/i, "").trim().toLowerCase();
         const body = `Hi, this is Mike's Mobile Auto Repair! Just a heads-up, we'll see you ${lead} (${when})${svc ? ` for your ${svc}` : ""}.${
           a.service_address ? ` We'll meet you at ${a.service_address}.` : ""
-        } Anything change? Just text us back or call (813) 501-7572. Reply STOP to opt out.`;
+        } Anything change? Just text us back or call (239) 839-5441. Reply STOP to opt out.`;
 
         // Push (best effort)
         if (!pref || pref.push_enabled !== false) {
@@ -159,7 +161,7 @@ Deno.serve(async (req) => {
 
         // SMS (best effort)
         const phone = (profile?.phone ?? "").trim();
-        if (phone && (!pref || pref.sms_enabled !== false)) {
+        if (!textsPaused && phone && (!pref || pref.sms_enabled !== false)) {
           await sendSmsRaw(phone, body);
         }
 

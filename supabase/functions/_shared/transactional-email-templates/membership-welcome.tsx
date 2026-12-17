@@ -34,7 +34,7 @@ const MembershipWelcomeEmail = ({ customerName, planName, portalUrl }: Props) =>
             <Button href={portalUrl} style={button}>Go to Your Portal</Button>
           </Section>
         )}
-        <Text style={text}>Questions? Call or text <strong>813-501-7572</strong> any time.</Text>
+        <Text style={text}>Questions? Call or text <strong>239-839-5441</strong> any time.</Text>
         <Hr style={hr} />
         <Text style={footer}>— The {SITE_NAME} Team</Text>
       </BrandCard>

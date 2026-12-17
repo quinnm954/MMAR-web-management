@@ -31,7 +31,7 @@ const ServiceCompletedEmail = ({ customerName, serviceType, vehicle, notes }: Pr
           {notes && <Text style={detail}><strong>Notes:</strong> {notes}</Text>}
         </Section>
         <Text style={text}>
-          If you have any questions, call or text us at <strong>813-501-7572</strong>. We'd also love a Google review!
+          If you have any questions, call or text us at <strong>239-839-5441</strong>. We'd also love a Google review!
         </Text>
         <Hr style={hr} />
         <Text style={footer}>— The {SITE_NAME} Team</Text>

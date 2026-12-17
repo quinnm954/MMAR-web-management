@@ -1,6 +1,7 @@
 import { requireInternal } from '../_shared/internal-auth.ts';
 import { contactBlocked } from '../_shared/contact-block.ts';
 import { enrollSuffix } from '../_shared/enroll.ts';
+import { autoTextsPaused } from '../_shared/receptionist-switch.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0';
 
 const corsHeaders = {
@@ -38,6 +39,7 @@ Deno.serve(async (req) => {
   if (denied) return denied;
 
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  if (await autoTextsPaused(sb)) return Response.json({ skipped: 'automatic texts paused' });
   const sent: any[] = [];
   const errors: any[] = [];
 

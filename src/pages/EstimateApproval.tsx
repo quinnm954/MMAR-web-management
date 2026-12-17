@@ -95,10 +95,10 @@ const EstimateApproval = () => {
     if (error) {
       console.error('estimate decision failed', error);
       const msg = /expired/i.test(error.message)
-        ? 'This estimate has expired. Text us at (813) 501-7572 and we will send an updated one.'
+        ? 'This estimate has expired. Text us at (239) 839-5441 and we will send an updated one.'
         : /not found/i.test(error.message)
-        ? 'This link is no longer valid. Text us at (813) 501-7572 for a new one.'
-        : 'Could not submit. Please try again, or text us at (813) 501-7572.';
+        ? 'This link is no longer valid. Text us at (239) 839-5441 for a new one.'
+        : 'Could not submit. Please try again, or text us at (239) 839-5441.';
       return toast.error(msg, { duration: 10000 });
     }
 
@@ -152,7 +152,7 @@ const EstimateApproval = () => {
     <div className="min-h-screen flex items-center justify-center p-6">
       <div className="max-w-md text-center space-y-3">
         <h1 className="text-2xl font-bold">This estimate has expired</h1>
-        <p className="text-muted-foreground">Estimate {est.estimate_number} was valid until {est.valid_until}. Prices may have changed. Call or text <a className="text-primary underline" href="tel:8135017572">813-501-7572</a> for an updated quote.</p>
+        <p className="text-muted-foreground">Estimate {est.estimate_number} was valid until {est.valid_until}. Prices may have changed. Call or text <a className="text-primary underline" href="tel:2398395441">239-839-5441</a> for an updated quote.</p>
       </div>
     </div>
   );

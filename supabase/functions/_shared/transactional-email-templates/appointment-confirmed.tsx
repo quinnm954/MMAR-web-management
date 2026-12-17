@@ -31,7 +31,7 @@ const AppointmentConfirmedEmail = ({ customerName, appointmentDate, serviceType,
           {vehicle && <Text style={detail}><strong>Vehicle:</strong> {vehicle}</Text>}
         </Section>
         <Text style={text}>
-          Need to reschedule or have questions? Call or text us at <strong>813-501-7572</strong>.
+          Need to reschedule or have questions? Call or text us at <strong>239-839-5441</strong>.
         </Text>
         <Hr style={hr} />
         <Text style={footer}>— The {SITE_NAME} Team</Text>

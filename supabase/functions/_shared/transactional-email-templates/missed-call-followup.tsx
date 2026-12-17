@@ -19,7 +19,7 @@ const MissedCallFollowupEmail = ({ customerName }: Props) => (
           <Text style={text}>{customerName ? `Hi ${customerName},` : 'Hi there,'}</Text>
           <Text style={text}>
             We saw your call to {SITE_NAME} and couldn't get to it. Mike will follow up shortly.
-            If it's easier, text us at <strong>813-501-7572</strong> or book a time online and we'll come to you.
+            If it's easier, text us at <strong>239-839-5441</strong> or book a time online and we'll come to you.
           </Text>
           <Section style={{ textAlign: 'center', margin: '24px 0' }}>
             <Button href="https://mikesmautorepair.com/book" style={button}>Book a time</Button>

@@ -2872,6 +2872,7 @@ export type Database = {
           ai_sync_error: string | null
           ai_sync_requested_at: string | null
           ai_synced_at: string | null
+          auto_texts_paused: boolean
           business_hours: NonNullable<Json>
           forward_to_number: string | null
           id: number
@@ -2894,6 +2895,7 @@ export type Database = {
           ai_sync_error?: string | null
           ai_sync_requested_at?: string | null
           ai_synced_at?: string | null
+          auto_texts_paused?: boolean
           business_hours?: NonNullable<Json>
           forward_to_number?: string | null
           id?: number
@@ -2915,6 +2917,7 @@ export type Database = {
           ai_sync_error?: string | null
           ai_sync_requested_at?: string | null
           ai_synced_at?: string | null
+          auto_texts_paused?: boolean
           business_hours?: NonNullable<Json>
           forward_to_number?: string | null
           id?: number

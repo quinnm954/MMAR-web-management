@@ -194,9 +194,9 @@ Deno.serve(async (req) => {
       const { data: cached } = await sb.from('prospect_pitches').select('*').eq('category', cat.data).maybeSingle();
       if (cached && !body.regenerate) return json({ ok: true, pitch: cached });
       const text = await streamResponses(
-`You write B2B outreach for Mike's Mobile Auto Repair, a mobile mechanic serving Fort Myers and Lehigh Acres, FL. Phone/text 813-501-7572. Offer: the Fleet Partner Plan — monthly on-site "Yard Days" at the customer's lot, digital fleet health reports, priority dispatch when a vehicle goes down, no mobile diagnostic fees, and labor rates better than the average repair shop. NEVER mention specific prices, dollar amounts or percentages.
+`You write B2B outreach for Mike's Mobile Auto Repair, a mobile mechanic serving Fort Myers and Lehigh Acres, FL. Phone/text 239-839-5441. Offer: the Fleet Partner Plan — monthly on-site "Yard Days" at the customer's lot, digital fleet health reports, priority dispatch when a vehicle goes down, no mobile diagnostic fees, and labor rates better than the average repair shop. NEVER mention specific prices, dollar amounts or percentages.
 Target: ${cat.data} businesses with work trucks/vans. Tailor to how downtime hurts that trade.
-Return ONLY JSON: {"email_subject": "...(under 60 chars)", "email_body": "...(under 120 words, plain text, start with 'Hi {{name}} team,', end with a call to reply or call/text 813-501-7572, sign '— Mike, Mike's Mobile Auto Repair')", "call_script": "...(opener, 2 value points, 1 question, ask for a 10-minute yard visit; under 110 words)"}`);
+Return ONLY JSON: {"email_subject": "...(under 60 chars)", "email_body": "...(under 120 words, plain text, start with 'Hi {{name}} team,', end with a call to reply or call/text 239-839-5441, sign '— Mike, Mike's Mobile Auto Repair')", "call_script": "...(opener, 2 value points, 1 question, ask for a 10-minute yard visit; under 110 words)"}`);
       const m = text.match(/\{[\s\S]*\}/);
       if (!m) return json({ error: 'AI returned no pitch' }, 502);
       const parsed = JSON.parse(m[0]);

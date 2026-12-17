@@ -3,6 +3,7 @@ import { contactBlocked } from '../_shared/contact-block.ts';
 import { enrollSuffix } from '../_shared/enroll.ts';
 import { sendAndLog } from '../_shared/send-and-log.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.95.0';
+import { autoTextsPaused } from '../_shared/receptionist-switch.ts';
 import { smsAllowed } from '../_shared/missed-call.ts';
 
 const corsHeaders = {
@@ -169,7 +170,7 @@ Deno.serve(async (req) => {
     });
   }
 
-  const canText = await smsAllowed();
+  const canText = !(await autoTextsPaused(sb)) && await smsAllowed();
   const cooldownIso = new Date(Date.now() - REMINDER_COOLDOWN_DAYS * 86400000).toISOString();
 
   // Per-run cache: owner_id -> { profile, region }.

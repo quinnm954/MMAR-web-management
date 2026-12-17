@@ -34,7 +34,7 @@ const CityPage = () => {
           name: `Mike's Mobile Auto Repair — ${city.name}`,
           image: `${SITE}/mmar-logo.png`,
           url,
-          telephone: "+18135017572",
+          telephone: "+12398395441",
           priceRange: "$$",
           address: {
             "@type": "PostalAddress",
@@ -157,7 +157,7 @@ const CityPage = () => {
           {SOUTH_FLORIDA_SLUGS.has(city.slug) && (
             <div className="mb-8 rounded-xl border border-accent/50 bg-accent/10 p-4 text-sm md:text-base">
               <p className="font-semibold text-accent">Now coming to {city.name}</p>
-              <p className="text-muted-foreground">We're expanding into Broward and Palm Beach and aren't booking appointments here yet. Call or text <a href="tel:8135017572" className="text-primary underline">(813) 501-7572</a> to get on the list.</p>
+              <p className="text-muted-foreground">We're expanding into Broward and Palm Beach and aren't booking appointments here yet. Call or text <a href="tel:2398395441" className="text-primary underline">(239) 839-5441</a> to get on the list.</p>
             </div>
           )}
 

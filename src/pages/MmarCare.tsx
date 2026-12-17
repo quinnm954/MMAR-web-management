@@ -380,12 +380,12 @@ const MmarCare = () => {
                   <a href="#plans">View plans</a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <a href="tel:8135017572">
-                    <Phone className="w-4 h-4 mr-1" /> Call (813) 501-7572
+                  <a href="tel:2398395441">
+                    <Phone className="w-4 h-4 mr-1" /> Call (239) 839-5441
                   </a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <a href="sms:8135017572">
+                  <a href="sms:2398395441">
                     <MessageSquare className="w-4 h-4 mr-1" /> Text us
                   </a>
                 </Button>

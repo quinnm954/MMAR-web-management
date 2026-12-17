@@ -8,7 +8,7 @@ const URL = `${SITE}/south-florida`;
 const SouthFlorida = () => {
   useSeo({
     title: "Mobile Mechanic in Broward & Palm Beach | Mike's Mobile Auto Repair",
-    description: "Mobile mechanic for Broward and Palm Beach Counties, FL. Diagnostics, brakes, batteries and repairs at your home or work. Call (813) 501-7572.",
+    description: "Mobile mechanic for Broward and Palm Beach Counties, FL. Diagnostics, brakes, batteries and repairs at your home or work. Call (239) 839-5441.",
     canonical: URL,
     breadcrumbs: [
       { name: "Home", url: `${SITE}/` },
@@ -21,7 +21,7 @@ const SouthFlorida = () => {
             "@id": `${URL}#business`,
             name: "Mike's Mobile Auto Repair — South Florida",
             url: URL,
-            telephone: "+18135017572",
+            telephone: "+12398395441",
             priceRange: "$$",
             parentOrganization: { "@id": `${SITE}/#business` },
             areaServed: [

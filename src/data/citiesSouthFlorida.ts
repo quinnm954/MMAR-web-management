@@ -28,6 +28,6 @@ export const southFloridaCities: City[] = seeds.map((s) => ({
     `We cover ${s.name} ZIP codes ${s.zips.join(", ")}, including ${s.neighborhoods.join(", ")}. Diagnostics run on professional scan tools with live data, so you see the actual failure — not just a code.`,
     `Common mobile jobs in ${s.name}: check-engine and no-start diagnostics, brake pads and rotors, starters, alternators, batteries, tune-ups and major repairs. Not sure what's wrong? A $100 diagnosis visit finds the cause, and $50 of it is credited to the repair labor.`,
     `Near the coast, salt air corrodes brake hardware and electrical connectors quickly. We use stainless hardware and seal every connector we open so the repair lasts.`,
-    `Call or text (813) 501-7572 to book a mobile mechanic in ${s.name}. Every repair is quoted in writing before work begins and backed by our written warranty.`,
+    `Call or text (239) 839-5441 to book a mobile mechanic in ${s.name}. Every repair is quoted in writing before work begins and backed by our written warranty.`,
   ],
 }));

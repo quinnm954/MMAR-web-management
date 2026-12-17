@@ -26,7 +26,7 @@ const VoiceSearchAnswers = () => {
             <dd className="speakable-answer text-muted-foreground mt-1">
               Mike's Mobile Auto Repair is a 5-star rated mobile mechanic
               serving {A.areas},
-              Florida. Call 813-501-7572 for next-day service.
+              Florida. Call 239-839-5441 for next-day service.
             </dd>
           </div>
 
@@ -66,7 +66,7 @@ const VoiceSearchAnswers = () => {
               How do I book an appointment?
             </dt>
             <dd className="speakable-answer text-muted-foreground mt-1">
-              Call or text 813-501-7572, or book online at mikesmautorepair.com.
+              Call or text 239-839-5441, or book online at mikesmautorepair.com.
               We accept all major credit cards.
             </dd>
           </div>

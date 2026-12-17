@@ -22,7 +22,7 @@ const LeeCounty = () => {
     title:
       "Mobile Mechanic in Lee County, FL | Auto Repair Across Fort Myers & Lehigh Acres",
     description:
-      "Mike's Mobile Auto Repair serves Lee County, FL — Fort Myers and Lehigh Acres. Brakes, AC, batteries, engine, transmission, and diagnostics at your driveway. Call (813) 501-7572.",
+      "Mike's Mobile Auto Repair serves Lee County, FL — Fort Myers and Lehigh Acres. Brakes, AC, batteries, engine, transmission, and diagnostics at your driveway. Call (239) 839-5441.",
     canonical: URL,
     breadcrumbs: [
       { name: "Home", url: `${SITE}/` },
@@ -36,7 +36,7 @@ const LeeCounty = () => {
         name: "Mike's Mobile Auto Repair — Lee County, FL",
         image: `${SITE}/mmar-logo.png`,
         url: URL,
-        telephone: "+18135017572",
+        telephone: "+12398395441",
         priceRange: "$$",
         address: {
           "@type": "PostalAddress",
@@ -98,10 +98,10 @@ const LeeCounty = () => {
           </p>
 
           <a
-            href="tel:8135017572"
+            href="tel:2398395441"
             className="inline-flex items-center gap-2 text-gold hover:text-gold/80 font-semibold mb-8"
           >
-            <Phone className="w-4 h-4" /> (813) 501-7572
+            <Phone className="w-4 h-4" /> (239) 839-5441
           </a>
 
           <TrustBadges />

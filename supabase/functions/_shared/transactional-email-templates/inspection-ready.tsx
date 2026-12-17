@@ -23,7 +23,7 @@ const InspectionReadyEmail = ({ name, vehicle, reportUrl }: Props) => (
             <Button href={reportUrl} style={button}>View Inspection Report</Button>
           </Section>
         )}
-        <Text style={text}>Questions? Call or text <strong>813-501-7572</strong>.</Text>
+        <Text style={text}>Questions? Call or text <strong>239-839-5441</strong>.</Text>
         <Hr style={hr} />
         <Text style={footer}>— The {SITE_NAME} Team</Text>
       </BrandCard>

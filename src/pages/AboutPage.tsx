@@ -182,10 +182,10 @@ const AboutPage = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
-                href="tel:8135017572"
+                href="tel:2398395441"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
               >
-                <Phone className="w-4 h-4" /> Call (813) 501-7572
+                <Phone className="w-4 h-4" /> Call (239) 839-5441
               </a>
               <Link
                 to="/why-garage-ace"

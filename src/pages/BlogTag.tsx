@@ -234,7 +234,7 @@ const BlogTag = () => {
                 </Link>
               </div>
               <p className="text-xs text-muted-foreground mt-4">
-                Prefer to talk first? Call or text <a href="tel:8135017572" className="text-primary hover:underline">(813) 501-7572</a>.
+                Prefer to talk first? Call or text <a href="tel:2398395441" className="text-primary hover:underline">(239) 839-5441</a>.
               </p>
             </div>
           )}

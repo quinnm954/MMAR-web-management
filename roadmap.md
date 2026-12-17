@@ -186,3 +186,7 @@
 ## Labor only (customer supplies parts)
 - [x] Receptionist calls/texts, booking replies, labor quotes, draft-estimate notes, estimate page and web request form say customers supply parts.
 - [x] Website marketing copy left unchanged by Mike's choice (parts account issue may be temporary).
+
+## Number change to 239-839-5441 and automatic-text pause (2026-12-17)
+- [x] Old number replaced across website, app, emails and receptionist wording; automatic texts paused with a switch in Phone settings.
+- [ ] Google Business Profile phone: waiting on Mike to reconnect the Google account that owns the Lee County listing (connected account shows no listings).

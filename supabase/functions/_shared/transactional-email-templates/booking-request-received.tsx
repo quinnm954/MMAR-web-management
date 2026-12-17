@@ -37,7 +37,7 @@ const BookingRequestReceivedEmail = ({
           {serviceAddress && <Text style={detail}><strong>Address:</strong> {serviceAddress}</Text>}
         </Section>
         <Text style={text}>
-          Need to update anything? Call or text us at <strong>813-501-7572</strong>.
+          Need to update anything? Call or text us at <strong>239-839-5441</strong>.
         </Text>
         <Hr style={hr} />
         <Text style={footer}>— The {SITE_NAME} Team</Text>

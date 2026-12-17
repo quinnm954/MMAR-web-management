@@ -102,7 +102,7 @@ export default function PortalFleet() {
               <p className="text-muted-foreground">No vehicles yet. Add your first vehicle, or text us a list and we'll add them for you.</p>
               <div className="flex justify-center gap-2">
                 <Button asChild size="sm"><Link to="/portal/vehicles">Add vehicle</Link></Button>
-                <Button asChild size="sm" variant="secondary"><a href="sms:813-501-7572"><MessageCircle className="h-4 w-4 mr-1" />Text us</a></Button>
+                <Button asChild size="sm" variant="secondary"><a href="sms:239-839-5441"><MessageCircle className="h-4 w-4 mr-1" />Text us</a></Button>
               </div>
             </div>
           ) : (

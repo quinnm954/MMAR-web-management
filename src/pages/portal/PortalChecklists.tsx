@@ -183,7 +183,7 @@ const PortalChecklists = () => {
               <div className="text-sm">Ready to take care of these? Book your next visit or call us now.</div>
               <div className="flex gap-2">
                 <Button asChild variant="default"><Link to="/portal/appointments"><Wrench className="h-4 w-4 mr-1" />Book service</Link></Button>
-                <Button asChild variant="outline"><a href="tel:+18135017572"><Phone className="h-4 w-4 mr-1" />Call</a></Button>
+                <Button asChild variant="outline"><a href="tel:+12398395441"><Phone className="h-4 w-4 mr-1" />Call</a></Button>
               </div>
             </CardContent>
           </Card>

@@ -5,6 +5,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import Stripe from 'npm:stripe@18.5.0';
 import { sendAndLog } from '../_shared/send-and-log.ts';
 import { sendSms } from '../_shared/booking-bot.ts';
+import { autoTextsPaused } from '../_shared/receptionist-switch.ts';
 import { smsAllowed } from '../_shared/missed-call.ts';
 import { enrollSuffix } from '../_shared/enroll.ts';
 import { sendFinancingReminders } from '../_shared/financing-reminders.ts';
@@ -35,7 +36,7 @@ Deno.serve(async (req) => {
     .eq('id', 1).or(`lease_until.is.null,lease_until.lt.${now.toISOString()}`).select('id');
   if (!lease?.length) return Response.json({ skipped: 'already running' });
 
-  const textsOk = await smsAllowed();
+  const textsOk = !(await autoTextsPaused(sb)) && await smsAllowed();
   const out = { estimates: 0, invoices: 0, reminders: 0, financing_reminders: 0, reviews: 0, errors: [] as string[] };
   const profile = async (id: string) =>
     (await sb.from('profiles').select('full_name,email,phone').eq('id', id).maybeSingle()).data as { full_name?: string; email?: string; phone?: string } | null;

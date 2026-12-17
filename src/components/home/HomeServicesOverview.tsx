@@ -44,7 +44,7 @@ const HomeServicesOverview = () => {
             </p>
             <p>
               Ready to book? Tap{" "}
-              <a href="tel:8135017572" className="text-gold font-semibold hover:underline">(813) 501-7572</a>{" "}
+              <a href="tel:2398395441" className="text-gold font-semibold hover:underline">(239) 839-5441</a>{" "}
               for next-day mobile mechanic service, or browse all of our{" "}
               <Link to="/services" className="text-primary hover:underline">repair services</Link>{" "}
               and{" "}
@@ -100,7 +100,7 @@ const SflServicesOverview = () => (
           </p>
           <p>
             Want in? Call or text{" "}
-            <a href="tel:8135017572" className="text-gold font-semibold hover:underline">(813) 501-7572</a>{" "}
+            <a href="tel:2398395441" className="text-gold font-semibold hover:underline">(239) 839-5441</a>{" "}
             to get on the list, or browse all of our{" "}
             <Link to="/services" className="text-primary hover:underline">repair services</Link>.
           </p>

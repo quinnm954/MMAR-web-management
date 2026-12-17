@@ -8,7 +8,7 @@ const Index = () => {
   useSeo({
     title: "Mobile Auto Repair Near Me | Mike's Mobile Auto Repair",
     description:
-      "Mobile mechanic in Fort Myers and Lehigh Acres, FL. We come to you for diagnostics, brakes, batteries, and repairs. Call (813) 501-7572.",
+      "Mobile mechanic in Fort Myers and Lehigh Acres, FL. We come to you for diagnostics, brakes, batteries, and repairs. Call (239) 839-5441.",
     canonical: `${SITE}/`,
   });
 

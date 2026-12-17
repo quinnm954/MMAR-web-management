@@ -42,7 +42,7 @@ interface SignatureData {
 const PROVIDER = {
   name: `${PRODUCT_BRAND.shopName} (MMAR)`,
   address: "Fort Myers, FL",
-  contact: "(813) 501-7572 | mikesmarllc@gmail.com",
+  contact: "(239) 839-5441 | mikesmarllc@gmail.com",
 } as const;
 
 const TERMS = {

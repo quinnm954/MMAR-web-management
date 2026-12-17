@@ -35,7 +35,7 @@ const ServiceCategory = () => {
             "@type": "AutoRepair",
             "@id": `${SITE}#business`,
             name: "Mike's Mobile Auto Repair",
-            telephone: "+18135017572",
+            telephone: "+12398395441",
             url: SITE,
           },
           areaServed: cities.map((c) => ({ "@type": "City", name: `${c.name}, ${c.state}` })),

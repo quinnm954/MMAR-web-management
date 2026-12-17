@@ -184,7 +184,7 @@ const Navigation = () => {
               </Link>
             </Button>
             <Button variant="heroOutline" size="default" asChild>
-              <a href="tel:8135017572">
+              <a href="tel:2398395441">
                 <Phone className="w-4 h-4 mr-1" /> Call
               </a>
             </Button>
@@ -282,7 +282,7 @@ const Navigation = () => {
                   </Link>
                 </Button>
                 <Button variant="heroOutline" size="default" asChild className="min-h-[44px]">
-                  <a href="tel:8135017572" onClick={close}>
+                  <a href="tel:2398395441" onClick={close}>
                     <Phone className="w-4 h-4 mr-1" /> Call
                   </a>
                 </Button>

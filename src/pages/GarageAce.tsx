@@ -124,13 +124,13 @@ const GarageAce = () => {
             </p>
             <div className="flex flex-wrap gap-3">
               <Button variant="hero" size="lg" asChild>
-                <a href={`sms:8135017572?&body=${demoMessage}`}>
+                <a href={`sms:2398395441?&body=${demoMessage}`}>
                   <MessageSquare className="h-5 w-5 mr-2" /> Request a demo
                 </a>
               </Button>
               <Button variant="heroOutline" size="lg" asChild>
-                <a href="tel:8135017572">
-                  <Phone className="h-5 w-5 mr-2" /> Call (813) 501-7572
+                <a href="tel:2398395441">
+                  <Phone className="h-5 w-5 mr-2" /> Call (239) 839-5441
                 </a>
               </Button>
             </div>
@@ -273,13 +273,13 @@ const GarageAce = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button variant="hero" size="lg" asChild>
-              <a href={`sms:8135017572?&body=${demoMessage}`}>
+              <a href={`sms:2398395441?&body=${demoMessage}`}>
                 <MessageSquare className="h-5 w-5 mr-2" /> Text for a demo
               </a>
             </Button>
             <Button variant="heroOutline" size="lg" asChild>
-              <a href="tel:8135017572">
-                <Phone className="h-5 w-5 mr-2" /> Call (813) 501-7572
+              <a href="tel:2398395441">
+                <Phone className="h-5 w-5 mr-2" /> Call (239) 839-5441
               </a>
             </Button>
           </div>

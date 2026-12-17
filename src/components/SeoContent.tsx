@@ -8,7 +8,7 @@ import InlineCallStrip from "./InlineCallStrip";
 const faqs = [
   {
     q: "What areas do you service?",
-    a: "We serve Lehigh Acres and Fort Myers and surrounding neighborhoods. Call (813) 501-7572 if you're not sure we cover your address.",
+    a: "We serve Lehigh Acres and Fort Myers and surrounding neighborhoods. Call (239) 839-5441 if you're not sure we cover your address.",
   },
   {
     q: "Are you really mobile? You come to my house?",
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "What's the easiest way to get a quote?",
-    a: "Call or text (813) 501-7572 with your year/make/model and a description of the issue. Most quotes go out the same day.",
+    a: "Call or text (239) 839-5441 with your year/make/model and a description of the issue. Most quotes go out the same day.",
   },
   {
     q: "Do you handle fleet vehicles?",
@@ -254,12 +254,12 @@ const SeoContent = () => {
 
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mt-10">
           <Button variant="hero" size="lg" className="min-h-[48px]" asChild>
-            <a href="tel:8135017572" onClick={handleCall}>
-              <Phone className="mr-2" /> Call (813) 501-7572
+            <a href="tel:2398395441" onClick={handleCall}>
+              <Phone className="mr-2" /> Call (239) 839-5441
             </a>
           </Button>
           <Button variant="heroOutline" size="lg" className="min-h-[48px]" asChild>
-            <a href="sms:8135017572" onClick={handleText}>
+            <a href="sms:2398395441" onClick={handleText}>
               <MessageSquare className="mr-2" /> Text Us
             </a>
           </Button>

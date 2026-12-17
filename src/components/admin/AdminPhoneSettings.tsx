@@ -28,6 +28,7 @@ type Settings = {
   ai_greeting: string;
   ai_summary_to_number: string | null;
   ai_sms_enabled: boolean;
+  auto_texts_paused: boolean;
   receptionist_off_message: string;
 };
 
@@ -74,6 +75,7 @@ export default function AdminPhoneSettings() {
         ring_timeout_seconds: Number(s.ring_timeout_seconds) || 20,
         ai_enabled: s.ai_enabled,
         ai_sms_enabled: s.ai_sms_enabled !== false,
+        auto_texts_paused: s.auto_texts_paused !== false,
         receptionist_off_message: s.receptionist_off_message,
         ai_greeting: s.ai_greeting,
         ai_summary_to_number: s.ai_summary_to_number || null,
@@ -171,6 +173,15 @@ export default function AdminPhoneSettings() {
           <CardDescription>When you don't pick up, an AI receptionist answers, answers questions, takes booking requests, and can transfer urgent callers to you. You get a text summary after each call.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            <Label htmlFor="pause-texts" className="text-base">Pause all automatic texts</Label>
+            <Switch id="pause-texts" checked={s.auto_texts_paused !== false} onCheckedChange={(v) => setS({ ...s, auto_texts_paused: v })} />
+          </div>
+          <p className="text-xs text-muted-foreground -mt-2">
+            {s.auto_texts_paused !== false
+              ? 'Paused: no reminders, missed-call follow-ups, booking follow-ups or receptionist texts go out. Texts you send yourself still work.'
+              : 'Reminders and follow-up texts send automatically.'}
+          </p>
           <div className="flex items-center justify-between">
             <Label htmlFor="ai" className="text-base">AI receptionist (calls and texts)</Label>
             <Switch id="ai" checked={receptionistOn(s)} onCheckedChange={(v) => setS({ ...s, ...receptionistFlags(v) })} />

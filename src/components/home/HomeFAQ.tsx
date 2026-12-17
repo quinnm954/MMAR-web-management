@@ -38,7 +38,7 @@ const sflFaqs = faqs.map((f, i) =>
   i === 0
     ? { ...f, q: "How much does a mobile mechanic cost in Broward and Palm Beach?" }
     : i === 1
-      ? { ...f, a: "We're now coming to Broward and Palm Beach. Call or text (813) 501-7572 to get on the list; appointments start next-day once your area opens." }
+      ? { ...f, a: "We're now coming to Broward and Palm Beach. Call or text (239) 839-5441 to get on the list; appointments start next-day once your area opens." }
       : i === 3
         ? { ...f, a: "Broward and Palm Beach Counties, including Fort Lauderdale, Hollywood, Pembroke Pines, Coral Springs, West Palm Beach, Boca Raton, Delray Beach and Boynton Beach." }
         : f,

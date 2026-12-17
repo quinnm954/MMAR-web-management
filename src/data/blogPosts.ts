@@ -38,7 +38,7 @@ export const blogPosts: BlogPost[] = [
       <p>Pull over safely, turn off the AC, turn the heater on full blast (it pulls heat out of the engine), and shut the engine down as soon as you can do so safely. Driving an overheated engine even a few extra miles can warp a head, blow a head gasket, or destroy the engine. A $200 thermostat job becomes a $5,000 engine replacement very quickly.</p>
 
       <h2>Mobile cooling-system service</h2>
-      <p>A mobile mechanic is genuinely the right call for overheating issues — most diagnostics, hose replacements, thermostat swaps, and even some water pump and radiator jobs can be done in your driveway with no tow bill. Get a quote any time at <a href="tel:8135017572">(813) 501-7572</a> or learn more about our <a href="/services/cooling">cooling-system service</a>.</p>
+      <p>A mobile mechanic is genuinely the right call for overheating issues — most diagnostics, hose replacements, thermostat swaps, and even some water pump and radiator jobs can be done in your driveway with no tow bill. Get a quote any time at <a href="tel:2398395441">(239) 839-5441</a> or learn more about our <a href="/services/cooling">cooling-system service</a>.</p>
     `,
     faqs: [
       { question: "Is it safe to drive a car that's overheating?", answer: "No. Driving even a few miles with the temperature gauge in the red can warp the cylinder head, blow the head gasket, or destroy the engine. Pull over, shut it down, and call a mobile mechanic." },
@@ -73,7 +73,7 @@ export const blogPosts: BlogPost[] = [
 
       <p>Charging-system problems are one of the most common reasons drivers call a <a href="/mobile-mechanic-fort-myers">mobile mechanic in Fort Myers</a> or a <a href="/mobile-mechanic-lehigh-acres">mobile mechanic in Lehigh Acres</a>. We test the battery, alternator and wiring in your driveway, then replace the alternator on site when it's the cause.</p>
 
-      <p>Stuck right now? Call <a href="tel:8135017572">(813) 501-7572</a> — next-day mobile service is usually available.</p>
+      <p>Stuck right now? Call <a href="tel:2398395441">(239) 839-5441</a> — next-day mobile service is usually available.</p>
     `,
     faqs: [
       { question: "Can a bad alternator drain a brand new battery?", answer: "Yes. A failing alternator can either undercharge (slowly draining the battery while you drive) or overcharge (boiling and ruining a new battery in days). Always test the alternator before replacing the battery." },
@@ -114,7 +114,7 @@ export const blogPosts: BlogPost[] = [
       <p>If the car runs but slowly dies, or starts after a jump and won't restart later, that's an <a href="/blog/signs-of-a-bad-alternator">alternator problem</a>, not a starter or battery one.</p>
 
       <h2>Don't guess — test</h2>
-      <p>A real charging-system test takes 5 minutes and saves you from buying the wrong part. Our mobile mechanics test the battery, alternator, and starter circuit on site before recommending any repair. Get help anywhere in Lehigh Acres and Fort Myers at <a href="tel:8135017572">(813) 501-7572</a>.</p>
+      <p>A real charging-system test takes 5 minutes and saves you from buying the wrong part. Our mobile mechanics test the battery, alternator, and starter circuit on site before recommending any repair. Get help anywhere in Lehigh Acres and Fort Myers at <a href="tel:2398395441">(239) 839-5441</a>.</p>
 
       <h2>Local help in Fort Myers and Lehigh Acres</h2>
       <p>If the test points to the starter, our <a href="/mobile-starter-repair">mobile starter replacement</a> is done right in your driveway or parking lot, with no tow. Need a hand now? Book a <a href="/mobile-mechanic-fort-myers">mobile mechanic in Fort Myers</a> or a <a href="/mobile-mechanic-lehigh-acres">mobile mechanic in Lehigh Acres</a> for a next-day visit. If it turns out to be the battery, see our <a href="/mobile-battery-replacement">mobile battery replacement</a> service.</p>
@@ -161,11 +161,11 @@ export const blogPosts: BlogPost[] = [
       <h2>On-site no-start diagnosis in Fort Myers and Lehigh Acres</h2>
       <p>Local drivers can book an on-site diagnostic visit with our <a href="/mobile-mechanic-fort-myers">Fort Myers mobile mechanic</a> or our <a href="/mobile-mechanic-lehigh-acres">Lehigh Acres mobile mechanic</a>. We test the battery, <a href="/mobile-starter-repair">starter</a>, <a href="/alternator-repair-fort-myers">alternator</a>, fuel and ignition systems where the car sits, then give you a written quote before any repair.</p>
 
-      <p>Stuck in <a href="/areas/lehigh-acres">Lehigh Acres</a> or <a href="/areas/fort-myers">Fort Myers</a>? Call or text <a href="tel:8135017572">(813) 501-7572</a> to book a next-day visit.</p>
+      <p>Stuck in <a href="/areas/lehigh-acres">Lehigh Acres</a> or <a href="/areas/fort-myers">Fort Myers</a>? Call or text <a href="tel:2398395441">(239) 839-5441</a> to book a next-day visit.</p>
     `,
     faqs: [
       { question: "Can a mobile mechanic fix a no-start in a parking lot?", answer: "Yes. Most no-starts — dead battery, bad starter, fuel pump, sensor faults — are diagnosed and repaired right where the car sits, including parking lots and driveways." },
-      { question: "How fast can you get to me for a no-start?", answer: "We book next-day appointments across Lehigh Acres and Fort Myers. Call or text (813) 501-7572 to get the earliest open time." },
+      { question: "How fast can you get to me for a no-start?", answer: "We book next-day appointments across Lehigh Acres and Fort Myers. Call or text (239) 839-5441 to get the earliest open time." },
       { question: "Is mobile no-start service cheaper than a tow plus shop?", answer: "Almost always. A tow alone is $100–$250 in Lehigh Acres and Fort Myers, plus shop diagnostic fees and waiting. Our mobile diagnosis is $100 with no tow needed, and $50 of it is credited toward the repair labor." },
     ],
   },
@@ -199,7 +199,7 @@ export const blogPosts: BlogPost[] = [
       <p>Heat plus humidity plus age = electrical issues. Bad alternators, corroded grounds, and failing fuses become more common past 80,000 miles. See <a href="/blog/signs-of-a-bad-alternator">7 signs of a bad alternator</a>.</p>
 
       <h2>The fix: stay ahead of it with mobile service</h2>
-      <p>Skip the shop visits — we come to you for inspections, fluid services, and repairs on your schedule. Call or text <a href="tel:8135017572">(813) 501-7572</a> to book.</p>
+      <p>Skip the shop visits — we come to you for inspections, fluid services, and repairs on your schedule. Call or text <a href="tel:2398395441">(239) 839-5441</a> to book.</p>
     `,
     faqs: [
       { question: "Why do car batteries die so fast in Florida?", answer: "Year-round heat boils off battery electrolyte and accelerates internal corrosion. Most Lehigh Acres and Fort Myers batteries last 2–3 years instead of the 4–5 years rated by the manufacturer." },
@@ -234,7 +234,7 @@ export const blogPosts: BlogPost[] = [
       <p>Less common on modern fuel-injected cars, but worth mentioning: very hot fuel-rail temps can cause hard hot starts. Bad gas — water-contaminated or stale — also shows up after summer storms when filling stations get water in their underground tanks.</p>
 
       <h2>What to do right now</h2>
-      <p>If you're reading this stranded in a parking lot, call or text <a href="tel:8135017572">(813) 501-7572</a> for <a href="/no-start-diagnostics">mobile no-start diagnostics</a>. We'll bring a battery tester, jump pack, fuel-pressure gauge, and OBD-II scanner — and most no-starts in Lehigh Acres and Fort Myers are diagnosed and fixed on the spot without a tow.</p>
+      <p>If you're reading this stranded in a parking lot, call or text <a href="tel:2398395441">(239) 839-5441</a> for <a href="/no-start-diagnostics">mobile no-start diagnostics</a>. We'll bring a battery tester, jump pack, fuel-pressure gauge, and OBD-II scanner — and most no-starts in Lehigh Acres and Fort Myers are diagnosed and fixed on the spot without a tow.</p>
     `,
     faqs: [
       { question: "Why does my car only refuse to start when it's hot outside?", answer: "Three usual suspects: a battery that's heat-degraded, a starter solenoid that fails after the engine has heat-soaked, or a fuel-pump issue triggered by hot fuel-system temps. All three are testable on site." },
@@ -282,7 +282,7 @@ export const blogPosts: BlogPost[] = [
       <p>Same final price for the work, half the friction.</p>
 
       <h2>When you should still pick the shop</h2>
-      <p>If your car needs a transmission rebuild, alignment, tire mounting, or major bodywork — go to a shop. If it needs almost anything else, save yourself a day and call <a href="tel:8135017572">(813) 501-7572</a>. We'll tell you honestly if it's a job we shouldn't take.</p>
+      <p>If your car needs a transmission rebuild, alignment, tire mounting, or major bodywork — go to a shop. If it needs almost anything else, save yourself a day and call <a href="tel:2398395441">(239) 839-5441</a>. We'll tell you honestly if it's a job we shouldn't take.</p>
     `,
     faqs: [
       { question: "Is a mobile mechanic in Lehigh Acres more expensive than a shop?", answer: "Generally no. Most jobs price the same as a brick-and-mortar shop — sometimes less because there's no overhead 'shop fee' added on top. You're saving a tow bill and a day of vehicle downtime on top of that." },
@@ -324,13 +324,13 @@ export const blogPosts: BlogPost[] = [
       <p>Some 1.4L turbos burn oil between changes — anywhere from a half-quart to a quart per 1,000 miles. Check your dipstick monthly. Catastrophic damage from a low-oil event is the most expensive thing that can happen to one of these engines.</p>
 
       <h2>Stay ahead of it</h2>
-      <p>If you own a Cruze in Lehigh Acres and Fort Myers, the best thing you can do is run regular <a href="/oil-change-lehigh-acres">oil changes</a> with a multi-point inspection and address coolant leaks the moment they appear. Want a Cruze-specific health check at your driveway? Call or text <a href="tel:8135017572">(813) 501-7572</a>.</p>
+      <p>If you own a Cruze in Lehigh Acres and Fort Myers, the best thing you can do is run regular <a href="/oil-change-lehigh-acres">oil changes</a> with a multi-point inspection and address coolant leaks the moment they appear. Want a Cruze-specific health check at your driveway? Call or text <a href="tel:2398395441">(239) 839-5441</a>.</p>
     `,
     faqs: [
       { question: "Are Chevy Cruzes reliable in Florida?", answer: "Reasonably — but they have well-known weak points around the cooling system and turbo on the 1.4L engine. Stay ahead of those and a Cruze can easily run past 150,000 miles." },
       { question: "What's the most common Chevy Cruze repair?", answer: "Coolant-system work — thermostat housing, water pump, and turbo coolant return line. We do all three on site as a single service most of the time." },
       { question: "Does the Cruze valve cover really need to be replaced?", answer: "On the 1.4L turbo, yes — the integrated PCV diaphragm fails between 60,000 and 100,000 miles in most cases. It's a defined, expected repair on this engine." },
-      { question: "Can you service my Chevy Cruze in my Lehigh Acres driveway?", answer: "Yes — the most common Cruze repairs (cooling system, valve cover, battery cable, AC) are all routinely done on site. Call (813) 501-7572 to book." },
+      { question: "Can you service my Chevy Cruze in my Lehigh Acres driveway?", answer: "Yes — the most common Cruze repairs (cooling system, valve cover, battery cable, AC) are all routinely done on site. Call (239) 839-5441 to book." },
     ],
   },
   {
@@ -377,7 +377,7 @@ export const blogPosts: BlogPost[] = [
       <p>If your car came from the factory with an AGM battery (most newer European cars, anything with start/stop), you must replace it with another AGM — an ordinary flooded battery will fail prematurely and may damage charging electronics. If your car came with a flooded battery, AGM is an upgrade worth considering for Florida: better heat tolerance, longer typical lifespan, and more reliable cranking.</p>
 
       <h2>Get a real quote in 5 minutes</h2>
-      <p>Tell us your year, make, and model and we'll text back a flat all-in price for a mobile battery replacement at your home or workplace anywhere in <a href="/service-areas">Lehigh Acres and Fort Myers</a>. Call or text <a href="tel:8135017572">(813) 501-7572</a> — next-day service is usually available, and we always quote in writing before any work begins. See more on our <a href="/battery-alternator-starter">mobile battery, alternator, and starter</a> page.</p>
+      <p>Tell us your year, make, and model and we'll text back a flat all-in price for a mobile battery replacement at your home or workplace anywhere in <a href="/service-areas">Lehigh Acres and Fort Myers</a>. Call or text <a href="tel:2398395441">(239) 839-5441</a> — next-day service is usually available, and we always quote in writing before any work begins. See more on our <a href="/battery-alternator-starter">mobile battery, alternator, and starter</a> page.</p>
     `,
     faqs: [
       { question: "How much does it cost to replace a car battery in Fort Myers in 2026?", answer: "A standard flooded lead-acid battery replacement costs $185–$245 all-in for a mobile install. AGM and premium high-heat batteries run $245–$345. European luxury and large truck batteries can run $325–$475+." },
@@ -452,7 +452,7 @@ export const blogPosts: BlogPost[] = [
       <p>Cars closer to the coast and any vehicle that gets weak each summer should be on the 2-year cycle starting earlier. Catching a small leak in year 5 is a $150 fix; ignoring it until the compressor seizes in year 7 is a $1,500 fix.</p>
 
       <h2>Get your AC checked at your driveway</h2>
-      <p>We bring full AC service equipment — recovery, vacuum, and recharge — to your home or workplace anywhere in <a href="/service-areas">Lehigh Acres and Fort Myers</a>. Most appointments take 60–90 minutes and you stay cool the rest of the season. Call or text <a href="tel:8135017572">(813) 501-7572</a> for a quote, or learn more on our <a href="/services/ac-heating">mobile AC service page</a>.</p>
+      <p>We bring full AC service equipment — recovery, vacuum, and recharge — to your home or workplace anywhere in <a href="/service-areas">Lehigh Acres and Fort Myers</a>. Most appointments take 60–90 minutes and you stay cool the rest of the season. Call or text <a href="tel:2398395441">(239) 839-5441</a> for a quote, or learn more on our <a href="/services/ac-heating">mobile AC service page</a>.</p>
     `,
     faqs: [
       { question: "How often should I service my car AC in Florida?", answer: "Every 2 years for cars 5+ years old. Florida heat, humidity, and constant AC use cause systems to lose refrigerant 3–5x faster than in dry, cool climates." },
@@ -499,7 +499,7 @@ export const blogPosts: BlogPost[] = [
         <li>Request your first appointment, or pick a membership plan if you want the discounts.</li>
       </ol>
 
-      <p>Already a customer? You'll get an invite link by text or email — one click and your existing service history shows up in your dashboard. Questions? Call or text <a href="tel:8135017572">(813) 501-7572</a> and we'll walk you through it.</p>
+      <p>Already a customer? You'll get an invite link by text or email — one click and your existing service history shows up in your dashboard. Questions? Call or text <a href="tel:2398395441">(239) 839-5441</a> and we'll walk you through it.</p>
 
       <h2>The bottom line</h2>
       <p>MMAR Care won't make Florida any cooler on your car, but it will make owning one a lot easier. Free portal, optional membership, real mechanics on the other end. That's the whole pitch.</p>
@@ -508,7 +508,7 @@ export const blogPosts: BlogPost[] = [
       { question: "Is MMAR Care free?", answer: "Yes. The portal — vehicles, appointments, estimates, invoices, warranty, and service history — is free for every customer. Memberships are optional and add discounts and included services." },
       { question: "Do I need a membership to use MMAR Care?", answer: "No. Anyone can create a free account, add vehicles, request appointments, and pay invoices. Membership just unlocks discounted labor, included oil changes, and priority scheduling." },
       { question: "Can I manage more than one vehicle?", answer: "Yes. Add every vehicle in your household to a single account. Each vehicle has its own service history, mileage, and recommended maintenance." },
-      { question: "What if I have a fleet of vehicles?", answer: "We have a dedicated fleet program for 5+ vehicles with volume pricing and on-site service. See the fleet page or call (813) 501-7572 for a custom quote." },
+      { question: "What if I have a fleet of vehicles?", answer: "We have a dedicated fleet program for 5+ vehicles with volume pricing and on-site service. See the fleet page or call (239) 839-5441 for a custom quote." },
       { question: "How do existing customers sign in?", answer: "We'll text or email you a sign-in link — one click and your existing service history loads automatically. You set a password the first time you log in." },
     ],
   },
